@@ -32,8 +32,10 @@ h2{font-size:clamp(28px,5vw,40px);font-weight:800}h3{font-size:20px;font-weight:
 .btn.ghost{background:transparent;color:var(--ink)}.btn.pink{background:var(--drop);border-color:var(--drop);color:#fff}
 .btn:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--drop);outline-offset:2px}
 .scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font:600 13px "Archivo Narrow"}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -44,11 +46,12 @@ h2{font-size:clamp(28px,5vw,40px);font-weight:800}h3{font-size:20px;font-weight:
 nav.scroll{display:flex;gap:4px;scrollbar-width:none;flex:1}nav.scroll::-webkit-scrollbar{display:none}
 nav a{flex:none;padding:10px 12px 12px;text-decoration:none;color:var(--soft);font:600 15px "Archivo Narrow";border-bottom:3px solid transparent;white-space:nowrap}
 nav a.on{color:var(--ink);border-color:var(--drop)}
+.bdg{display:inline-block;min-width:20px;margin-left:5px;padding:0 6px;border-radius:99px;background:var(--drop);color:#fff;font:700 12px/20px Archivo;text-align:center}.bdg:empty{display:none}
 @media(max-width:600px){.top .wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:10px}.logo{padding-bottom:2px}}
 </style>
 <header class="top"><div class="wrap"><div class="logo">TOEIC <b>785+</b></div>
 <nav class="scroll" id="nav">
-<a href="#accueil">Tableau de bord</a><a href="#ecoute">Listening</a><a href="#lecture">Reading</a><a href="#blanc">Examen blanc</a><a href="#vocab">Vocabulaire</a><a href="#grammaire">Grammaire</a><a href="#pieges">Pièges</a><a href="#erreurs">Mes erreurs</a><a href="#plan">Plan</a><a href="#examen">L'épreuve</a>
+<a href="#accueil">Tableau de bord</a><a href="#ecoute">Listening</a><a href="#lecture">Reading</a><a href="#blanc">Examen blanc</a><a href="#vocab">Vocabulaire</a><a href="#grammaire">Grammaire</a><a href="#pieges">Pièges</a><a href="#erreurs">Mes erreurs<span class="bdg" id="errB"></span></a><a href="#plan">Plan</a><a href="#examen">L'épreuve</a><a href="#reglages">Réglages</a>
 </nav></div></header>
 
 <style>
@@ -81,6 +84,7 @@ nav a.on{color:var(--ink);border-color:var(--drop)}
 .card b.n{display:block;font:800 30px/1.1 Archivo}
 .date{min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);font-size:16px;width:100%}
 .reco{background:var(--wash);border-radius:16px;padding:16px;margin-top:14px}
+.gbar{height:10px;border-radius:9px;background:var(--wash);margin-top:8px;overflow:hidden}.gbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .6s}
 </style>
 <main>
 <section class="view band" id="v-accueil"><div class="wrap">
@@ -95,16 +99,13 @@ nav a.on{color:var(--ink);border-color:var(--drop)}
 <div class="sheet"><div class="lab" style="margin-bottom:4px">Feuille de réponses : précision par partie</div><div id="parts"></div></div>
 </div>
 <div class="cards" style="margin-top:24px">
-<div class="card"><span class="lab">Date de l'épreuve</span><input type="date" class="date" id="examDate"><div class="soft" id="countdown" style="margin-top:6px">Indique ta date pour un compte à rebours.</div></div>
+<div class="card"><span class="lab">Épreuve</span><b class="n" id="cdN">—</b><span class="soft" id="countdown">Indique ta date dans les Réglages.</span></div>
+<div class="card"><span class="lab">Objectif du jour</span><b class="n" id="goalN">0 / 40</b><div class="gbar"><i id="goalBar"></i></div></div>
 <div class="card"><span class="lab">Série en cours</span><b class="n" id="streak">0 jour</b><span class="soft" id="todayN">0 question aujourd'hui</span></div>
 <div class="card"><span class="lab">Questions travaillées</span><b class="n" id="totalN">0</b><span class="soft" id="vocN">0 mot maîtrisé</span></div>
 <div class="card"><span class="lab">Examens blancs</span><b class="n" id="mockN">—</b><span class="soft" id="mockH">Aucun pour l'instant.</span></div>
 </div>
-<style>.save{margin-top:24px;border:2px solid var(--rule);border-radius:16px;padding:16px;background:var(--card)}#cloud{display:block;margin:4px 0 12px}#cloud.okc{color:var(--ok);font-weight:600}.save textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);padding:10px;font:14px/1.4 ui-monospace,monospace;margin-top:10px}</style>
-<div class="save"><span class="lab">Sauvegarde</span><span id="cloud">Progression gardée sur cet appareil.</span>
-<div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn ghost" id="bkCopy">Copier un code de secours</button><button class="btn ghost" id="bkOpen">Restaurer un code</button><button class="btn ghost" id="bkFile">Télécharger une sauvegarde</button><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer">Importer un fichier<input type="file" id="bkIn" accept=".json,application/json" hidden></label></div>
-<div id="bkBox" hidden><textarea id="bkTxt" placeholder="Colle ici ton code de secours"></textarea><div class="row" style="justify-content:flex-start"><button class="btn pink" id="bkLoad">Restaurer</button></div></div><p class="note" id="bkMsg"></p></div>
-<p class="soft" style="font-size:14px;margin-top:18px">Les scores sont des estimations : le vrai barème ETS varie d'une session à l'autre. <button class="mini" id="reset">Réinitialiser</button></p>
+<p class="soft" style="font-size:14px;margin-top:18px">Les scores sont des estimations : le vrai barème ETS varie d'une session à l'autre. Sauvegarde et paramètres : onglet <a href="#reglages">Réglages</a>.</p>
 </div></section>
 
 <style>
@@ -124,9 +125,8 @@ nav a.on{color:var(--ink);border-color:var(--drop)}
 </style>
 <section class="view band" id="v-ecoute"><div class="wrap">
 <div class="lab">Section 1 · 100 questions · 45 minutes</div><h2>Listening</h2>
-<p class="soft" style="max-width:66ch">L'audio est lu par les voix de ton iPhone, avec les accents américain, britannique et australien comme le jour J. Télécharge les voix premium pour un rendu naturel. Écoute une seule fois en mode examen : c'est la règle de l'épreuve.</p>
-<div class="set" id="setL"></div>
-<div class="vbox" id="setV"></div>
+<p class="soft" style="max-width:66ch" id="lIntro">L'audio est lu avec les voix choisies dans les Réglages, une voix différente pour chaque personne qui parle. Écoute une seule fois en mode examen : c'est la règle de l'épreuve.</p>
+<p><a class="mini lk" href="#reglages">Réglages audio : voix, vitesse, accents</a></p>
 <div class="grid2" id="lCards"></div>
 </div></section>
 
@@ -208,6 +208,25 @@ details.gl summary::-webkit-details-marker{display:none}details.gl summary::afte
 <div class="plan" id="pBody"></div>
 </div></section>
 
+<style>.sg{border:2px solid var(--rule);border-radius:18px;padding:18px;margin-top:16px;background:var(--card)}.sg h3{margin-bottom:10px}.sg .set{margin-top:6px}.lk{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.fld{display:grid;gap:4px;font:600 14px "Archivo Narrow";margin:10px 0}.fld select,.fld input{min-height:44px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);padding:6px 10px;font-size:16px;max-width:360px}
+.chk{display:flex;gap:10px;align-items:center;font:600 15px "Archivo Narrow";margin:10px 0}.chk input{width:22px;height:22px;accent-color:var(--drop)}</style>
+<section class="view band" id="v-reglages"><div class="wrap" style="max-width:820px">
+<div class="lab">Personnalise ton entraînement</div><h2>Réglages</h2>
+<div class="sg"><h3>Audio</h3><div class="set" id="setL"></div><div class="vbox" id="setV"></div></div>
+<div class="sg"><h3>Entraînement</h3>
+<label class="fld">Date de l'épreuve<input type="date" id="examDate"></label>
+<label class="fld">Longueur des séries<select id="sLen"><option value="0.6">Courtes (≈ 5 min)</option><option value="1">Normales (≈ 10 min)</option><option value="1.6">Longues (≈ 15 min)</option></select></label>
+<label class="fld">Objectif quotidien (questions)<select id="sGoal"><option>20</option><option>40</option><option>60</option><option>100</option></select></label>
+<label class="chk"><input type="checkbox" id="sAuto"> Lancer l'audio automatiquement à chaque question</label>
+</div>
+<div class="sg"><h3>Sauvegarde</h3><style>.save{margin-top:24px;border:2px solid var(--rule);border-radius:16px;padding:16px;background:var(--card)}#cloud{display:block;margin:4px 0 12px}#cloud.okc{color:var(--ok);font-weight:600}.save textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);padding:10px;font:14px/1.4 ui-monospace,monospace;margin-top:10px}</style>
+<div class="save" style="margin-top:0;border:0;padding:0"><span id="cloud">Progression gardée sur cet appareil.</span>
+<div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn ghost" id="bkCopy">Copier un code de secours</button><button class="btn ghost" id="bkOpen">Restaurer un code</button><button class="btn ghost" id="bkFile">Télécharger une sauvegarde</button><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer">Importer un fichier<input type="file" id="bkIn" accept=".json,application/json" hidden></label></div>
+<div id="bkBox" hidden><textarea id="bkTxt" placeholder="Colle ici ton code de secours"></textarea><div class="row" style="justify-content:flex-start"><button class="btn pink" id="bkLoad">Restaurer</button></div></div><p class="note" id="bkMsg"></p></div>
+</div>
+<div class="sg"><h3>Données</h3><p class="soft" style="margin-top:0">Efface toute ta progression : scores, erreurs, vocabulaire et examens blancs. Les réglages sont conservés.</p><button class="btn ghost" id="reset">Réinitialiser ma progression</button></div>
+</div></section>
 <section class="view band" id="v-examen"><div class="wrap">
 <div class="lab">Format officiel TOEIC Listening &amp; Reading</div><h2>L'épreuve en un coup d'œil</h2>
 <div class="scroll"><table class="fmt stack"><thead><tr><th>Partie</th><th>Contenu</th><th class="r">Questions</th><th>Ce qui est imprimé</th></tr></thead><tbody>
@@ -1267,7 +1286,7 @@ const save=()=>{S.ts=Date.now();try{localStorage.setItem('toeic785',JSON.stringi
 function push(){if(!CDOC)return;if(cBusy){cDirty=true;return}cBusy=true;
  CDOC.set({json:JSON.stringify(S),ts:S.ts||Date.now(),v:1}).then(()=>{cStat='ok';cAt=Date.now()},e=>{cStat=e&&e.code==='quota_exceeded'?'full':'err'}).finally(()=>{cBusy=false;setStat();if(cDirty){cDirty=false;push()}})}
 function setStat(){const el=document.getElementById('cloud');if(!el)return;
- el.textContent=cStat==='ok'?'Progression sauvegardée dans ton compte Claude'+(cAt?' (dernière sauvegarde à '+new Date(cAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':'')+' : tu la retrouves sur tous tes appareils.':cStat==='err'?'Sauvegarde en ligne momentanément indisponible : ta progression est gardée sur cet appareil.':cStat==='full'?'Espace de sauvegarde plein : utilise le code de secours.':'Progression enregistrée sur cet iPhone, même hors ligne. Télécharge une sauvegarde de temps en temps par sécurité.';
+ el.textContent=cStat==='ok'?'Progression sauvegardée dans ton compte Claude'+(cAt?' (dernière sauvegarde à '+new Date(cAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':'')+' : tu la retrouves sur tous tes appareils.':cStat==='err'?'Sauvegarde en ligne momentanément indisponible : ta progression est gardée sur cet appareil.':cStat==='full'?'Espace de sauvegarde plein : utilise le code de secours.':'Progression enregistrée sur cet appareil, même hors ligne. Télécharge une sauvegarde de temps en temps par sécurité.';
  el.className=cStat==='ok'?'okc':''}
 async function cloudInit(){try{if(!window.claude||!window.claude.use){cStat='err';setStat();return}
  const [db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!us){cStat='err';setStat();return}
@@ -1303,14 +1322,19 @@ const MALE=/\bmale|daniel|alex\b|david|guy|ryan|george|james|aaron|arthur|oliver
 const isM=v=>MALE.test(v.name)&&!/female/i.test(v.name),isF=v=>FEM.test(v.name)&&!isM(v);
 function vQual(v){const k=(v.voiceURI||'')+' '+v.name;if(NOVEL.test(v.name)||/eloquence|speech\.synthesis\.voice|novelty/i.test(k))return 0;if(/premium/i.test(k))return 3;if(/super-compact/i.test(k))return 1;if(/enhanced|améliorée|optimisée|qualité|neural|natural|online/i.test(k))return 2;return 1}
 function vScore(v){const q=vQual(v);if(!q)return -100;let s=q*30;if(/super-compact/i.test(v.voiceURI||''))s-=12;if(/google/i.test(v.name))s+=15;if(/microsoft/i.test(v.name))s+=10;if(/samantha|daniel|karen|moira|tessa|ava|evan|zoe|nathan|allison|\btom\b|serena|arthur|martha|catherine|gordon|rishi|aaron|nicky|noelle|joelle|susan|alex|matilda|lee\b|jamie|kate|oliver|stephanie/i.test(v.name))s+=10;if(v.localService===false)s+=3;const d=VK.get(v);if(d&&d.of>1&&d.n===d.of)s+=5;if(/en[-_](in|za|ng)/i.test(v.lang))s-=25;return s}
-const good=()=>VO.filter(v=>vScore(v)>-50);
-function pickV(sex,avoid){const pref=S.set[sex==='M'?'vM':'vW'];let v=findPref(pref);
- if(v&&v!==avoid)return{v,pitch:1,acc:v.lang};
- const ok=good().filter(x=>x!==avoid),sx=ok.filter(sex==='M'?isM:isF).sort((a,b)=>vScore(b)-vScore(a));
- if(sx.length){const bq=vQual(sx[0]),t0=sx.filter(x=>vQual(x)===bq&&vScore(x)>=vScore(sx[0])-6),t1=t0.filter(x=>!/en[-_](in|za|ng)/i.test(x.lang)),top=t1.length?t1:t0,pool=S.set.acc?top:top.filter(x=>/en[-_]us/i.test(x.lang));const c=pool.length?pool:top;v=c[Math.random()*c.length|0];return{v,pitch:1,acc:v.lang}}
- v=v||ok.sort((a,b)=>vScore(b)-vScore(a))[0]||null;return{v,pitch:sex==='M'?.88:1.12,acc:v?v.lang:'en-US'}}
-function castFor(){if(S.set.sys){const d=S.set.acc?shuffle(['en-US','en-GB','en-AU']):['en-US','en-US','en-US'];return{M:{v:null,pitch:1,acc:d[0]},W:{v:null,pitch:1,acc:d[1]},X:{v:null,pitch:.9,acc:d[2]}}}
- const M=pickV('M'),W=pickV('W'),X=pickV('M',M.v);if(X.v===M.v)X.pitch=.8;return{M,W,X}}
+const good=()=>VO.filter(v=>vQual(v)>0&&!/super-compact/i.test(v.voiceURI||''));
+const ACC={'en-US':'américain','en-GB':'britannique','en-AU':'australien','en-CA':'canadien','en-IE':'irlandais','en-NZ':'néo-zélandais','en-ZA':'sud-africain','en-IN':'indien','en-SC':'écossais'};
+const accOf=l=>ACC[String(l).replace('_','-')]||l;
+function pickV(sex,avoid,dl){avoid=avoid||[];const pref=S.set[sex==='M'?'vM':'vW'];
+ if(pref==='@sys')return{v:null,pitch:1,acc:dl||'en-US',sys:1};
+ let v=findPref(pref);if(v&&avoid.indexOf(v)<0)return{v,pitch:1,acc:v.lang};
+ const ok=good().filter(x=>avoid.indexOf(x)<0),sx=ok.filter(sex==='M'?isM:isF).sort((a,b)=>vScore(b)-vScore(a));
+ if(sx.length){const t0=sx.filter(x=>vScore(x)>=vScore(sx[0])-6),t1=t0.filter(x=>!/en[-_](in|za|ng)/i.test(x.lang)),top=t1.length?t1:t0,pool=S.set.acc?top:top.filter(x=>/en[-_]us/i.test(x.lang));const c=pool.length?pool:top;v=c[Math.random()*c.length|0];return{v,pitch:1,acc:v.lang}}
+ v=ok.sort((a,b)=>vScore(b)-vScore(a))[0];if(v)return{v,pitch:sex==='M'?.9:1.1,acc:v.lang};
+ return{v:null,pitch:sex==='M'?.9:1.1,acc:dl||'en-US',sys:1}}
+function castFor(){const d=S.set.acc?shuffle(['en-US','en-GB','en-AU']):['en-US','en-GB','en-US'];
+ const M=pickV('M',[],d[0]),W=pickV('W',M.v?[M.v]:[],d[1]),X=pickV('M',[M.v,W.v].filter(Boolean),d[2]);
+ if(!X.v&&!M.v&&X.acc===M.acc)X.pitch=.85;return{M,W,X}}
 let TT=null;const CV={M:'buttery',W:'airy',X:'rounded'};
 function speak(segs,cast,onEnd){
  if(TT&&S.set.eng!=='device'){const tok=++playTok;try{TT.stop()}catch(e){}
@@ -1324,7 +1348,7 @@ function devSpeak(segs,cast,onEnd){if(!TTS){onEnd&&onEnd(false);return}
  const nx=()=>{if(tok!==playTok)return;if(i>=segs.length){onEnd&&onEnd(true);return}const s=segs[i++],c=cast[s.v]||cast.M;
   const u=new SpeechSynthesisUtterance(s.t);if(c.v){u.voice=c.v;u.lang=c.v.lang}else u.lang=c.acc||'en-US';u.pitch=c.pitch;u.rate=S.set.rate;
   u.onend=()=>setTimeout(nx,s.gap||420);u.onerror=()=>{if(tok===playTok)setTimeout(nx,60)};speechSynthesis.speak(u)};
- setTimeout(nx,120)}
+ nx()}
 const stopTalk=()=>{playTok++;try{TTS&&speechSynthesis.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}};
 
 /* ---------- statistiques ---------- */
@@ -1337,7 +1361,7 @@ function estimate(){const lm=S.mocks.filter(m=>m.t!=='p5').slice(-1)[0];let L=se
 
 /* ---------- tableau de bord ---------- */
 function streak(){let n=0,d=new Date();const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
- if(!S.days[key(d)])d.setDate(d.getDate()-1);while(S.days[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
+ if(!(key(d) in S.days))d.setDate(d.getDate()-1);while(key(d) in S.days){n++;d.setDate(d.getDate()-1)}return n}
 function weakest(){let w=null,wp=2;for(const p in PARTS){const t=S.st[p];const pc=t&&t[1]>=4?t[0]/t[1]:-1;if(pc<wp){wp=pc;w=p}}return{p:w,pc:wp}}
 function dash(){const e=estimate();const tot=e.l!=null&&e.r!=null?e.l+e.r:null;
  $('#estBig').innerHTML=(tot==null?'—':tot)+'<small> / 990</small>';
@@ -1356,8 +1380,9 @@ function dash(){const e=estimate();const tot=e.l!=null&&e.r!=null?e.l+e.r:null;
  $('#totalN').textContent=Object.values(S.st).reduce((a,t)=>a+t[1],0);
  const vm=Object.values(S.voc).filter(v=>v[0]>=4).length;$('#vocN').textContent=vm+' mot'+(vm>1?'s':'')+' maîtrisé'+(vm>1?'s':'')+' sur '+VW.length;
  const ms=S.mocks.filter(m=>m.t!=='p5');$('#mockN').textContent=ms.length?ms[ms.length-1].L+ms[ms.length-1].R:'—';$('#mockH').textContent=ms.length?'Dernier score · '+ms.length+' examen'+(ms.length>1?'s':'')+' passé'+(ms.length>1?'s':''):'Aucun pour l\'instant.';
- $('#examDate').value=S.exam||'';
- if(S.exam){const n=dnum(S.exam)-dnum(today());$('#countdown').textContent=n>0?'J-'+n+' · '+Math.ceil(n/7)+' semaine'+(n>7?'s':'')+' de préparation':n===0?'C\'est aujourd\'hui. Bonne chance !':'Épreuve passée.'}else $('#countdown').textContent='Indique ta date pour un compte à rebours.';
+
+ const gl=S.set.goal||40;$('#goalN').textContent=Math.min(td,gl)+' / '+gl;$('#goalBar').style.width=Math.min(100,td/gl*100)+'%';errBadge();
+ if(S.exam){const n=dnum(S.exam)-dnum(today());$('#cdN').textContent=n>0?'J-'+n:n===0?'Jour J':'Passée';$('#countdown').textContent=n>0?'J-'+n+' · '+Math.ceil(n/7)+' semaine'+(n>7?'s':'')+' de préparation':n===0?'C\'est aujourd\'hui. Bonne chance !':'Épreuve passée.'}else{$('#cdN').textContent='—';$('#countdown').innerHTML='Indique ta date dans les <a href="#reglages">Réglages</a>.'}
  $('#mockList').innerHTML=S.mocks.length?'<table><thead><tr><th>Date</th><th>Type</th><th class="r">Score</th></tr></thead><tbody>'+S.mocks.slice(-8).reverse().map(m=>'<tr><td>'+esc(m.d)+'</td><td>'+(m.t==='p5'?'Sprint P5':m.t==='real'?'Officiel 200':m.t==='half'?'Demi':m.t==='mini'?'Mini':'Complet')+'</td><td class="r">'+(m.t==='p5'?esc(m.ok+'/'+m.n):'<b>'+(m.L+m.R)+'</b> ('+m.L+' + '+m.R+')')+'</td></tr>').join('')+'</tbody></table>':'Aucun examen blanc pour l\'instant.'}
 
 /* ---------- cartes de parties ---------- */
@@ -1368,17 +1393,16 @@ function partCards(){const c=s=>Object.keys(PARTS).filter(p=>PARTS[p].s===s).map
  voiceUI();$('#sRate').onchange=e=>{S.set.rate=+e.target.value;save()};$('#sAcc').onchange=e=>{S.set.acc=e.target.checked;save()};$('#sTxt').onchange=e=>{S.set.txt=e.target.checked;save()}}
 
 function voiceUI(){const b=$('#setV');if(!b)return;
- const eng=TT?'<div class="lab">Moteur audio</div><div class="vg"><label>Voix utilisées pour l\'écoute<select id="vE"><option value="claude"'+(S.set.eng!=='device'?' selected':'')+'>Voix de Claude (naturelles, recommandé)</option><option value="device"'+(S.set.eng==='device'?' selected':'')+'>Voix de l\'iPhone (accents variés)</option></select></label></div><p class="note" style="margin:0 0 10px">Les voix de Claude sont très naturelles mais gardent un seul accent. Celles de l\'iPhone permettent d\'entendre les accents britannique et australien si tu les as téléchargées.</p>':'';
- if(!TTS){b.innerHTML=eng+(TT?'<button class="btn ghost" id="vT">Tester les voix</button>':'');bindV();return}
- const vs=S.set.allV?VA.slice().sort((a,c)=>(/^en/i.test(c.lang)-/^en/i.test(a.lang))||a.lang.localeCompare(c.lang)||a.name.localeCompare(c.name)):good().sort((a,c)=>vScore(c)-vScore(a)),hq=VO.filter(v=>vQual(v)>=2).length;
- const opt=sel=>'<option value="">Automatique (meilleure voix)</option>'+vs.map(v=>'<option value="'+esc(VK.has(v)?vk(v):v.voiceURI+'#1')+'"'+(findPref(sel)===v?' selected':'')+'>'+(vQual(v)>=2?'★ ':'')+esc(v.name)+((VK.get(v)||{}).of>1&&!/compact/i.test(v.voiceURI||'')?' (version '+VK.get(v).n+')':'')+' · '+(/super-compact/i.test(v.voiceURI||'')?'Basique':['Gadget','Standard','De qualité','Premium'][vQual(v)])+' · '+esc(v.lang)+'</option>').join('');
- b.innerHTML=eng+'<div class="lab">Voix de l\'iPhone</div><p class="note" style="margin:4px 0 0">'+VA.length+' voix transmises par l\'iPhone, dont '+VO.length+' en anglais et <b>'+hq+'</b> de haute qualité (★).</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font:600 14px Archivo Narrow"><input type="checkbox" id="vAll" style="width:22px;height:22px;accent-color:var(--drop)"'+(S.set.allV?' checked':'')+'> Afficher toutes les voix (toutes langues, sans filtre)</label><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font:600 14px Archivo Narrow"><input type="checkbox" id="vSys" style="width:22px;height:22px;accent-color:var(--drop)"'+(S.set.sys?' checked':'')+'> Utiliser les voix choisies dans les Réglages de l\'iPhone (essai)</label><p class="note" style="margin:4px 0 0">Si les deux versions d\'une voix sonnent pareil, coche cette case. Dans Réglages → Accessibilité → Contenu énoncé → Voix → Anglais, touche le nom de la voix premium voulue pour la sélectionner (coche), puis « Tester les voix » ici.</p><div class="vg"><label>Voix masculine<select id="vM">'+opt(S.set.vM)+'</select></label><label>Voix féminine<select id="vW">'+opt(S.set.vW)+'</select></label></div><button class="btn ghost" id="vT">Tester les voix</button>'+
- '<div class="tip"'+(hq>=2?' hidden':'')+' id="vTip"><b>Pourquoi les voix restent basiques ?</b> Sur iPhone, Apple ne donne aux apps web que les versions de base de ses voix (« compact » et « super-compact »), même quand tu as téléchargé les versions premium : celles-ci restent réservées à Siri et aux apps de l\'App Store. L\'app choisit automatiquement la meilleure voix disponible (compact plutôt que super-compact). Pour un rendu vraiment naturel, utilise la version de l\'app dans Claude, réglée sur « Voix de Claude ».</div>'+(hq>=2?'<button class="mini" style="margin-left:8px" onclick="this.previousElementSibling.hidden=false;this.remove()">Pourquoi les voix restent basiques ?</button>':'')+'<details class="trans"><summary>Détails techniques des voix</summary>'+VO.map(v=>'<p class="note" style="margin:2px 0;overflow-wrap:anywhere">'+esc(v.name)+' · '+esc(v.lang)+' · '+esc(v.voiceURI)+(v.localService?'':' · en ligne')+'</p>').join('')+'</details>';
+ const eng=TT?'<label class="fld">Moteur audio<select id="vE"><option value="claude"'+(S.set.eng!=='device'?' selected':'')+'>Voix de Claude (naturelles)</option><option value="device"'+(S.set.eng==='device'?' selected':'')+'>Voix de l\'appareil (accents variés)</option></select></label>':'';
+ if(!TTS){b.innerHTML=eng+(TT?'<button class="btn ghost" id="vT">Tester les voix</button>':'<p class="note">La synthèse vocale n\'est pas disponible sur ce navigateur : le texte sera affiché à la place.</p>');bindV();return}
+ const vs=good().sort((a,c)=>vScore(c)-vScore(a));
+ const lab=v=>(vQual(v)>=2?'★ ':'')+esc(v.name)+' · '+(['','standard','de qualité','premium'][vQual(v)])+' · '+esc(accOf(v.lang));
+ const opt=sel=>'<option value=""'+(!sel?' selected':'')+'>Automatique (meilleure voix)</option><option value="@sys"'+(sel==='@sys'?' selected':'')+'>Voix choisie dans les Réglages de l\'iPhone</option>'+vs.map(v=>'<option value="'+esc(vk(v))+'"'+(sel&&sel!=='@sys'&&findPref(sel)===v?' selected':'')+'>'+lab(v)+'</option>').join('');
+ b.innerHTML=eng+(TT&&S.set.eng!=='device'?'<p class="note" style="margin-top:0">Les choix ci-dessous servent quand le moteur est réglé sur « Voix de l\'appareil ».</p>':'')+'<p class="note" style="margin:4px 0 0">'+vs.length+' voix anglaises utilisables'+(vs.length?'':' : l\'app utilisera la voix des Réglages de l\'iPhone')+'. Les voix gadget et les versions « super-compact » sont exclues.</p><div class="vg"><label>Voix masculine<select id="vM">'+opt(S.set.vM)+'</select></label><label>Voix féminine<select id="vW">'+opt(S.set.vW)+'</select></label></div><button class="btn ghost" id="vT">Tester les voix</button><p class="note">Dans les dialogues, chaque personne reçoit une voix différente. Choisir une voix dans la liste la fait entendre aussitôt.</p>'+
+ '<details class="trans"><summary>Pourquoi pas les voix premium de l\'iPhone ?</summary><p class="note">Apple ne donne aux apps web que les versions de base de ses voix, même quand les versions premium sont téléchargées : celles-ci restent réservées à Siri et aux apps de l\'App Store. L\'option « Voix choisie dans les Réglages de l\'iPhone » laisse iOS utiliser la voix réglée dans Réglages → Accessibilité → Lire et énoncer → Voix → Anglais.</p></details>';
 bindV()}
-function bindV(){const m=$('#vM'),w=$('#vW'),e2=$('#vE');const hear=k=>{const v=findPref(k);if(!v)return;const c={M:{v,pitch:1,acc:v.lang}};devSpeak([{v:'M',t:'Hello, this is '+v.name+'. The meeting has been moved to Thursday at ten.'}],c)};
- if(m)m.onchange=e=>{S.set.vM=e.target.value;save();hear(e.target.value)};if(w)w.onchange=e=>{S.set.vW=e.target.value;save();hear(e.target.value)};if(e2)e2.onchange=e=>{S.set.eng=e.target.value;save()};
- const vy=$('#vSys');if(vy)vy.onchange=e=>{S.set.sys=e.target.checked;save()};
- const va=$('#vAll');if(va)va.onchange=e=>{S.set.allV=e.target.checked;save();voiceUI()};
+function bindV(){const m=$('#vM'),w=$('#vW'),e2=$('#vE');const hear=k=>{const v=k==='@sys'?null:findPref(k);if(k!=='@sys'&&!v)return;const c={M:{v,pitch:1,acc:v?v.lang:'en-US'}};devSpeak([{v:'M',t:(v?'Hello, this is '+v.name+'. ':'Hello. ')+'The meeting has been moved to Thursday at ten.'}],c)};
+ if(m)m.onchange=e=>{S.set.vM=e.target.value;save();hear(e.target.value)};if(w)w.onchange=e=>{S.set.vW=e.target.value;save();hear(e.target.value)};if(e2)e2.onchange=e=>{S.set.eng=e.target.value;save();voiceUI()};
  const t=$('#vT');if(t)t.onclick=()=>{const c=castFor();speak([{v:'M',t:'Good morning. The meeting has been moved to Thursday at ten.'},{v:'W',t:'Thanks for letting me know. I will update the schedule.'}],c)}}
 
 function gfx(g){const ln=g.split('\n'),rows=ln.slice(1).map(l=>l.split(/\s+[—→]\s+/));const n=Math.max(...rows.map(r=>r.length));
@@ -1386,10 +1410,10 @@ function gfx(g){const ln=g.split('\n'),rows=ln.slice(1).map(l=>l.split(/\s+[—�
 /* ---------- moteur de session ---------- */
 let R=null,timer=null;
 function pickUnits(p,n){const b=PARTS[p].b.map((_,i)=>i);return shuffle(b).sort((a,c)=>(S.seen[p+'-'+a]||0)-(S.seen[p+'-'+c]||0)).slice(0,n)}
-function start(units,mode,opt={}){R={units,mode,k:0,ans:[],t:opt.t||'',title:opt.title||'',limit:opt.limit||0,tStart:0,rOnly:opt.rOnly};
+function start(units,mode,opt={}){$('#foot').style.display='';R={units,mode,k:0,ans:[],t:opt.t||'',title:opt.title||'',limit:opt.limit||0,tStart:0,rOnly:opt.rOnly};
  if(R.mode==='exam'&&R.limit&&R.rOnly){R.tStart=Date.now()}
  $('#run').classList.add('on');document.body.style.overflow='hidden';show()}
-function practice(p,n){start(pickUnits(p,n||PARTS[p].len).map(i=>unit(p,i)),'practice',{title:'Partie '+p})}
+function practice(p,n){start(pickUnits(p,n||Math.max(1,Math.round(PARTS[p].len*(+S.set.len||1)))).map(i=>unit(p,i)),'practice',{title:'Partie '+p})}
 function close(){stopTalk();clearInterval(timer);timer=null;R=null;$('#run').classList.remove('on');document.body.style.overflow='';dash();partCards();errs()}
 function qCount(){return R.units.reduce((a,u)=>a+u.qs.length,0)}
 function show(){const u=R.units[R.k];stopTalk();R.cur=u;u.res=u.res||u.qs.map(()=>null);u.played=0;
@@ -1410,7 +1434,7 @@ function show(){const u=R.units[R.k];stopTalk();R.cur=u;u.res=u.res||u.qs.map(()
  $('#rin').innerHTML=h;window.scrollTo&&$('#run').scrollTo(0,0);
  $('#next').disabled=!exam;$('#next').textContent=R.k===R.units.length-1?'Terminer':'Suivant';$('#fNote').textContent=exam?'Mode examen : correction à la fin.':'';
  const pb=$('#play');if(pb){pb.onclick=()=>togglePlay(u);if(!TTS&&!TT)pb.disabled=true;
-  if(exam&&TTS)setTimeout(()=>{if(R&&R.cur===u)togglePlay(u)},500)}
+  if((exam||S.set.auto)&&(TTS||TT))togglePlay(u)}
  if(R.mode==='exam'&&R.limit&&!L&&!R.tStart)R.tStart=Date.now();
  clock()}
 function segsOf(u){if(u.p===1)return u.qs[0].ord.map((o,k)=>({v:k%2?'M':'W',t:LET[k]+'. '+u.qs[0].opts[o],gap:700}));
@@ -1463,9 +1487,10 @@ function mock(t){$('#foot').style.display='';
  const rq=u.filter(x=>x.p>=5).reduce((a,x)=>a+x.qs.length,0);start(u,'exam',{t,limit:c[2]||Math.round(rq*45)})}
 
 /* ---------- erreurs ---------- */
+function errBadge(){const n=Object.keys(S.err).length;$('#errB').textContent=n?String(n):''}
 function errRun(){const ids=shuffle(Object.keys(S.err)).slice(0,12);if(!ids.length)return;$('#foot').style.display='';
  start(ids.map(id=>{const[p,i]=id.split('-');return unit(p,+i)}),'errors')}
-function errs(){const ids=Object.keys(S.err),by={};ids.forEach(id=>{const p=id.split('-')[0];by[p]=(by[p]||0)+1});
+function errs(){errBadge();const ids=Object.keys(S.err),by={};ids.forEach(id=>{const p=id.split('-')[0];by[p]=(by[p]||0)+1});
  $('#eBody').innerHTML=ids.length?'<div class="cards" style="margin:16px 0">'+Object.keys(PARTS).filter(p=>by[p]).map(p=>'<div class="card"><span class="lab">Partie '+p+'</span><b class="n">'+by[p]+'</b><span class="soft">'+PARTS[p].n+'</span></div>').join('')+'</div><button class="btn pink" data-err="1">Refaire '+Math.min(12,ids.length)+' unités ratées</button> <button class="mini" id="clrE">Vider le carnet</button>':'<div class="card" style="margin-top:16px"><b>Carnet vide.</b> <span class="soft">Entraîne-toi : chaque erreur viendra se ranger ici.</span></div>';
  const c=$('#clrE');if(c)c.onclick=()=>{if(c.dataset.k){S.err={};save();errs()}else{c.dataset.k=1;c.textContent='Confirmer : vider ?'}}}
 
@@ -1484,7 +1509,7 @@ function vDeck(){const d=dnum(today()),pool=VW.filter(v=>vTh==='Tous'||v.th===vT
  const due=pool.filter(v=>S.voc[v.w]&&S.voc[v.w][1]<=d),fresh=shuffle(pool.filter(v=>!S.voc[v.w])).slice(0,12);return shuffle(due).concat(fresh)}
 function vRender(){const b=$('#vBody');
  if(vMode==='list'){const q=vSearch.toLowerCase(),rows=VW.filter(v=>(vTh==='Tous'||v.th===vTh)&&(!q||v.w.toLowerCase().includes(q)||v.f.toLowerCase().includes(q)));
-  b.innerHTML='<input class="search" id="vS" placeholder="Chercher un mot (anglais ou français)" value="'+esc(vSearch)+'"><p class="note">'+rows.length+' entrées</p><table class="stack"><thead><tr><th>Anglais</th><th>Français</th><th>Maîtrise</th></tr></thead><tbody>'+rows.map(v=>'<tr><td><button class="spk" data-say="'+esc(v.w)+'" aria-label="Écouter">'+svgSpk+'</button> <b>'+esc(v.w)+'</b></td><td>'+esc(v.f)+'</td><td class="dots">'+[1,2,3,4,5].map(k=>'<i class="'+(box(v.w)>=k?'f':'')+'"></i>').join('')+'</td></tr>').join('')+'</tbody></table>';
+  b.innerHTML='<input class="search" id="vS" placeholder="Chercher un mot (anglais ou français)" value="'+esc(vSearch)+'"><p class="note">'+rows.length+' entrées</p><table><thead><tr><th>Anglais</th><th>Français</th><th>Maîtrise</th></tr></thead><tbody>'+rows.map(v=>'<tr><td><button class="spk" data-say="'+esc(v.w)+'" aria-label="Écouter">'+svgSpk+'</button> <b>'+esc(v.w)+'</b></td><td>'+esc(v.f)+'</td><td class="dots">'+[1,2,3,4,5].map(k=>'<i class="'+(box(v.w)>=k?'f':'')+'"></i>').join('')+'</td></tr>').join('')+'</tbody></table>';
   const s=$('#vS');s.oninput=e=>{vSearch=e.target.value;const p=e.target.selectionStart;vRender();const n=$('#vS');n.focus();n.setSelectionRange(p,p)};return}
  if(vMode==='qcm'){const pool=VW.filter(v=>vTh==='Tous'||v.th===vTh);vCur=pool[Math.random()*pool.length|0];
   const wrong=shuffle(VW.filter(v=>v.th===vCur.th&&v.f!==vCur.f)).slice(0,3),opts=shuffle([vCur].concat(wrong));
@@ -1508,10 +1533,10 @@ function plan(){const m=S.pm||40;$('#pMin').value=m;const days=S.exam?dnum(S.exa
  $('#pBody').innerHTML=Array.from({length:wks},(_,i)=>{const t=T[ph(i)];return'<div class="wk"><span class="lab">Semaine '+(i+1)+(S.exam&&days>0?' · du '+new Date(Date.now()+i*7*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'')+'</span><h3>'+t[0]+'</h3><ul>'+t.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}).join('')}
 
 /* ---------- routage et événements ---------- */
-const VIEWS=['accueil','ecoute','lecture','blanc','vocab','grammaire','pieges','erreurs','plan','examen'];
+const VIEWS=['accueil','ecoute','lecture','blanc','vocab','grammaire','pieges','erreurs','plan','examen','reglages'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
  const on=$('#nav a.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
- if(v==='accueil')dash();if(v==='vocab'){vTheme();vRender()}if(v==='erreurs')errs();if(v==='plan')plan();window.scrollTo(0,0)}
+ if(v==='accueil')dash();if(v==='vocab'){vTheme();vRender()}if(v==='erreurs')errs();if(v==='plan')plan();if(v==='reglages'){setUI();partCards()}window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.go)practice(t.dataset.go);else if(t.dataset.mock)mock(t.dataset.mock);else if(t.dataset.err)errRun();else if(t.dataset.gram)gramRun(t.dataset.gram);
@@ -1526,10 +1551,12 @@ $('#next').onclick=nextU;
 $('#quit').onclick=()=>{if(R&&R.mode==='exam'&&!$('#quit').dataset.k){$('#quit').dataset.k=1;$('#fNote').textContent='Appuie encore sur × pour abandonner l\'examen.';setTimeout(()=>delete $('#quit').dataset.k,3000);return}close()};
 addEventListener('keydown',e=>{if(!R||!$('#run').classList.contains('on'))return;if(e.key==='Escape')$('#quit').click();const k='abcd'.indexOf(e.key.toLowerCase());
  if(k>=0){const q=$$('.q');const target=q.find(x=>{const j=+x.dataset.j;return R.cur.res[j]==null})||q[q.length-1];if(target){const b=target.querySelectorAll('.opt')[k];b&&b.click()}}
- if(e.key==='Enter'&&!$('#next').disabled&&$('#foot').style.display!=='none'){e.preventDefault();nextU()}});
+ if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!$('#next').disabled&&$('#foot').style.display!=='none'){e.preventDefault();nextU()}});
 $('#examDate').onchange=e=>{S.exam=e.target.value;save();dash()};
+function setUI(){$('#examDate').value=S.exam||'';$('#sLen').value=String(S.set.len||1);$('#sGoal').value=String(S.set.goal||40);$('#sAuto').checked=!!S.set.auto;setStat()}
+$('#sLen').onchange=e=>{S.set.len=+e.target.value;save()};$('#sGoal').onchange=e=>{S.set.goal=+e.target.value;save()};$('#sAuto').onchange=e=>{S.set.auto=e.target.checked;save()};
 $('#pMin').onchange=e=>{S.pm=+e.target.value;save();plan()};
-$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.k){b.dataset.k=1;b.textContent='Confirmer la remise à zéro';return}S=def();save();b.textContent='Réinitialiser';delete b.dataset.k;dash();partCards()};
+$('#reset').onclick=e=>{const b=e.target;if(!b.dataset.k){b.dataset.k=1;b.textContent='Confirmer la remise à zéro';return}const keep=S.set;S=def();S.set=keep;save();b.textContent='Réinitialiser ma progression';delete b.dataset.k;dash();partCards()};
 $('#bkCopy').onclick=()=>{let code='';try{code='TOEIC785:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
  const done=ok=>{$('#bkMsg').textContent=ok?'Code copié. Colle-le dans tes notes pour le garder en lieu sûr.':'Copie automatique impossible : sélectionne le code ci-dessus et copie-le.';if(!ok){$('#bkBox').hidden=false;$('#bkTxt').value=code;$('#bkTxt').select()}};
  try{navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
