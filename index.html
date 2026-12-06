@@ -1339,7 +1339,8 @@ let TT=null;const CV={M:'buttery',W:'airy',X:'rounded'};
 function speak(segs,cast,onEnd){
  if(TT&&S.set.eng!=='device'){const tok=++playTok;try{TT.stop()}catch(e){}
   const lines=segs.map(x=>({text:x.t,voice:CV[x.v]||'glassy',language:'en',rate:S.set.rate}));
-  TT.speak(lines).then(()=>{if(tok===playTok)onEnd&&onEnd(true)},e=>{if(tok!==playTok)return;const c=e&&e.code;
+  const run=segs.some(x=>x.seq)?(async()=>{for(let i=0;i<lines.length;i++){if(tok!==playTok)return;await TT.speak([lines[i]]);if(i<lines.length-1)await new Promise(r=>setTimeout(r,segs[i].gap||300))}})():TT.speak(lines);
+  run.then(()=>{if(tok===playTok)onEnd&&onEnd(true)},e=>{if(tok!==playTok)return;const c=e&&e.code;
    if(c==='not_granted'){TT=null;voiceUI()}if(c==='viewer_stopped'){onEnd&&onEnd(false);return}
    playTok--;devSpeak(segs,cast,onEnd)});return}
  devSpeak(segs,cast,onEnd)}
@@ -1389,8 +1390,8 @@ function dash(){const e=estimate();const tot=e.l!=null&&e.r!=null?e.l+e.r:null;
 const svgPlay='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',svgStop='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>',svgSpk='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg>';
 function partCards(){const c=s=>Object.keys(PARTS).filter(p=>PARTS[p].s===s).map(p=>{const t=S.st[p];return'<div class="pcard"><div class="top2"><h3>'+PARTS[p].n+'</h3><span class="num">'+p+'</span></div><p class="soft">'+PARTS[p].d+'</p><p class="note">'+nQ(p)+' questions dans la banque · '+(t?Math.round(t[0]/t[1]*100)+' % de réussite':'pas encore commencé')+'</p><button class="btn" data-go="'+p+'">S\'entraîner</button></div>'}).join('');
  $('#lCards').innerHTML=c('L');$('#rCards').innerHTML=c('R');
- $('#setL').innerHTML=(TTS?'':'<b>La synthèse vocale n\'est pas disponible sur ce navigateur : le texte sera affiché à la place.</b>')+'<label>Vitesse <select id="sRate">'+[[.8,'Lente'],[.9,'Modérée'],[.95,'Naturelle'],[1.05,'Rapide (jour J)']].map(o=>'<option value="'+o[0]+'"'+(S.set.rate==o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label><label><input type="checkbox" id="sAcc"'+(S.set.acc?' checked':'')+'> Accents variés</label><label><input type="checkbox" id="sTxt"'+(S.set.txt?' checked':'')+'> Afficher le texte pendant l\'écoute</label>';
- voiceUI();$('#sRate').onchange=e=>{S.set.rate=+e.target.value;save()};$('#sAcc').onchange=e=>{S.set.acc=e.target.checked;save()};$('#sTxt').onchange=e=>{S.set.txt=e.target.checked;save()}}
+ $('#setL').innerHTML=(TTS?'':'<b>La synthèse vocale n\'est pas disponible sur ce navigateur : le texte sera affiché à la place.</b>')+'<label>Vitesse <select id="sRate">'+[[.8,'Lente'],[.9,'Modérée'],[.95,'Naturelle'],[1.05,'Rapide (jour J)']].map(o=>'<option value="'+o[0]+'"'+(S.set.rate==o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label><label><input type="checkbox" id="sAcc"'+(S.set.acc?' checked':'')+'> Accents variés</label><label><input type="checkbox" id="sTxt"'+(S.set.txt?' checked':'')+'> Afficher le texte pendant l\'écoute</label><label>Pause après chaque lettre (A, B, C…) <select id="sPause">'+[[.6,'Courte'],[1,'Normale'],[1.6,'Longue'],[2.2,'Très longue']].map(o=>'<option value="'+o[0]+'"'+((+S.set.pause||1)==o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>';
+ voiceUI();$('#sRate').onchange=e=>{S.set.rate=+e.target.value;save()};$('#sAcc').onchange=e=>{S.set.acc=e.target.checked;save()};$('#sTxt').onchange=e=>{S.set.txt=e.target.checked;save()};$('#sPause').onchange=e=>{S.set.pause=+e.target.value;save()}}
 
 function voiceUI(){const b=$('#setV');if(!b)return;
  const eng=TT?'<label class="fld">Moteur audio<select id="vE"><option value="claude"'+(S.set.eng!=='device'?' selected':'')+'>Voix de Claude (naturelles)</option><option value="device"'+(S.set.eng==='device'?' selected':'')+'>Voix de l\'appareil (accents variés)</option></select></label>':'';
@@ -1437,8 +1438,9 @@ function show(){const u=R.units[R.k];stopTalk();R.cur=u;u.res=u.res||u.qs.map(()
   if((exam||S.set.auto)&&(TTS||TT))togglePlay(u)}
  if(R.mode==='exam'&&R.limit&&!L&&!R.tStart)R.tStart=Date.now();
  clock()}
-function segsOf(u){if(u.p===1)return u.qs[0].ord.map((o,k)=>({v:k%2?'M':'W',t:LET[k]+'. '+u.qs[0].opts[o],gap:700}));
- if(u.p===2){const q=u.qs[0];return[{v:'W',t:q.prompt,gap:900}].concat(q.ord.map((o,k)=>({v:'M',t:LET[k]+'. '+q.opts[o],gap:650})))}
+function segsOf(u){const pm=+S.set.pause||1,opt=(v,k,t)=>[{v,t:LET[k]+'.',gap:Math.round(1000*pm),seq:1},{v,t,gap:Math.round(1800*pm),seq:1}];
+ if(u.p===1)return u.qs[0].ord.flatMap((o,k)=>opt(k%2?'M':'W',k,u.qs[0].opts[o]));
+ if(u.p===2){const q=u.qs[0];return[{v:'W',t:q.prompt,gap:Math.round(1500*pm),seq:1}].concat(q.ord.flatMap((o,k)=>opt('M',k,q.opts[o])))}
  if(u.p===3)return u.lines.map(l=>({v:l.v,t:l.t,gap:350}));const sv=Math.random()<.5?'M':'W';return u.talk.split(/(?<=[.!?])\s+(?=[A-Z"“])/).filter(Boolean).map(t=>({v:sv,t:t.trim(),gap:180}))}
 function togglePlay(u){const pb=$('#play'),pl=$('#player');if(!pb)return;
  if(pl.classList.contains('playing')){stopTalk();pl.classList.remove('playing');pb.innerHTML=svgPlay;pb.classList.remove('on');return}
