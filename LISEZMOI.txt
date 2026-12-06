@@ -1,0 +1,28 @@
+TOEIC 785+ — version autonome (sans Claude)
+
+Ce dossier contient l'app complète : 669 questions, 456 mots, examens blancs,
+fonctionnement hors ligne une fois installée.
+
+Pour l'installer sur iPhone, il faut d'abord la mettre en ligne (gratuit) :
+
+MÉTHODE 1 — GitHub Pages (permanent, recommandé)
+1. Crée un compte sur github.com.
+2. « New repository », nom : toeic, coche « Public », puis « Create repository ».
+3. « uploading an existing file » : glisse TOUS les fichiers de ce dossier
+   (pas le dossier lui-même), puis « Commit changes ».
+4. Settings > Pages > Branch : main, dossier / (root) > Save.
+5. Après 1 à 2 minutes, l'adresse s'affiche : https://TON-PSEUDO.github.io/toeic/
+
+MÉTHODE 2 — Netlify Drop (le plus rapide, depuis un ordinateur)
+1. Va sur app.netlify.com/drop et glisse ce dossier dans la page.
+2. Crée un compte gratuit pour que le site ne soit pas supprimé.
+
+INSTALLATION SUR L'IPHONE
+1. Ouvre l'adresse dans Safari (pas dans une autre app).
+2. Bouton Partager > « Sur l'écran d'accueil » > Ajouter.
+3. Ouvre l'app une première fois avec internet : ensuite elle marche hors ligne.
+
+SAUVEGARDE
+La progression reste sur l'iPhone. Dans le Tableau de bord, utilise
+« Télécharger une sauvegarde » de temps en temps et garde le fichier dans
+Fichiers ou iCloud Drive (« Importer un fichier » pour la récupérer).
