@@ -1325,15 +1325,15 @@ function vScore(v){const q=vQual(v);if(!q)return -100;let s=q*30;if(/super-compa
 const good=()=>VO.filter(v=>vQual(v)>0&&!/super-compact/i.test(v.voiceURI||''));
 const ACC={'en-US':'américain','en-GB':'britannique','en-AU':'australien','en-CA':'canadien','en-IE':'irlandais','en-NZ':'néo-zélandais','en-ZA':'sud-africain','en-IN':'indien','en-SC':'écossais'};
 const accOf=l=>ACC[String(l).replace('_','-')]||l;
-function pickV(sex,avoid,dl){avoid=avoid||[];const pref=S.set[sex==='M'?'vM':'vW'];
+function pickV(sex,avoid,dl,det){avoid=avoid||[];const pref=S.set[sex==='M'?'vM':'vW'];
  if(pref==='@sys')return{v:null,pitch:1,acc:dl||'en-US',sys:1};
  let v=findPref(pref);if(v&&avoid.indexOf(v)<0)return{v,pitch:1,acc:v.lang};
  const ok=good().filter(x=>avoid.indexOf(x)<0),sx=ok.filter(sex==='M'?isM:isF).sort((a,b)=>vScore(b)-vScore(a));
- if(sx.length){const t0=sx.filter(x=>vScore(x)>=vScore(sx[0])-6),t1=t0.filter(x=>!/en[-_](in|za|ng)/i.test(x.lang)),top=t1.length?t1:t0,pool=S.set.acc?top:top.filter(x=>/en[-_]us/i.test(x.lang));const c=pool.length?pool:top;v=c[Math.random()*c.length|0];return{v,pitch:1,acc:v.lang}}
+ if(sx.length){const t0=sx.filter(x=>vScore(x)>=vScore(sx[0])-6),t1=t0.filter(x=>!/en[-_](in|za|ng)/i.test(x.lang)),top=t1.length?t1:t0,pool=S.set.acc?top:top.filter(x=>/en[-_]us/i.test(x.lang));const c=pool.length?pool:top;v=det?(c.find(x=>/en[-_]us/i.test(x.lang))||c[0]):c[Math.random()*c.length|0];return{v,pitch:1,acc:v.lang}}
  v=ok.sort((a,b)=>vScore(b)-vScore(a))[0];if(v)return{v,pitch:sex==='M'?.9:1.1,acc:v.lang};
  return{v:null,pitch:sex==='M'?.9:1.1,acc:dl||'en-US',sys:1}}
 function castFor(){const d=S.set.acc?shuffle(['en-US','en-GB','en-AU']):['en-US','en-GB','en-US'];
- const M=pickV('M',[],d[0]),W=pickV('W',M.v?[M.v]:[],d[1]),X=pickV('M',[M.v,W.v].filter(Boolean),d[2]);
+ const M=pickV('M',[],d[0]),W=pickV('W',S.set.vW?[]:(M.v?[M.v]:[]),d[1]),X=S.set.vM?Object.assign({},M,{pitch:.85}):pickV('M',[M.v,W.v].filter(Boolean),d[2]);
  if(!X.v&&!M.v&&X.acc===M.acc)X.pitch=.85;return{M,W,X}}
 let TT=null;const CV={M:'buttery',W:'airy',X:'rounded'};
 function speak(segs,cast,onEnd){
@@ -1503,7 +1503,7 @@ $('#tList').innerHTML=TRAPS.map(t=>'<div class="card"><h3>'+t[0]+'</h3><ul>'+t[1
 const VW=[];for(const th in VOC)VOC[th].split(';').forEach(x=>{const k=x.indexOf('=');VW.push({w:x.slice(0,k),f:x.slice(k+1),th})});
 let vMode='cards',vTh='Tous',vQ=[],vCur=null,vFlip=false,vSearch='';
 const box=w=>(S.voc[w]||[0])[0];
-const sayW=w=>{const c=castFor();speak([{v:Math.random()<.5?'M':'W',t:w}],c)};
+const sayW=w=>{const sx=S.set.vW?'W':S.set.vM?'M':'W';const c={M:pickV(sx,[],'en-US',1)};speak([{v:'M',t:w}],c)};
 function vTheme(){$('#vCount').textContent=VW.length;const th=['Tous'].concat(Object.keys(VOC));$('#vThemes').innerHTML=th.map(t=>'<button class="chip'+(t===vTh?' on':'')+'" data-th="'+esc(t)+'">'+esc(t)+'</button>').join('')}
 function vDeck(){const d=dnum(today()),pool=VW.filter(v=>vTh==='Tous'||v.th===vTh);
  const due=pool.filter(v=>S.voc[v.w]&&S.voc[v.w][1]<=d),fresh=shuffle(pool.filter(v=>!S.voc[v.w])).slice(0,12);return shuffle(due).concat(fresh)}
