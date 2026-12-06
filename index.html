@@ -1184,7 +1184,7 @@ function unit(p,i){p=+p;const r=PARTS[p].b[i],u={p,i,id:p+'-'+i};
 /* ---------- voix ---------- */
 const TTS='speechSynthesis' in window;let VO=[],playTok=0;
 let VK=new Map(),VA=[];
-const loadV=()=>{try{VA=speechSynthesis.getVoices().slice();VO=VA.filter(v=>/^en[-_]/i.test(v.lang))}catch(e){VO=[];VA=[]}
+const loadV=()=>{try{{const seen=new Set();VA=speechSynthesis.getVoices().filter(v=>{const k=v.voiceURI+'|'+v.name+'|'+v.lang;if(seen.has(k))return false;seen.add(k);return true})}VO=VA.filter(v=>/^en[-_]/i.test(v.lang))}catch(e){VO=[];VA=[]}
  VK=new Map();const c={},t={};VO.forEach(v=>{const b=v.name+'|'+v.lang;t[b]=(t[b]||0)+1});VO.forEach(v=>{const b=v.name+'|'+v.lang;c[b]=(c[b]||0)+1;VK.set(v,{key:v.voiceURI+'#'+c[b],n:c[b],of:t[b]})})};
 const vk=v=>(VK.get(v)||{key:v.voiceURI}).key;
 const findPref=p=>p?(VO.find(x=>vk(x)===p)||VA.find(x=>x.voiceURI+'#1'===p||x.voiceURI===p)):null;
@@ -1200,7 +1200,8 @@ function pickV(sex,avoid){const pref=S.set[sex==='M'?'vM':'vW'];let v=findPref(p
  const ok=good().filter(x=>x!==avoid),sx=ok.filter(sex==='M'?isM:isF).sort((a,b)=>vScore(b)-vScore(a));
  if(sx.length){const bq=vQual(sx[0]),t0=sx.filter(x=>vQual(x)===bq),t1=t0.filter(x=>!/en[-_](in|za|ng)/i.test(x.lang)),top=t1.length?t1:t0,pool=S.set.acc?top:top.filter(x=>/en[-_]us/i.test(x.lang));const c=pool.length?pool:top;v=c[Math.random()*c.length|0];return{v,pitch:1,acc:v.lang}}
  v=v||ok.sort((a,b)=>vScore(b)-vScore(a))[0]||null;return{v,pitch:sex==='M'?.88:1.12,acc:v?v.lang:'en-US'}}
-function castFor(){const M=pickV('M'),W=pickV('W'),X=pickV('M',M.v);if(X.v===M.v)X.pitch=.8;return{M,W,X}}
+function castFor(){if(S.set.sys){const d=S.set.acc?shuffle(['en-US','en-GB','en-AU']):['en-US','en-US','en-US'];return{M:{v:null,pitch:1,acc:d[0]},W:{v:null,pitch:1,acc:d[1]},X:{v:null,pitch:.9,acc:d[2]}}}
+ const M=pickV('M'),W=pickV('W'),X=pickV('M',M.v);if(X.v===M.v)X.pitch=.8;return{M,W,X}}
 let TT=null;const CV={M:'buttery',W:'airy',X:'rounded'};
 function speak(segs,cast,onEnd){
  if(TT&&S.set.eng!=='device'){const tok=++playTok;try{TT.stop()}catch(e){}
@@ -1212,7 +1213,7 @@ function speak(segs,cast,onEnd){
 function devSpeak(segs,cast,onEnd){if(!TTS){onEnd&&onEnd(false);return}
  const tok=++playTok;try{speechSynthesis.cancel()}catch(e){}let i=0;
  const nx=()=>{if(tok!==playTok)return;if(i>=segs.length){onEnd&&onEnd(true);return}const s=segs[i++],c=cast[s.v]||cast.M;
-  const u=new SpeechSynthesisUtterance(s.t);if(c.v){u.voice=c.v;u.lang=c.v.lang}else u.lang='en-US';u.pitch=c.pitch;u.rate=S.set.rate;
+  const u=new SpeechSynthesisUtterance(s.t);if(c.v){u.voice=c.v;u.lang=c.v.lang}else u.lang=c.acc||'en-US';u.pitch=c.pitch;u.rate=S.set.rate;
   u.onend=()=>setTimeout(nx,s.gap||420);u.onerror=()=>{if(tok===playTok)setTimeout(nx,60)};speechSynthesis.speak(u)};
  setTimeout(nx,120)}
 const stopTalk=()=>{playTok++;try{TTS&&speechSynthesis.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}};
@@ -1262,11 +1263,12 @@ function voiceUI(){const b=$('#setV');if(!b)return;
  if(!TTS){b.innerHTML=eng+(TT?'<button class="btn ghost" id="vT">Tester les voix</button>':'');bindV();return}
  const vs=S.set.allV?VA.slice().sort((a,c)=>(/^en/i.test(c.lang)-/^en/i.test(a.lang))||a.lang.localeCompare(c.lang)||a.name.localeCompare(c.name)):good().sort((a,c)=>vScore(c)-vScore(a)),hq=VO.filter(v=>vQual(v)>=2).length;
  const opt=sel=>'<option value="">Automatique (meilleure voix)</option>'+vs.map(v=>'<option value="'+esc(VK.has(v)?vk(v):v.voiceURI+'#1')+'"'+(findPref(sel)===v?' selected':'')+'>'+(vQual(v)>=2?'★ ':'')+esc(v.name)+((VK.get(v)||{}).of>1?' (version '+VK.get(v).n+')':'')+' · '+(['Gadget','Standard','De qualité','Premium'][vQual(v)])+' · '+esc(v.lang)+'</option>').join('');
- b.innerHTML=eng+'<div class="lab">Voix de l\'iPhone</div><p class="note" style="margin:4px 0 0">'+VA.length+' voix transmises par l\'iPhone, dont '+VO.length+' en anglais et <b>'+hq+'</b> de haute qualité (★).</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font:600 14px Archivo Narrow"><input type="checkbox" id="vAll" style="width:22px;height:22px;accent-color:var(--drop)"'+(S.set.allV?' checked':'')+'> Afficher toutes les voix (toutes langues, sans filtre)</label><div class="vg"><label>Voix masculine<select id="vM">'+opt(S.set.vM)+'</select></label><label>Voix féminine<select id="vW">'+opt(S.set.vW)+'</select></label></div><button class="btn ghost" id="vT">Tester les voix</button>'+
+ b.innerHTML=eng+'<div class="lab">Voix de l\'iPhone</div><p class="note" style="margin:4px 0 0">'+VA.length+' voix transmises par l\'iPhone, dont '+VO.length+' en anglais et <b>'+hq+'</b> de haute qualité (★).</p><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font:600 14px Archivo Narrow"><input type="checkbox" id="vAll" style="width:22px;height:22px;accent-color:var(--drop)"'+(S.set.allV?' checked':'')+'> Afficher toutes les voix (toutes langues, sans filtre)</label><label style="display:flex;gap:8px;align-items:center;margin-top:8px;font:600 14px Archivo Narrow"><input type="checkbox" id="vSys" style="width:22px;height:22px;accent-color:var(--drop)"'+(S.set.sys?' checked':'')+'> Utiliser les voix choisies dans les Réglages de l\'iPhone (essai)</label><p class="note" style="margin:4px 0 0">Si les deux versions d\'une voix sonnent pareil, coche cette case. Dans Réglages → Accessibilité → Contenu énoncé → Voix → Anglais, touche le nom de la voix premium voulue pour la sélectionner (coche), puis « Tester les voix » ici.</p><div class="vg"><label>Voix masculine<select id="vM">'+opt(S.set.vM)+'</select></label><label>Voix féminine<select id="vW">'+opt(S.set.vW)+'</select></label></div><button class="btn ghost" id="vT">Tester les voix</button>'+
  '<div class="tip"'+(hq>=2?' hidden':'')+' id="vTip"><b>Astuce :</b> quand une voix apparaît deux fois (version 1 et 2), choisis-la dans la liste : elle se fait entendre aussitôt, garde celle qui sonne le mieux. <b>Voix trop robotique sur iPhone ?</b> iOS cache ses meilleures voix tant qu\'elles ne sont pas téléchargées :<ol><li>Ouvre <b>Réglages → Accessibilité → Contenu énoncé → Voix → Anglais</b>.</li><li>Télécharge une ou deux voix marquées <b>(premium)</b> ou <b>(de qualité)</b> : par exemple Ava, Zoe ou Samantha (femmes), Evan, Nathan ou Tom (hommes), Daniel ou Serena pour l\'accent britannique, Matilda ou Lee pour l\'australien. Les voix « Siri » ne sont pas accessibles aux pages web.</li><li>Ferme complètement l\'app TOEIC (balaye-la vers le haut), puis rouvre-la : elles apparaîtront ici avec une ★.</li></ol></div>'+(hq>=2?'<button class="mini" style="margin-left:8px" onclick="this.previousElementSibling.hidden=false;this.remove()">Comment avoir de meilleures voix ?</button>':'')+'<details class="trans"><summary>Détails techniques des voix</summary>'+VO.map(v=>'<p class="note" style="margin:2px 0;overflow-wrap:anywhere">'+esc(v.name)+' · '+esc(v.lang)+' · '+esc(v.voiceURI)+(v.localService?'':' · en ligne')+'</p>').join('')+'</details>';
 bindV()}
 function bindV(){const m=$('#vM'),w=$('#vW'),e2=$('#vE');const hear=k=>{const v=findPref(k);if(!v)return;const c={M:{v,pitch:1,acc:v.lang}};devSpeak([{v:'M',t:'Hello, this is '+v.name+'. The meeting has been moved to Thursday at ten.'}],c)};
  if(m)m.onchange=e=>{S.set.vM=e.target.value;save();hear(e.target.value)};if(w)w.onchange=e=>{S.set.vW=e.target.value;save();hear(e.target.value)};if(e2)e2.onchange=e=>{S.set.eng=e.target.value;save()};
+ const vy=$('#vSys');if(vy)vy.onchange=e=>{S.set.sys=e.target.checked;save()};
  const va=$('#vAll');if(va)va.onchange=e=>{S.set.allV=e.target.checked;save();voiceUI()};
  const t=$('#vT');if(t)t.onclick=()=>{const c=castFor();speak([{v:'M',t:'Good morning. The meeting has been moved to Thursday at ten.'},{v:'W',t:'Thanks for letting me know. I will update the schedule.'}],c)}}
 
