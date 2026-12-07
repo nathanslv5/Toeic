@@ -13,6 +13,9 @@ import argparse, hashlib, json, os, random, re, subprocess, sys
 import numpy as np
 
 GEN = 'kokoro-v1.0/1'          # changer pour tout régénérer
+GAP_LINE_R = 0.5               # écrit : entre deux lignes
+GAP_PARA = 0.9                 # écrit : entre deux paragraphes / documents
+VOC_VOICE = 'af_heart'         # prononciation du vocabulaire
 SR = 24000
 SPEED = 1.0
 GAP_LETTER = 1.0               # après « A. », « B. »…
@@ -37,7 +40,7 @@ LETTER_PH = {'A': 'ˈeɪ', 'B': 'bˈiː', 'C': 'sˈiː', 'D': 'dˈiː'}
 
 def load_listening(src):
     js = r"""const fs=require('fs'),d=process.argv[1];
-const code=['data.js','data2.js','data3.js','data4.js'].map(f=>fs.readFileSync(d+'/'+f,'utf8')).join('\n')+'\n;JSON.stringify({P1,P2,P3,P4})';
+const code=['data.js','data2.js','data3.js','data4.js','data5.js'].filter(f=>fs.existsSync(d+'/'+f)).map(f=>fs.readFileSync(d+'/'+f,'utf8')).join('\n')+'\n;JSON.stringify({P1,P2,P3,P4,P5,P6,P7,VOC})';
 process.stdout.write(require('vm').runInNewContext(code,{}));"""
     out = subprocess.run(['node', '-e', js, src], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
@@ -63,6 +66,75 @@ def pick(r, acc, sex, used):
 
 def sentences(t):
     return [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=[A-Z"“])', t) if s.strip()]
+
+
+FEM_NAMES = {'anna', 'sofia', 'megan', 'laura', 'priya', 'susan', 'nora', 'elena', 'irene', 'diane', 'rachel',
+             'lisa', 'amy', 'jenna', 'sandra', 'emma', 'julia', 'maria', 'sarah', 'kate', 'linda', 'grace', 'olivia'}
+
+
+ACRO = {'HR', 'ID', 'IT', 'UK', 'US', 'USA', 'TV', 'PC', 'CEO', 'PDF', 'FAQ'}
+
+
+def speakable(t):
+    """Nettoie un texte écrit pour la synthèse (symboles, points de suite, adresses…)."""
+    t = re.sub(r'—\[\d\]—', ' ', t)
+    t = re.sub(r'([★☆]+)', lambda m: f"{m.group(1).count('★')} out of {len(m.group(1))} stars.", t)
+    t = re.sub(r'\.{3,}', ',', t)
+    t = re.sub(r'(?<=\d)\s*–\s*(?=\d)', ' to ', t)
+    cap = 2 if not re.search(r'[a-z]', t) else 4   # ligne en capitales : on la lit comme du texte
+    t = re.sub(r'\b[A-Z]{%d,}\b' % cap, lambda m: m.group(0) if m.group(0) in ACRO else m.group(0).capitalize(), t)
+    t = re.sub(r'\s+,', ',', t)
+    t = re.sub(r'(?<=\d(?:\.|:)\d\d)\s*[–]\s*', ' to ', t)
+    t = re.sub(r'(?<=[ap]\.m\.)\s*[–]\s*', ' to ', t)
+    t = t.replace('−', 'minus ').replace('×', 'times').replace('•', '').replace('#', 'number ')
+    t = re.sub(r'(\d) x (\d)', r'\1 by \2', t)
+    t = re.sub(r'/(month|day|hour|week|year|person|night)\b', r' per \1', t)
+    t = re.sub(r'\b([\w.-]+)@([\w-]+)\.(com|org|net)\b', lambda m: f"{m.group(1).replace('.', ' dot ')} at {m.group(2).replace('-', ' ')} dot {m.group(3)}", t)
+    t = re.sub(r'\b([\w-]+)\.(com|org|net)\b', lambda m: f"{m.group(1).replace('-', ' dash ')} dot {m.group(2)}", t)
+    t = re.sub(r'\s+—\s+|—', ', ', t).replace('–', ', ')
+    return re.sub(r'[ \t]+', ' ', t).strip()
+
+
+def reading_segs(text, R):
+    """Segments d'un texte écrit : une voix de narration, une nouvelle voix par DOCUMENT,
+    une voix par personne dans les messageries."""
+    segs, used, people = [], set(), {}
+    def narrator():
+        v, a = pick(R, accent(R), R.choice('MW'), used); return v
+    cur = narrator()
+    for para in re.split(r'\n\s*\n', text.strip()):
+        for line in para.split('\n'):
+            line = line.strip()
+            if not line: continue
+            m = re.match(r'^DOCUMENT \d+\s*—', line)
+            if m and segs:
+                cur = narrator()
+            c = re.match(r"^([A-Z][\w.' -]+?) \((\d{1,2}:\d{2}[^)]*)\):\s*(.*)$", line)
+            if c:
+                who = c.group(1)
+                if who not in people:
+                    sex = 'W' if who.split()[0].lower() in FEM_NAMES else 'M'
+                    people[who], _ = pick(R, accent(R), sex, used)
+                v, line = people[who], c.group(3)
+            else:
+                v = cur
+            line = speakable(line)
+            if not line: continue
+            if line[-1] not in '.!?:,;"”': line += '.'
+            for s in sentences(line):
+                segs.append((v, s, False, GAP_LINE_R))
+        if segs:
+            segs[-1] = segs[-1][:3] + (GAP_PARA,)
+    return segs
+
+
+def vocab_words(voc):
+    ws = []
+    for th, txt in voc.items():
+        for x in txt.split(';'):
+            k = x.find('=')
+            ws.append(x[:k] if k >= 0 else x[:-1])
+    return list(dict.fromkeys(ws))
 
 
 def plan(data):
@@ -103,9 +175,26 @@ def plan(data):
         v, acc = pick(R, accent(R), R.choice('MW'), set())
         segs = [(v, s, False, GAP_SENT) for s in sentences(r['t'])]
         units.append(dict(id=uid, p=4, segs=segs, a=[acc]))
+    for i, r in enumerate(data.get('P5', [])):
+        uid = f'5-{i}'; R = rng_for(uid)
+        v, acc = pick(R, accent(R), R.choice('MW'), set())
+        txt = speakable(r[0].replace('___', r[1]))
+        units.append(dict(id=uid, p=5, segs=[(v, s, False, GAP_SENT) for s in sentences(txt)], a=[acc]))
+    for i, r in enumerate(data.get('P6', [])):
+        uid = f'6-{i}'; R = rng_for(uid)
+        txt = re.sub(r'\[(\d)\]', lambda m: r['q'][int(m.group(1)) - 1][0], r['t'])
+        segs = reading_segs(txt, R)
+        units.append(dict(id=uid, p=6, segs=segs, a=sorted({'en-GB' if s[0][0] == 'b' else 'en-US' for s in segs})))
+    for i, r in enumerate(data.get('P7', [])):
+        uid = f'7-{i}'; R = rng_for(uid)
+        segs = reading_segs(r['t'], R)
+        units.append(dict(id=uid, p=7, segs=segs, a=sorted({'en-GB' if s[0][0] == 'b' else 'en-US' for s in segs})))
+    for w in vocab_words(data.get('VOC', {})):
+        slug = re.sub(r'[^a-z0-9]+', '-', w.lower()).strip('-')[:40] or 'w'
+        units.append(dict(id='w:' + w, p='v', segs=[(VOC_VOICE, speakable(w), False, 0)], a=['en-US'], word=w, slug=slug))
     for u in units:
         h = hashlib.sha1(json.dumps([GEN, SPEED, BITRATE, LEAD, TAIL, u['segs']], ensure_ascii=False).encode()).hexdigest()[:10]
-        u['f'] = f"p{u['p']}/{u['id']}-{h}.mp3"
+        u['f'] = f"v/{u['slug']}-{h[:8]}.mp3" if u['p'] == 'v' else f"p{u['p']}/{u['id']}-{h}.mp3"
     return units
 
 
@@ -197,20 +286,22 @@ def main():
         u['_s'] = len(y) / SR
         print(f"[{n}/{len(units)}] {u['f']} {len(y)/SR:.1f} s", flush=True)
     keep = {u['f'] for u in units}
-    for d in ['p1', 'p2', 'p3', 'p4']:
+    for d in ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'v']:
         dd = os.path.join(a.out, d)
         for f in (os.listdir(dd) if os.path.isdir(dd) else []):
             if f'{d}/{f}' not in keep:
                 os.remove(os.path.join(dd, f)); print('supprimé', d, f)
-    man = {'gen': GEN, 'u': {}}
+    man = {'gen': GEN, 'u': {}, 'w': {}}
     for u in units:
         if not os.path.exists(os.path.join(a.out, u['f'])): continue
+        if u['p'] == 'v':
+            man['w'][u['word']] = u['f']; continue
         e = {'f': u['f'], 'a': u['a']}
         if 'o' in u: e['o'] = u['o']
         man['u'][u['id']] = e
     with open(os.path.join(a.out, 'index.json'), 'w') as fh:
         json.dump(man, fh, ensure_ascii=False, separators=(',', ':'))
-    print(f'{made} extrait(s) généré(s), {len(man["u"])} au total dans index.json')
+    print(f'{made} extrait(s) généré(s) ; index.json : {len(man["u"])} unités, {len(man["w"])} mots')
 
 
 if __name__ == '__main__':
