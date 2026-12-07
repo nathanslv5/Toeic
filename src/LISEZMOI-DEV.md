@@ -9,5 +9,10 @@ Pour publier la version autonome : copier `standalone/index.html` et `standalone
 
 Arborescence attendue par build.py : ces fichiers dans un dossier de travail, avec un sous-dossier `standalone/` contenant `sw.js` et `manifest.webmanifest`.
 
-## Prochaine étape prévue : audio préenregistré
-Générer un MP3 par unité de Listening (P1 à P4) avec une voix neuronale libre (Kokoro ou Piper), voix US/UK hommes et femmes, une voix par personnage, pauses après « A. », « B. »… Les ranger dans `audio/` et faire lire ces fichiers par l'app en priorité, avec la synthèse vocale de l'appareil en secours.
+## Audio préenregistré (Listening P1 à P4)
+- `gen_audio.py` génère un MP3 par unité de Listening avec **Kokoro v1.0** (voix neuronales libres, licence Apache 2.0) : voix américaines et britanniques, hommes et femmes, une voix différente par personnage, environ 1 s de pause après chaque lettre (A, B, C, D) et 2 s entre les réponses. Sortie : `audio/p1` … `audio/p4` + `audio/index.json` (fichier, accents, ordre des réponses de P1/P2).
+- Le nom de chaque MP3 contient une empreinte du texte, des voix et des pauses : seuls les extraits nouveaux ou modifiés sont régénérés, les anciens sont supprimés. Pour tout régénérer, changer `GEN` dans le script.
+- L'ordre des réponses est tiré une fois pour toutes par question (P1/P2) : l'app l'applique quand elle lit le MP3, pour que A, B, C, D correspondent à l'audio.
+- Le workflow `.github/workflows/audio.yml` fait tout sur GitHub à chaque modification de `src/` : génération de l'audio manquant, `build.py`, copie de `standalone/index.html` et `sw.js` à la racine, commit, publication sur GitHub Pages. Lancement manuel possible depuis l'onglet Actions.
+- Test local sans modèle : `python3 gen_audio.py . /tmp/audio --fake` (bips à la place des voix).
+- Dans l'app : le MP3 est lu en priorité (réglage « Audio enregistré en priorité »), la synthèse vocale de l'appareil reste en secours (fichier absent, erreur de lecture, version Claude). Tout l'audio est mis en cache en arrière-plan pour le hors ligne (cache `toeic785-audio`, conservé quand la version de `sw.js` change).

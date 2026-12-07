@@ -1,0 +1,75 @@
+name: Audio Kokoro et publication
+
+# Génère un MP3 par unité de Listening (P1 à P4) avec Kokoro, reconstruit l'app
+# autonome à partir de src/, puis publie le tout à la racine (GitHub Pages).
+# Se lance à chaque modification de src/ ; seuls les extraits nouveaux ou modifiés
+# sont régénérés. Lancement manuel : onglet Actions > « Audio Kokoro et publication » > Run workflow.
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/audio.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Modèle Kokoro (cache)
+        uses: actions/cache@v4
+        with:
+          path: kokoro-model
+          key: kokoro-v1.0
+
+      - name: Installer Kokoro et ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet "kokoro-onnx>=0.4" soundfile numpy
+          mkdir -p kokoro-model
+          cd kokoro-model
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kokoro-v1.0.onnx ] || curl -fsSL -o kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+          [ -s voices-v1.0.bin ]  || curl -fsSL -o voices-v1.0.bin  "$base/voices-v1.0.bin"
+          ls -lh
+
+      - name: Générer l'audio
+        run: python3 src/gen_audio.py src audio --model kokoro-model/kokoro-v1.0.onnx --voices kokoro-model/voices-v1.0.bin
+
+      - name: Construire l'app autonome
+        run: |
+          rm -rf /tmp/b && mkdir -p /tmp/b/standalone
+          cp src/*.js src/app.html src/build.py /tmp/b/
+          cp src/sw.js src/manifest.webmanifest /tmp/b/standalone/
+          (cd /tmp/b && python3 build.py)
+          cp /tmp/b/standalone/index.html /tmp/b/standalone/sw.js .
+
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A audio index.html sw.js
+          if git diff --cached --quiet; then echo "Rien de nouveau à publier"; exit 0; fi
+          git commit -q -m "Audio Kokoro et app régénérés"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "GitHub Pages se mettra à jour tout seul"
