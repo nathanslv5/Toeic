@@ -394,7 +394,31 @@ const scenes=[
 // 32 tonte de pelouse
 ()=>out('#7cc46b')+[0,40,80,120,160,200,240,280].map((x,i)=>R(x,140,40,60,i%2?'#8fd17d':'#72b961')).join('')+tree(290,140,.9)+R(250,110,8,30,'#a0522d')+person({x:120,y:176,legs:'walk',shirt:'#27ae60',skin:SK[1],a:[[30,4],[34,8]]})+L(152,124,182,160,'#333',4)+R(176,154,44,18,'#e74c3c',5)+C(184,174,6,'#222')+C(212,174,6,'#222'),
 // 33 piétons au feu
-()=>out('#5f6368')+R(0,30,320,108,'#d7ccc8')+[20,100,180].map(x=>R(x,44,46,40,'#cfe6f5',2)).join('')+R(0,136,320,16,'#c9c3b8')+[30,70,110,150,190,230].map(x=>R(x,160,24,40,'#f4f4f4')).join('')+person({x:118,y:150,h:68,shirt:'#c0392b',skin:SK[0]})+person({x:150,y:150,h:72,shirt:'#2c3e50',long:1,hair:'#3b2a20',skin:SK[2]})+person({x:186,y:150,h:66,shirt:'#f39c12',skin:SK[3]})+R(280,50,6,96,'#333')+R(271,30,24,44,'#222',4)+C(283,42,6,'#e74c3c')+C(283,60,6,'#555')
+()=>out('#5f6368')+R(0,30,320,108,'#d7ccc8')+[20,100,180].map(x=>R(x,44,46,40,'#cfe6f5',2)).join('')+R(0,136,320,16,'#c9c3b8')+[30,70,110,150,190,230].map(x=>R(x,160,24,40,'#f4f4f4')).join('')+person({x:118,y:150,h:68,shirt:'#c0392b',skin:SK[0]})+person({x:150,y:150,h:72,shirt:'#2c3e50',long:1,hair:'#3b2a20',skin:SK[2]})+person({x:186,y:150,h:66,shirt:'#f39c12',skin:SK[3]})+R(280,50,6,96,'#333')+R(271,30,24,44,'#222',4)+C(283,42,6,'#e74c3c')+C(283,60,6,'#555'),
+// 34 comptoir de location : remise des clés
+()=>room('#eef1f4','#b0bec5')+R(20,22,120,30,'#2e86c1',4)+'<text x="80" y="43" font-size="16" font-family="sans-serif" font-weight="700" fill="#fff" text-anchor="middle">CAR RENTAL</text>'+R(150,150,170,50,'#8d6e63')+R(146,144,178,8,'#6d4c41',2)+person({x:236,y:176,shirt:'#2e86c1',long:1,hair:'#2c1b12',skin:SK[2],a:[[14,28],[-44,14]]})+R(150,150,170,50,'#8d6e63')+R(146,144,178,8,'#6d4c41',2)+person({x:146,y:184,shirt:'#7f8c8d',skin:SK[0],a:[[-14,28],[42,8]]})+'<circle cx="190" cy="133" r="5" fill="none" stroke="#f1c40f" stroke-width="2.5"/>'+R(193,131,12,4,'#bdc3c7',1),
+// 35 station-service : faire le plein
+()=>out('#8d8d8d','#cfe6f5')+R(0,24,320,14,'#c0392b')+R(40,38,8,104,'#bbb')+R(272,38,8,104,'#bbb')+R(206,76,40,72,'#ecf0f1',4)+R(212,84,28,16,'#34495e',2)+R(214,104,24,4,'#e74c3c')+car(46,166,'#2e86c1')+P('M226 118 C226 150 190 150 168 132','none','#222',4)+person({x:176,y:178,shirt:'#d35400',skin:SK[1],a:[[14,28],[-38,8]]})+R(128,126,14,6,'#222',2),
+// 36 parapluies sous la pluie
+()=>out('#90a4ae','#b0bec5')+Array.from({length:42},(_,i)=>L((i*37)%320,(i*53)%130,(i*37)%320-6,(i*53)%130+14,'#eceff1',1.5)).join('')+[[78,'#c0392b',SK[0],'#2c3e50'],[160,'#27ae60',SK[2],'#8e44ad'],[242,'#2980b9',SK[4],'#f39c12']].map(([x,u,sk,sh])=>person({x,y:182,shirt:sh,skin:sk,a:[[-14,28],[3,-10]]})+L(x+3,70,x+3,116,'#333',2.5)+P('M'+(x-27)+' 72 a30 22 0 0 1 60 0 Z',u)).join(''),
+// 37 musée : visiteurs devant des tableaux
+()=>room('#f3efe6','#b8a48a')+[[24,'#81c784','#4fc3f7'],[124,'#ffb74d','#e57373'],[224,'#9575cd','#4db6ac']].map(([x,a,b])=>R(x,24,74,56,'#8d6e63',2)+R(x+5,29,64,46,'#fdf6e3')+P('M'+(x+5)+' 75 L'+(x+28)+' 46 L'+(x+44)+' 62 L'+(x+56)+' 50 L'+(x+69)+' 75 Z',a)+C(x+54,40,6,b)).join('')+R(118,150,84,8,'#6d4c41',2)+L(124,158,124,176,'#6d4c41',4)+L(196,158,196,176,'#6d4c41',4)+person({x:92,y:184,shirt:'#5d6d7e',skin:SK[3],a:[[-14,28],[40,-46]]})+person({x:246,y:184,shirt:'#c0392b',long:1,hair:'#7b4a2b',skin:SK[1]}),
+// 38 aéroport : elle tire une valise
+()=>room('#e8eef3','#cfd8dc')+R(16,20,288,90,'#bfe3f7',4)+[90,170,250].map(x=>R(x,20,5,90,'#90a4ae')).join('')+P('M40 70 h80 l20 -10 h10 l-14 14 h34 l8 -6 h8 l-6 10 l6 8 h-8 l-8 -6 h-34 l14 14 h-10 l-20 -12 h-80 z','#eceff1')+person({x:164,y:182,legs:'walk',shirt:'#16a085',long:1,hair:'#2c1b12',skin:SK[2],a:[[-48,26],[16,28]]})+L(110,138,116,148,'#333',3)+R(72,138,42,40,'#8e44ad',5)+L(80,146,106,146,'#6c3483',2)+C(80,180,3.5,'#222')+C(106,180,3.5,'#222'),
+// 39 chambre d'hôtel : lit fait
+()=>room('#f4ece1','#a1887f')+R(116,22,88,52,'#8d6e63',2)+R(121,27,78,42,'#cfe8f3')+P('M121 69 L150 44 L170 58 L199 36 L199 69 Z','#7fb77e')+R(60,74,200,52,'#6d4c41',8)+R(56,118,208,42,'#8d6e63',4)+R(58,108,204,26,'#fff',6).replace('/>',' stroke="#ccc"/>')+E(112,106,30,10,'#fff').replace('/>',' stroke="#bbb"/>')+E(208,106,30,10,'#fff').replace('/>',' stroke="#bbb"/>')+R(58,122,204,28,'#5d8aa8',4)+L(58,126,262,126,'#fff',3)+R(272,122,40,38,'#8d6e63',3)+R(286,100,12,22,'#f5cba7',2)+P('M280 100 h24 l-6 -18 h-12 z','#fdebd0'),
+// 40 distributeur de billets
+()=>out('#bdbdbd','#cfe6f5')+R(0,20,320,124,'#d7ccc8')+R(20,40,70,60,'#cfe6f5',2)+R(166,40,76,104,'#455a64',5)+R(176,50,56,32,'#81d4fa',2)+[0,1,2,3].map(r=>[0,1,2].map(c=>R(186+c*13,90+r*9,10,6,'#cfd8dc',1)).join('')).join('')+R(184,130,42,4,'#222',1)+person({x:132,y:180,shirt:'#34495e',skin:SK[1],a:[[-14,28],[60,-28]]}),
+// 41 cuisinier qui remue une marmite
+()=>room('#eceff1','#90a4ae')+R(196,20,110,40,'#cfd8dc',2)+R(156,120,150,80,'#b0bec5')+R(152,114,158,8,'#78909c',2)+R(190,82,64,34,'#607d8b',4)+R(186,80,72,6,'#455a64',2)+P('M206 72 q6 -10 0 -20 M222 70 q6 -10 0 -20 M238 72 q6 -10 0 -20','none','#b0bec5',2)+person({x:166,y:184,shirt:'#fff',skin:SK[3],chef:1,apron:1,a:[[-14,28],[52,-30]]})+L(216,102,230,76,'#8d6e63',4),
+// 42 ouvrier sur une échelle
+()=>out()+R(168,34,152,110,'#e0c9a6')+R(196,56,40,40,'#cfe6f5',2)+R(262,56,40,40,'#cfe6f5',2)+P('M168 34 L244 4 L320 34 Z','#a04000')+L(130,188,186,46,'#7f8c8d',5)+L(162,188,218,46,'#7f8c8d',5)+[0,1,2,3,4,5,6].map(k=>L(136+k*8,174-k*20,168+k*8,174-k*20,'#7f8c8d',4)).join('')+person({x:168,y:138,h:74,shirt:'#e67e22',helmet:1,skin:SK[1],a:[[2,-26],[22,-34]]}),
+// 43 jogging dans un parc
+()=>out()+P('M0 178 C80 150 200 196 320 160 L320 200 L0 200 Z','#d7c4a3')+tree(40,140,1)+tree(270,140,1.1)+tree(210,132,.7)+person({x:158,y:182,legs:'walk',shirt:'#e74c3c',pants:'#2c3e50',skin:SK[2],a:[[-24,14],[20,8]]})+P('M118 112 h-16 M116 126 h-22 M120 140 h-14','none','#fff',3),
+// 44 papier dans l'imprimante
+()=>room('#eef1f4','#b8c2cc')+table(160,184,140,'#a06a3d',40)+R(184,100,100,44,'#cfd8dc',5)+R(196,92,76,10,'#90a4ae',2)+R(196,140,76,8,'#78909c',2)+R(220,108,30,6,'#2ecc71',2)+person({x:168,y:184,shirt:'#8e44ad',skin:SK[4],long:1,hair:'#d4a76a',a:[[24,12],[32,10]]})+R(184,130,40,6,'#fff',1).replace('/>',' stroke="#bbb"/>'),
+// 45 médecin qui examine un patient
+()=>room('#eef6f8','#b0bec5')+R(28,24,60,74,'#fff',3).replace('/>',' stroke="#90a4ae" stroke-width="2"/>')+L(40,44,76,44,'#90a4ae',2)+L(40,58,76,58,'#90a4ae',2)+L(40,72,66,72,'#90a4ae',2)+R(176,142,130,12,'#90a4ae',3)+L(186,154,186,196,'#78909c',4)+L(296,154,296,196,'#78909c',4)+person({x:248,y:182,legs:'sit',dir:-1,h:70,shirt:'#f39c12',skin:SK[1]})+person({x:186,y:186,shirt:'#fff',skin:SK[3],a:[[-14,28],[40,-10]]})+P('M178 136 q8 14 16 0 M186 144 v14','none','#555',2)+C(226,120,4,'#555')
 ];
 return i=>scenes[i]?'<svg viewBox="0 0 320 200" role="img" aria-label="Photo de la question" xmlns="http://www.w3.org/2000/svg">'+scenes[i]()+'</svg>':'';
 })();
@@ -1523,6 +1547,21 @@ q:[["Why was the notice written?","To prepare residents for bad weather","To ann
 ["What is NOT mentioned in the notice?","A shuttle service","Emergency lighting","Snow removal","Icy stairs",""]]}
 );
 
+P1.push(
+["Au comptoir d'une agence de location de voitures, une employée tend des clés à un client.","A woman is handing some keys to a customer.","A man is parking a car in a garage.","A woman is typing on a keyboard.","Some keys are being made at a counter."],
+["Dans une station-service, un homme tient le pistolet de la pompe près d'une voiture.","A man is filling up a vehicle.","A man is washing a car.","A car is being repaired in a garage.","A man is getting into a car."],
+["Sous la pluie, trois personnes tiennent chacune un parapluie ouvert.","Some people are holding umbrellas.","Some people are opening a door.","Umbrellas are being sold on a street.","Some people are waiting for a bus."],
+["Dans un musée, un visiteur montre du doigt un tableau accroché au mur.","A man is pointing at a painting.","A man is hanging a picture on a wall.","Some visitors are sitting on a bench.","A painting is being taken down."],
+["Dans un terminal d'aéroport, une femme marche en tirant une valise à roulettes.","A woman is pulling a suitcase.","A woman is boarding an airplane.","A woman is lifting a suitcase onto a scale.","Some luggage is being loaded onto a plane."],
+["Une chambre d'hôtel vide : le lit est fait, les oreillers sont en place.","A bed has been made.","A woman is folding some sheets.","Pillows are being placed on a sofa.","A guest is sleeping in a bed."],
+["Devant un distributeur de billets, un homme appuie sur les touches du clavier.","A man is using a machine.","A man is repairing a machine.","A man is counting some cash.","A machine is being installed."],
+["En cuisine, un cuisinier remue le contenu d'une marmite posée sur la cuisinière.","A cook is stirring a pot.","A cook is washing a pot.","A cook is taking off his apron.","Some pots are stacked on a shelf."],
+["Un ouvrier casqué monte une échelle appuyée contre une maison.","A worker is climbing a ladder.","A worker is painting a window.","A ladder is lying on the grass.","A worker is repairing a roof."],
+["Dans un parc, un homme court sur un sentier bordé d'arbres.","A man is jogging along a path.","A man is planting a tree.","A man is sitting on a bench.","A path is being swept."],
+["Une femme place une feuille dans le bac d'une imprimante posée sur une table.","A woman is loading paper into a printer.","A woman is repairing a printer.","A woman is reading a document.","A printer is being carried out of the room."],
+["Dans un cabinet médical, un médecin ausculte avec un stéthoscope un patient assis sur la table d'examen.","A doctor is examining a patient.","A patient is lying in a hospital bed.","A doctor is writing a prescription.","A patient is standing in a waiting room."]
+);
+
 // ===== VOCABULAIRE RÉORGANISÉ : les 34 thématiques du TOEIC + listes transversales =====
 // Un mot seul = mot déjà présent (traduction et progression conservées) / « mot=traduction » = nouveau mot.
 (function(){
@@ -2486,6 +2525,19 @@ ex7(33,["« Due to a forecast of heavy snow… precautions ».",NT,NT,NT],
 ["« move their cars to the north side of the lot on Friday evening ».","Le sel est pour ceux qui le souhaitent.",NT,"Les lumières s'allument toutes seules."],
 ["« treat their own balconies » = traiter (mettre du sel), appliquer un produit.","pay for (I'll treat you = je t'invite) : autre sens.","invite : autre sens.","discuss : faux."],
 ["Question NOT : aucune navette n'est mentionnée.","Mentionné : « emergency lights ».","Mentionné : « Snow will be cleared ».","Mentionné : « rear stairs, which may become icy »."]);
+// ---------- PARTIE 1 : nouvelles photos ----------
+ex1(34,["« hand something to someone » = tendre quelque chose à quelqu'un : l'employée tend les clés au client.","Piège du thème : on est dans une agence de location, mais personne ne gare de voiture.","Elle ne tape pas sur un clavier.","« are being made » = en train d'être fabriquées : personne ne fabrique de clés."]);
+ex1(35,["« fill up » = faire le plein : il tient le pistolet de la pompe près de la voiture. « vehicle » est le synonyme de « car », typique du TOEIC.","Il ne lave pas la voiture.","Aucune réparation, et ce n'est pas un garage.","Il est à l'extérieur, il ne monte pas dans la voiture."]);
+ex1(36,["« hold an umbrella » = tenir un parapluie : les trois personnes en tiennent un.","Aucune porte sur la photo.","Personne ne vend de parapluies.","Rien n'indique un arrêt de bus : piège d'interprétation."]);
+ex1(37,["« point at » = montrer du doigt : il désigne un tableau.","Le tableau est déjà accroché : il ne l'accroche pas.","Le banc est vide : personne n'est assis.","« is being taken down » = en train d'être décroché : action fausse."]);
+ex1(38,["« pull a suitcase » = tirer une valise : elle la tire derrière elle.","Elle est dans le terminal, elle n'embarque pas.","Elle ne soulève pas la valise.","Personne ne charge de bagages dans un avion."]);
+ex1(39,["« has been made » (present perfect passif) = le lit est fait. Parfait quand la photo ne montre personne.","Personne ne plie de draps.","Les oreillers sont sur le lit, pas sur un canapé, et personne ne les dispose.","Le lit est vide : personne ne dort."]);
+ex1(40,["« use a machine » = utiliser une machine. Le TOEIC remplace souvent l'objet précis (ATM) par un mot général.","Il ne répare rien : il appuie sur les touches.","On ne voit pas d'argent dans ses mains.","« is being installed » : la machine est déjà en place."]);
+ex1(41,["« stir a pot » = remuer le contenu d'une marmite.","Il ne lave pas la marmite.","Il porte son tablier, il ne l'enlève pas.","Une seule marmite, sur la cuisinière, pas sur une étagère."]);
+ex1(42,["« climb a ladder » = monter à une échelle.","Il ne peint pas de fenêtre.","L'échelle est appuyée contre la maison, pas couchée par terre.","Il est sur l'échelle, pas sur le toit : piège d'interprétation."]);
+ex1(43,["« jog along a path » = courir le long d'un sentier.","Les arbres existent, mais personne ne les plante.","Il court, il n'est pas assis.","« is being swept » = en train d'être balayé : personne ne balaie."]);
+ex1(44,["« load paper into a printer » = mettre du papier dans l'imprimante.","Elle ne répare rien.","Elle ne lit pas : elle place la feuille.","« is being carried out » : l'imprimante reste sur la table."]);
+ex1(45,["« examine a patient » = examiner un patient : il l'ausculte avec un stéthoscope.","Le patient est assis sur une table d'examen, pas allongé dans un lit d'hôpital.","Il ausculte, il n'écrit pas d'ordonnance.","Le patient est assis, pas debout dans une salle d'attente."]);
 
 
 </script>

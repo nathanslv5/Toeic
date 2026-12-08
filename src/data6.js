@@ -150,3 +150,18 @@ q:[["Why was the notice written?","To prepare residents for bad weather","To ann
 ["The word “treat” in paragraph 2, line 2, is closest in meaning to","apply a product to","pay for","invite","discuss",""],
 ["What is NOT mentioned in the notice?","A shuttle service","Emergency lighting","Snow removal","Icy stairs",""]]}
 );
+
+P1.push(
+["Au comptoir d'une agence de location de voitures, une employée tend des clés à un client.","A woman is handing some keys to a customer.","A man is parking a car in a garage.","A woman is typing on a keyboard.","Some keys are being made at a counter."],
+["Dans une station-service, un homme tient le pistolet de la pompe près d'une voiture.","A man is filling up a vehicle.","A man is washing a car.","A car is being repaired in a garage.","A man is getting into a car."],
+["Sous la pluie, trois personnes tiennent chacune un parapluie ouvert.","Some people are holding umbrellas.","Some people are opening a door.","Umbrellas are being sold on a street.","Some people are waiting for a bus."],
+["Dans un musée, un visiteur montre du doigt un tableau accroché au mur.","A man is pointing at a painting.","A man is hanging a picture on a wall.","Some visitors are sitting on a bench.","A painting is being taken down."],
+["Dans un terminal d'aéroport, une femme marche en tirant une valise à roulettes.","A woman is pulling a suitcase.","A woman is boarding an airplane.","A woman is lifting a suitcase onto a scale.","Some luggage is being loaded onto a plane."],
+["Une chambre d'hôtel vide : le lit est fait, les oreillers sont en place.","A bed has been made.","A woman is folding some sheets.","Pillows are being placed on a sofa.","A guest is sleeping in a bed."],
+["Devant un distributeur de billets, un homme appuie sur les touches du clavier.","A man is using a machine.","A man is repairing a machine.","A man is counting some cash.","A machine is being installed."],
+["En cuisine, un cuisinier remue le contenu d'une marmite posée sur la cuisinière.","A cook is stirring a pot.","A cook is washing a pot.","A cook is taking off his apron.","Some pots are stacked on a shelf."],
+["Un ouvrier casqué monte une échelle appuyée contre une maison.","A worker is climbing a ladder.","A worker is painting a window.","A ladder is lying on the grass.","A worker is repairing a roof."],
+["Dans un parc, un homme court sur un sentier bordé d'arbres.","A man is jogging along a path.","A man is planting a tree.","A man is sitting on a bench.","A path is being swept."],
+["Une femme place une feuille dans le bac d'une imprimante posée sur une table.","A woman is loading paper into a printer.","A woman is repairing a printer.","A woman is reading a document.","A printer is being carried out of the room."],
+["Dans un cabinet médical, un médecin ausculte avec un stéthoscope un patient assis sur la table d'examen.","A doctor is examining a patient.","A patient is lying in a hospital bed.","A doctor is writing a prescription.","A patient is standing in a waiting room."]
+);
