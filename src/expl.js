@@ -925,3 +925,6 @@ ex1(42,["« climb a ladder » = monter à une échelle.","Il ne peint pas de fen
 ex1(43,["« jog along a path » = courir le long d'un sentier.","Les arbres existent, mais personne ne les plante.","Il court, il n'est pas assis.","« is being swept » = en train d'être balayé : personne ne balaie."]);
 ex1(44,["« load paper into a printer » = mettre du papier dans l'imprimante.","Elle ne répare rien.","Elle ne lit pas : elle place la feuille.","« is being carried out » : l'imprimante reste sur la table."]);
 ex1(45,["« examine a patient » = examiner un patient : il l'ausculte avec un stéthoscope.","Le patient est assis sur une table d'examen, pas allongé dans un lit d'hôpital.","Il ausculte, il n'écrit pas d'ordonnance.","Le patient est assis, pas debout dans une salle d'attente."]);
+
+// Corrections écrites avec les questions (data7.js, data8.js…)
+if(typeof EXQ!=='undefined')Object.assign(EX,EXQ);

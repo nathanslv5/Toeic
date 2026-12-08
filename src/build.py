@@ -1,6 +1,6 @@
 import re,subprocess,sys
 src=open('app.html').read()
-data=open('data.js').read()+'\n'+''.join(open(f).read()+'\n' for f in ['data2.js','data3.js','data4.js','data5.js','data6.js','voc34.js','expl.js'])
+data=open('data.js').read()+'\n'+''.join(open(f).read()+'\n' for f in ['data2.js','data3.js','data4.js','data5.js','data6.js','data7.js','data8.js','voc34.js','expl.js'])
 pics=open('pics.js').read()
 assert src.count("/*DATA*/\n/*DATA2*/\n/*PICS*/")==1
 full=src.replace("/*DATA*/\n/*DATA2*/\n/*PICS*/",pics+"\n"+data)

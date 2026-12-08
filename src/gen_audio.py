@@ -40,7 +40,7 @@ LETTER_PH = {'A': 'ˈeɪ', 'B': 'bˈiː', 'C': 'sˈiː', 'D': 'dˈiː'}
 
 def load_listening(src):
     js = r"""const fs=require('fs'),d=process.argv[1];
-const code=['data.js','data2.js','data3.js','data4.js','data5.js','data6.js','voc34.js'].filter(f=>fs.existsSync(d+'/'+f)).map(f=>fs.readFileSync(d+'/'+f,'utf8')).join('\n')+'\n;JSON.stringify({P1,P2,P3,P4,P5,P6,P7,VOC})';
+const code=['data.js','data2.js','data3.js','data4.js','data5.js','data6.js','data7.js','data8.js','voc34.js'].filter(f=>fs.existsSync(d+'/'+f)).map(f=>fs.readFileSync(d+'/'+f,'utf8')).join('\n')+'\n;JSON.stringify({P1,P2,P3,P4,P5,P6,P7,VOC})';
 process.stdout.write(require('vm').runInNewContext(code,{}));"""
     out = subprocess.run(['node', '-e', js, src], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
