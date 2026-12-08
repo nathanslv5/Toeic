@@ -269,6 +269,8 @@ details.gl summary::-webkit-details-marker{display:none}details.gl summary::afte
 .opt.bad{border-color:var(--drop);background:var(--wash)}.opt.bad .o{background:var(--drop);color:#fff}
 .opts.row4{display:flex;gap:10px}.opts.row4 .opt{justify-content:center;width:auto;flex:1;padding:8px}
 .expl{margin-top:6px;padding:10px 12px;border-left:3px solid var(--drop);background:var(--wash);border-radius:0 10px 10px 0;font-size:15px}
+.expl p{margin:0 0 8px;line-height:1.45}.expl p:last-child{margin-bottom:0}.expl.ex-ok{border-left-color:var(--ok)}.ex-you b{color:var(--drop)}.ex-good b{color:var(--ok)}
+.ex-tip{font-size:14px}.ex-oth{margin-top:8px;padding-top:8px;border-top:1px dashed currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-size:14px}.ex-oth p{margin:0 0 6px}.ex-lab{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:6px}
 .trans{margin-top:16px}.trans summary{cursor:pointer;font:700 15px "Archivo Narrow";color:var(--drop);padding:8px 0}
 .trans p{margin:6px 0}
 .foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--rule);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
@@ -327,7 +329,17 @@ function unit(p,i){p=+p;const r=PARTS[p].b[i],u={p,i,id:p+'-'+i};
  else if(p===5){u.qs=[{q:r[0],opts:r.slice(1,5),tag:r[5],ex:r[6]}]}
  else if(p===6){u.kind=r.k;u.text=r.t;u.qs=r.q.map((x,j)=>({q:'Blanc '+(j+1),opts:x.slice(0,4),ex:x[4]}))}
  else {u.kind=r.k;u.text=r.t;u.qs=r.q.map(x=>({q:x[0],opts:x.slice(1,5),ex:x[5]}))}
+ const E=typeof EX!=='undefined'?EX[u.id]:null;if(E)u.qs.forEach((q,j)=>{if(E[j])q.rs=E[j]});
  u.qs.forEach(q=>q.ord=shuffle(q.opts.map((_,k)=>k)));return u}
+function explHtml(q,o,p){const L=k=>'ABCD'[q.ord?q.ord.indexOf(k):k],ok=o===0,rs=q.rs,X=(r,w)=>typeof exR==='function'?exR(r,w):r;
+ if(!rs)return '<div class="expl"><b>'+(ok?'Juste.':'Raté : la bonne réponse est « '+esc(q.opts[0])+' ».')+'</b>'+(q.ex?' '+esc(q.ex):'')+'</div>';
+ let h='<div class="expl '+(ok?'ex-ok':'ex-ko')+'">';
+ if(o==null)h+='<p class="ex-you"><b>✗ Pas de réponse.</b></p>';else if(!ok)h+='<p class="ex-you"><b>✗ Ta réponse ('+L(o)+') « '+esc(q.opts[o])+' »</b><br>'+esc(X(rs[o],q.opts[o]))+'</p>';
+ h+='<p class="ex-good"><b>✓ '+(ok?'Juste ! ':'Bonne réponse ')+'('+L(0)+') « '+esc(q.opts[0])+' »</b><br>'+esc(rs[0])+'</p>';
+ if((p===5||p===6)&&q.ex)h+='<p class="ex-tip"><b>À retenir :</b> '+esc(q.ex)+'</p>';
+ const oth=q.opts.map((_,k)=>k).filter(k=>k!==0&&k!==o).sort((a,b)=>L(a)<L(b)?-1:1);
+ if(oth.length)h+='<div class="ex-oth"><div class="ex-lab">'+(ok?'Pourquoi les autres options sont fausses':'Pourquoi les autres options sont fausses aussi')+'</div>'+oth.map(k=>'<p><b>('+L(k)+') « '+esc(q.opts[k])+' »</b> : '+esc(X(rs[k],q.opts[k]))+'</p>').join('')+'</div>';
+ return h+'</div>'}
 
 /* ---------- voix ---------- */
 const TTS='speechSynthesis' in window;let VO=[],playTok=0;
@@ -510,7 +522,7 @@ function answer(j,o){const u=R.cur,q=u.qs[j];if(R.mode==='exam'){u.res[j]=o;$$('
  if(!ok)S.err[u.id]=1;
  $$('.q[data-j="'+j+'"] .opt').forEach(b=>{const bo=+b.dataset.o;b.querySelector('.ot').textContent=q.opts[bo];if(bo===0)b.classList.add('ok');else if(bo===o)b.classList.add('bad');b.parentNode.classList.remove('row4')});
  const pr=$('#pr'+j);if(pr)pr.hidden=false;
- const fb=$('.q[data-j="'+j+'"] .fb');fb.innerHTML='<div class="expl"><b>'+(ok?'Juste.':'Raté : la bonne réponse est « '+esc(q.opts[0])+' ».')+'</b>'+(q.ex?' '+esc(q.ex):'')+'</div>';
+ const fb=$('.q[data-j="'+j+'"] .fb');fb.innerHTML=explHtml(q,o,u.p);
  if(u.res.every(x=>x!=null)){if(R.mode==='errors'&&u.res.every(x=>x===0))delete S.err[u.id];save();$('#next').disabled=false;const tr=$('#tr');if(tr){tr.hidden=false;tr.open=true}if(u.p>=5){const rp=$('#player');if(rp)rp.hidden=false}
   const c=u.res.filter(x=>x===0).length;$('#fNote').textContent=c+'/'+u.qs.length+' juste'+(c>1?'s':'')}
  else save()}
@@ -529,7 +541,7 @@ function finish(tu){stopTalk();clearInterval(timer);timer=null;$('#pg').style.wi
   h+='<div class="lab">'+(tu?'Temps écoulé · ':'')+'Résultat</div><div class="big">'+ok+'<small> / '+tot+'</small></div><p class="soft">'+Math.round(ok/tot*100)+' % de bonnes réponses'+(R.t==='p5'?' · objectif : 27/30 en 10 minutes':'')+'</p>'}
  h+='<div class="row"><button class="btn pink" id="again">Recommencer</button><button class="btn ghost" id="back">Retour</button></div></div>';
  const wr=[];R.units.forEach(u=>u.qs.forEach((q,j)=>{if(!u.res||u.res[j]!==0)wr.push([u,q,j])}));
- if(R.mode==='exam'&&wr.length)h+='<h3 style="margin-top:30px">Correction des '+wr.length+' erreurs</h3>'+wr.map(([u,q,j])=>'<div class="rv"><div class="lab">Partie '+u.p+(u.kind?' · '+esc(u.kind):'')+'</div><div>'+esc(q.q||q.prompt||(u.scene?'Photo : '+u.scene:''))+'</div><div>Ta réponse : <b>'+(u.res&&u.res[j]!=null?esc(q.opts[u.res[j]]):'aucune')+'</b> · Bonne réponse : <b style="color:var(--ok)">'+esc(q.opts[0])+'</b></div>'+(q.ex?'<div class="note">'+esc(q.ex)+'</div>':'')+(u.p<=4?'<details class="trans"><summary>Transcription</summary><p>'+esc(u.p===1?u.qs[0].opts.join(' / '):u.p===2?q.prompt+' — '+q.opts.join(' / '):u.lines?u.lines.map(l=>(l.v==='W'?'W':'M')+': '+l.t).join(' '):u.talk)+'</p></details>':'')+'</div>').join('');
+ if(R.mode==='exam'&&wr.length)h+='<h3 style="margin-top:30px">Correction des '+wr.length+' erreurs</h3>'+wr.map(([u,q,j])=>'<div class="rv"><div class="lab">Partie '+u.p+(u.kind?' · '+esc(u.kind):'')+'</div><div>'+esc(q.q||q.prompt||(u.scene?'Photo : '+u.scene:''))+'</div>'+explHtml(q,u.res?u.res[j]:null,u.p)+(u.p<=4?'<details class="trans"><summary>Transcription</summary><p>'+esc(u.p===1?u.qs[0].opts.join(' / '):u.p===2?q.prompt+' — '+q.opts.join(' / '):u.lines?u.lines.map(l=>(l.v==='W'?'W':'M')+': '+l.t).join(' '):u.talk)+'</p></details>':'')+'</div>').join('');
  $('#rin').innerHTML=h;$('#run').scrollTo(0,0);$('#next').disabled=true;$('#fNote').textContent='';$('#foot').style.display='none';
  const last=R;$('#again').onclick=()=>{$('#foot').style.display='';if(last.mode==='exam')mock(last.t);else if(last.mode==='errors')errRun();else if(last.tag)gramRun(last.tag);else practice(last.units[0].p)};
  $('#back').onclick=()=>{$('#foot').style.display='';close()}}
