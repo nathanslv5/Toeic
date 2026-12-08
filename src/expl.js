@@ -802,3 +802,113 @@ function exR(r,w){if(!r)return r;const f=EXF[r];if(f)return /^(Hors|Simple)/.tes
  let m=r.match(/^([\w' -]+) : non\.$/);if(m)return "« "+m[1]+" » ne forme pas cette expression : c'est une tournure figée à apprendre telle quelle (voir la bonne réponse).";
  m=r.match(/^Répond à « (.+) »\.$/);if(m)return "Cette réponse irait avec une question « "+m[1]+" », pas avec celle qui est posée.";
  return r}
+
+// ---------- EXTENSION THÈMES (data6.js) ----------
+ex2(120,"Question fermée sur le GPS → « Non, j'utiliserai mon téléphone » : non + justification.",REP+"« rental car » appelle « compact car », mais ça ne répond pas.",REP+"« rent » au passé, sans répondre à la question.");
+ex2(121,"When → « Mardi prochain à 10 h ».","Répond à « Where? ».",SON+"« clean » imite « cleaning » (détartrage).");
+ex2(122,"Where → « Il y a une pharmacie en face ». fill a prescription = faire exécuter une ordonnance.","Répond à « How often? » (posologie).",REP+"« prescription » appelle « doctor », mais pas un lieu.");
+ex2(123,"Should we…? → « Parlons-en d'abord à notre conseiller financier » : réponse indirecte typique.",SON+"« funded » (financé) imite « fund ».","Répond à « How much? ».");
+ex2(124,"Has she finished…? → « Elle l'envoie cet après-midi » = presque fini.",SON+"« Return » = rapporter (au magasin), pas « tax return » (déclaration).",REP+"« tax » répété, hors sujet.");
+ex2(125,"Is it supposed to rain? → « La météo annonce du soleil » = non.","Associe la pluie au parapluie, sans répondre pour demain.","Parle du passé (ce matin), pas de demain.");
+ex2(126,"How much → « Gratuits le dimanche » : réponse indirecte sur le prix.","Répond à « What time? ».","Répond à « Which exhibit? ».");
+ex2(127,"Offre → « Oui, si elle est disponible ».",SON+"« viewed » (visité) imite « view » (vue).",REP+"« lake » répété, hors sujet.");
+ex2(128,"Who → « Ms. Ortega et son assistant ».","Répond à « How long? ».",REP+"« trip » répété.");
+ex2(129,"Why → « Le conducteur n'a pas eu le temps de faire le plein ».",REP+"« car » répété ; ne donne pas de raison.",SON+"« gas station » associé au réservoir, mais donne une direction.");
+ex2(130,"Can I…without an appointment? → « Seulement en cas d'urgence ».",SON+"« see » au sens de se revoir.",REP+"« doctor » répété.");
+ex2(131,"Which bank → réponse indirecte : « Je les comparerais en ligne ».",SON+"« interesting » imite « interest rate ».","Répond à « Where? », et ne dit pas laquelle est la meilleure.");
+ex2(132,"Did you check…? → « Oui, ce sera calme toute la semaine ».","Répond à « How long? ».",REP+"« booked » répété avec un autre objet.");
+ex2(133,"How long → « Environ quatre-vingt-dix minutes ».",SON+"« long » au sens de longueur.","Parle du guide, pas de la durée.");
+ex2(134,"Question négative → « La pièce a été annulée » (donc non).",REP+"« theater » répété.",SON+"« play » = jouer (au tennis) vs « play » = pièce de théâtre.");
+ex3(46,["« I have a reservation… a compact car for three days » + « counter » : comptoir de location.","« parking » n'est jamais le lieu de la scène.",NM,NM],
+["Plus de petites voitures : on lui donne une intermédiaire « at the same price » → le prix de la compacte, 35 $.","Piège : prix normal de la Midsize, or elle est au prix de la compacte.","Prix de la Full-size.","Prix du monospace."],
+["« she'll need to show her driver's license ».","Au contraire : « Not at all » (aucun problème).",NM,"Il y a des frais (fee), pas une caution (deposit)."]);
+ex3(47,["« Could I see the doctor today? » : prendre rendez-vous.",NM,NM,NM],
+["« there's an opening at four fifteen » / « Four fifteen is fine ».","Piège : « this morning » est complet.",NM,"Piège : « ten minutes early » donne 16 h 05, pas 10 h 15."],
+["« please come ten minutes early ».",NM,"Seulement sa carte d'assurance ; le formulaire se remplit sur place.",NM]);
+ex3(48,["Ordonnance, médicament générique, assurance : elle travaille en pharmacie.","Le médecin a prescrit ; elle ne l'est pas.",NM,"Piège : elle PARLE d'assurance mais n'en vend pas."],
+["« There's a generic version that… costs much less » = moins cher.",NM,NM,NM],
+["Il est sûr que Laura acceptera le changement de médicament : « won't mind » = ça ne la dérangera pas.",NM,"C'est lui qui vient chercher le médicament.","Au contraire, il affirme qu'elle sera d'accord."]);
+ex3(49,["Il conseille obligations, fonds, portefeuille : conseiller financier.",NM,NM,"Rien sur les impôts ou la comptabilité."],
+["« I'd like to start saving for retirement ».",NM,NM,NM],
+["« I'll prepare a written plan and e-mail it to you by Friday ».",NM,NM,NM]);
+ex3(50,["Elle prépare sa déclaration d'impôts (tax return) : comptable.","Il est question de voyages d'affaires, mais elle ne les organise pas.",NM,NM],
+["« I'm missing the receipts for your business travel ».",NM,NM,NM],
+["« If you scan them and e-mail them to me… » / « I'll do it tomorrow morning ».","Elle accepte les copies, il n'a pas à venir.",NM,"Piège : les voyages sont passés."]);
+ex3(51,["« We planned the company picnic ».","Piège : le marathon occupe le parc le dimanche.",NM,NM],
+["Pluie le samedi (jour prévu), parc réservé le dimanche ; « the day after » = lundi, jour férié.","Vendredi n'est pas évoqué.","Piège : forte pluie ce jour-là.","Piège : le parc est réservé pour le marathon."],
+["« the park is reserved for a marathon ».","Piège : c'est le samedi qu'il pleut.",NM,NM]);
+ex3(52,["« are there still tickets for the four o'clock tour? » : une visite guidée.",NM,NM,NM],
+["Le tour de 17 h 30 n'existe qu'en espagnol ; elle ne le prendra donc pas.","Elle ne parle pas d'apprendre.",NM,NM],
+["« It's included in the price of the entrance ticket ».",NM,"Au contraire : « eight languages ».","Piège : « eight » = le nombre de langues."]);
+ex3(53,["« I'll need to stay one more night » : prolonger le séjour.",NM,NM,NM],
+["3 nuits réservées + 1 (« I've added the fourth night ») = 4.","Piège : la réservation d'origine.",NM,NM],
+["« Just call the front desk when you land ».",NM,"Piège : 30 = la fréquence de la navette (toutes les 30 minutes).",NM]);
+ex4(26,["« Residents are advised to secure outdoor furniture » (bien fixer les meubles de jardin).",NM4,"Seulement le temps de l'orage.",NM4],
+["Le vent dure encore un jour : mieux vaut ne pas faire de voile pour le moment.","Le concert aura lieu avec le soleil.",NM4,NM4],
+["Orages mardi, vent un jour de plus (mercredi), puis « the sun returns just in time for the outdoor concert » → jeudi, ensoleillé.","Lundi : « beautiful start », avant l'orage.","Mardi : orages.","Mercredi : encore du vent."]);
+ex4(27,["« Welcome aboard the City Lights river cruise » : sur un bateau.",NM4,"Piège : l'ancienne douane, devenue musée, se voit du bateau.",NM4],
+["« please remain seated at that point, as the bridge is quite low ».",NM4,"Le pont inférieur sert aux boissons.",NM4],
+["« half-price entry to the art museum ».","Les boissons sont VENDUES.",NM4,NM4]);
+ex4(28,["« a large scratch on the rear door » : dégât sur le véhicule.",NM4,NM4,NM4],
+["« you bought our full insurance, so you won't have to pay anything ».","Piège : la rayure n'était PAS sur la fiche d'inspection.",NM4,NM4],
+["« I just need you to sign a short damage report ».","Elle peut signer en ligne.",NM4,NM4]);
+ex4(29,["Hausse de l'action après des bénéfices records : résultats financiers.","« Electronics » désigne l'entreprise, pas un magasin.",NM4,NM4],
+["« the stock could fall again if component prices keep rising ».",NM4,NM4,NM4],
+["« how small investors can build a balanced portfolio ».",NM4,NM4,NM4]);
+ex4(30,["« nine to one on Saturdays » = le matin.",NM4,NM4,NM4],
+["« please call our on-call dentist at 555-0187 ».",NM4,NM4,"La réservation en ligne sert aux rendez-vous normaux."],
+["« your first cleaning is free! » (détartrage).",NM4,NM4,NM4]);
+ex4(31,["« deductions for working from home… which expenses you can deduct » : déductions fiscales.",NM4,"Piège : un déjeuner est servi, mais ce n'est pas le sujet.",NM4],
+["« please register on the intranet by Wednesday ».",NM4,NM4,"L'atelier est gratuit."],
+["Il plaisante : certains se demandaient surtout s'il y aurait un repas.",NM4,NM4,NM4]);
+ex5(224,"« avec le plein d'essence » : a full tank of gas.","bank = banque.","tag = étiquette.","Pluriel impossible après « a ».");
+ex5(225,"« kilométrage illimité » : unlimited mileage.","milestone = étape importante.","Orthographe fautive.","Pluriel inutile : mileage est indénombrable.");
+ex5(226,"« prescrira un médicament plus fort » : prescribe.","describe = décrire.","subscribe = s'abonner.","inscribe = graver.");
+ex5(227,"« augmenter son dividende annuel ». Possessif + adjectif + nom.","Verbe (diviser).","division = service, division.","-ing.");
+ex5(228,"« en cas de contrôle fiscal » : tax audit.","audition = audition (casting).","auditor = la personne (auditeur).","audible = audible.");
+ex5(229,"« les fortes pluies » : heavy rainfall (nom).","Adjectif : il faut un nom après heavy.","Pluriel inutile (indénombrable).","Participe passé.");
+ex5(230,"« n'est pas autorisée » : be permitted (passif).","Nom.","-ing : actif.","Base ou nom.");
+ex5(231,"« navette gratuite » : shuttle.","shuffle = mélanger.","shutter = volet.","Participe passé.");
+ex5(232,"« dans les deux semaines suivant leur retour » : within + durée.","among = parmi.","until = jusqu'à (action continue).","between = entre deux points.");
+ex5(233,"« les formalités nécessaires » : paperwork (indénombrable).","Forme inexistante.","Forme inexistante.","Pas de pluriel : indénombrable.");
+ex5(234,"« plus de visiteurs que prévu » : than → more.","most = superlatif.","much + indénombrable.","many sans comparatif.");
+ex5(235,"« répartir ses économies » : decided to + base verbale.","Adjectif.","Nom.","Adverbe.");
+ex5(236,"« ciel dégagé » : adjectif devant le nom skies.","Adverbe.","Nom (liquidation).","-ing.");
+ex5(237,"« AVANT de quitter le parking ».","during + nom.","despite + nom.","whereas = alors que.");
+ex5(238,"« plus tard que prévu » : late → later + than.","latest = superlatif.","lately = récemment : sens différent.","late sans comparatif devant than.");
+ex6(13,["« Your reservation… is confirmed » : passif.","-ing : actif.","Nom.","Forme conjuguée après is."],
+["Justifie les documents demandés : sans eux, pas de voiture.","Hors sujet.","Généralité.","Formule hors contexte."],
+["otherwise = sinon : sinon, des frais de carburant.","however = opposition.","therefore = donc : illogique.","meanwhile = pendant ce temps."],
+["Formule de clôture avant « Safe travels ».","Détail inutile.","Aucune facture n'est en jeu.","Contradiction : la réservation est confirmée."]);
+ex6(14,["will + base verbale (offer).","-ing.","Participe passé.","Forme conjuguée."],
+["« afin que les patients puissent… » : but → so that.","even though = bien que : illogique.","as if = comme si.","in case of + nom."],
+["Plus d'heures d'ouverture → plus de médecins : enchaînement logique.","Détail sans rapport.","Généralité.","Contredit les nouveaux horaires du soir."],
+["For questions = pour toute question.","To : non.","By : non.","On : non."]);
+ex7(27,["Réunion, cotisations, bénévole : nouvelles du club.","Aucune banque n'est citée.",NT,"Le planificateur est un invité."],
+["« volatile » = instable (marchés qui varient beaucoup). Question de synonyme : remplace le mot dans la phrase et vérifie le sens.","valuable = précieux : faux ami de forme.","popular = populaire.","closed = fermé."],
+["« members who pay before November 1 will receive a free copy ».","Piège : la réunion est le 14 octobre, sans livre offert.",NT,"Le bénévolat concerne le site web."],
+["« contact the club secretary, Joan Patel ».","Piège : c'est le poste à pourvoir.","Piège : l'invité est Owen Brooks.",NT]);
+ex7(28,["« I need help preparing my first tax return ».",NT,NT,"Elle EST traductrice, elle ne propose rien."],
+["« please bring your rent agreement and your bills ».",NT,NT,NT],
+["Disponible tous les après-midi sauf jeudi ; il propose mardi 14 h ou jeudi 15 h → mardi.","Piège : elle n'est pas libre le jeudi.","Elle a dit « l'après-midi ».",NT],
+["« strict » = exigeant, précis : les règles sont rigoureuses.","Sens contraire.","recent = récent.","unknown = inconnu."]);
+ex7(29,["Doc 1 : « All rooms include breakfast ».","Seulement la chambre Deluxe.","Seulement la chambre Standard.","Piège : la voiture passe par un partenaire."],
+["Doc 3 : « my conference has been extended by one day ».",NT,NT,"Au contraire, il prolonge la location."],
+["Croisement : il reste maintenant 3 nuits (8 → 11) ; doc 1 : navette gratuite dès 3 nuits.",NT,NT,NT],
+["Chambre Deluxe = 190 $. La remise de 15 % concerne la VOITURE, pas la chambre.","Prix de la Standard.","Piège : 190 $ − 15 %, alors que la remise s'applique à la voiture.",NT]);
+ex7(30,["Les piscines restent ouvertes jusqu'à 21 h au lieu de 19 h.",NT,"« Admission prices will not change ».",NT],
+["« responds to a petition signed by more than 2,000 residents ».",NT,NT,NT],
+["« covered by the parks budget » = payé par. Synonyme : remplace « covered » par « paid for » dans la phrase.","hidden = caché (autre sens de cover).","protected = protégé.","reported = relaté (couvrir un événement)."],
+["Les candidatures concernent l'embauche des 12 étudiants → juste après, en [2].","[1] suit la pétition : pas d'embauche encore évoquée.","[3] suit le coût.","[4] suit les prix d'entrée."]);
+ex7(31,["« next week's site visit in Lyon » : déplacement professionnel.",NT,NT,NT],
+["Cinq personnes avec du matériel : une petite voiture ne suffit pas (won't do = ne fera pas l'affaire).",NT,NT,NT],
+["« Our corporate rate » = tarif négocié par l'entreprise.","C'est le minivan interne qui est pris par l'équipe commerciale.",NT,NT],
+["« They'll drop it off Monday at 8 ».",NT,NT,NT]);
+ex7(32,["« Impressionist paintings » = peintures.",NT,NT,NT],
+["Ses cours finissent à 17 h ; le musée ferme à 18 h, sauf le jeudi (21 h) → jeudi.","Fermé le lundi (ouvert du mardi au dimanche).","Visite guidée le samedi à 11 h, mais pas le soir.","Le mardi, fermeture à 18 h : trop juste."],
+["Tarif étudiant : 10 $.","Tarif adulte.","Gratuit seulement pour les moins de 12 ans.","Piège : 15 = le nombre d'étudiants."],
+["« Could the guided tour be arranged at that time as well? » = visite guidée à un autre horaire.",NT,NT,NT]);
+ex7(33,["« Due to a forecast of heavy snow… precautions ».",NT,NT,NT],
+["« move their cars to the north side of the lot on Friday evening ».","Le sel est pour ceux qui le souhaitent.",NT,"Les lumières s'allument toutes seules."],
+["« treat their own balconies » = traiter (mettre du sel), appliquer un produit.","pay for (I'll treat you = je t'invite) : autre sens.","invite : autre sens.","discuss : faux."],
+["Question NOT : aucune navette n'est mentionnée.","Mentionné : « emergency lights ».","Mentionné : « Snow will be cleared ».","Mentionné : « rear stairs, which may become icy »."]);

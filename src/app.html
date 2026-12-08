@@ -574,7 +574,9 @@ const VW=[];for(const th in VOC)VOC[th].split(';').forEach(x=>{const k=x.indexOf
 let vMode='cards',vTh='Tous',vQ=[],vCur=null,vFlip=false,vSearch='';
 const box=w=>(S.voc[w]||[0])[0];
 const sayW=w=>{const sx=S.set.vW?'W':S.set.vM?'M':'W';const c={M:pickV(sx,[],'en-US',1)},f=()=>speak([{v:'M',t:w}],c),W=AUD&&S.set.mp3!==false&&AUD.w&&AUD.w[w];if(W)playA({f:W},f,null);else f()};
-function vTheme(){$('#vCount').textContent=VW.length;const th=['Tous'].concat(Object.keys(VOC));$('#vThemes').innerHTML=th.map(t=>'<button class="chip'+(t===vTh?' on':'')+'" data-th="'+esc(t)+'">'+esc(t)+'</button>').join('')}
+function vTheme(){$('#vCount').textContent=VW.length;const ks=Object.keys(VOC),th=ks.filter(k=>/^\d/.test(k)),tr=ks.filter(k=>!/^\d/.test(k)),o=t=>'<option value="'+esc(t)+'"'+(t===vTh?' selected':'')+'>'+esc(t)+' ('+VW.filter(v=>v.th===t).length+')</option>';
+ $('#vThemes').innerHTML='<select id="vThSel" aria-label="Thème" style="width:100%"><option value="Tous"'+(vTh==='Tous'?' selected':'')+'>Tous les thèmes ('+VW.length+')</option><optgroup label="Les 34 thèmes du TOEIC">'+th.map(o).join('')+'</optgroup><optgroup label="Listes transversales">'+tr.map(o).join('')+'</optgroup></select>';
+ $('#vThSel').onchange=e=>{vTh=e.target.value;vQ=[];vFlip=false;vRender()}}
 function vDeck(){const d=dnum(today()),pool=VW.filter(v=>vTh==='Tous'||v.th===vTh);
  const due=pool.filter(v=>S.voc[v.w]&&S.voc[v.w][1]<=d),fresh=shuffle(pool.filter(v=>!S.voc[v.w])).slice(0,12);return shuffle(due).concat(fresh)}
 function vRender(){const b=$('#vBody');

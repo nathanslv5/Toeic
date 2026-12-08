@@ -1370,6 +1370,208 @@ q:[["What is the article mainly about?","A bookstore's relocation","A new shoppi
 ["What will happen during the opening week?","Books will be sold at a discount","An author will sign books","The store will stay open late","Children will receive free books",""]]}
 );
 
+// ===== EXTENSION THÈMES FAIBLES (location de voiture, santé, investissements, impôts, météo, sorties, hôtel, déplacements) =====
+P2.push(
+["Do you need a GPS with the rental car?","No, I'll use my phone.","It's a compact car.","I rented it last week."],
+["When is your dental cleaning?","Next Tuesday at ten.","At the clinic on Fifth Street.","It was very clean."],
+["Where can I fill this prescription?","There's a pharmacy across the street.","Three times a day.","The doctor wrote it."],
+["Should we invest in the new fund?","Let's talk to our financial advisor first.","It was funded last year.","About ten percent."],
+["Has the accountant finished our tax return?","She's sending it this afternoon.","Return it to the store.","Taxes went up last year."],
+["Is it supposed to rain tomorrow?","The forecast says it'll be sunny.","I left my umbrella at home.","It rained all morning."],
+["How much are tickets for the museum?","They're free on Sundays.","It opens at nine.","The modern art exhibit."],
+["Would you like a room with a view of the lake?","Yes, if it's available.","I viewed the apartment.","The lake is very deep."],
+["Who's going on the business trip to Madrid?","Ms. Ortega and her assistant.","For three days.","It's a long trip."],
+["Why was the car returned with an empty tank?","The driver didn't have time to fill up.","It's a rental car.","Turn right at the gas station."],
+["Can I see the doctor without an appointment?","Only in an emergency.","I'll see you tomorrow.","He's a very good doctor."],
+["Which bank offers the best interest rate?","I'd compare them online.","It's very interesting.","At the bank on Main Street."],
+["Did you check the weather before booking the boat tour?","Yes, it should be calm all week.","It's a two-hour tour.","I booked a table."],
+["How long is the guided tour?","About ninety minutes.","It's a long hallway.","The guide speaks three languages."],
+["Aren't you going to the theater tonight?","The play was canceled.","The theater is downtown.","I saw her play tennis."]
+);
+
+P3.push(
+{g:"DAILY RENTAL RATES\nCompact — $35\nMidsize — $48\nFull-size — $60\nMinivan — $75",
+t:"M: Hi, I have a reservation under the name Becker. I booked a compact car for three days.|W: Let me see. Yes, Mr. Becker. Actually, we have no compact cars left today, so I can give you a midsize car at the same price.|M: That's great. Oh, and my colleague will be driving too. Is that a problem?|W: Not at all, but she'll need to show her driver's license, and there's a small fee for an additional driver.|M: OK, she's waiting outside. I'll go and get her.",
+q:[["Where are the speakers?","At a car rental counter","At a parking garage","At a gas station","At a car repair shop"],
+["Look at the graphic. How much will the man pay per day for the car?","$35","$48","$60","$75"],
+["What does the woman say about the man's colleague?","She must show her license","She cannot drive the car","She must sign a new contract","She needs to pay a deposit"]]},
+{t:"W: Good morning, Dr. Patel's office. How can I help you?|M: Hi, this is Jason Lee. I've had a bad cough and a fever for three days. Could I see the doctor today?|W: Dr. Patel is fully booked this morning, but there's an opening at four fifteen this afternoon.|M: Four fifteen is fine. Should I bring anything?|W: Just your insurance card. And since you're a new patient, please come ten minutes early to fill out a medical history form.",
+q:[["Why is the man calling?","To make a medical appointment","To cancel an appointment","To ask about a bill","To request a prescription refill"],
+["What time will the man see the doctor?","At 4:15","At 9:00","At 4:00","At 10:15"],
+["What is the man asked to do?","Arrive early","Call back tomorrow","Bring his medical records","Pay in advance"]]},
+{t:"M: Hello. I'd like to pick up a prescription for Laura Chen.|W: Let me check. It's ready, but the doctor prescribed a brand-name medication. There's a generic version that works the same way and costs much less.|M: Really? How much less?|W: About half the price. Your insurance covers both, but the copay would be lower for the generic.|M: Then I'll take the generic. Laura won't mind.",
+q:[["Who most likely is the woman?","A pharmacist","A doctor","A nurse","An insurance agent"],
+["What does the woman suggest?","Choosing a cheaper product","Calling the doctor","Coming back later","Changing insurance companies"],
+["What does the man mean when he says, \"Laura won't mind\"?","He is sure the change is acceptable","Laura is not feeling well","Laura will pick up the medicine","He has not asked Laura yet"]]},
+{t:"W: Thanks for meeting with me, Mr. Grant. As I said on the phone, I'd like to start saving for retirement.|M: Of course. Based on your goals, I'd suggest a mix of bonds and a few low-risk funds. Stocks can be quite volatile.|W: That sounds sensible. How often should we review the portfolio?|M: Twice a year is usually enough. I'll prepare a written plan and e-mail it to you by Friday.",
+q:[["Who most likely is the man?","A financial advisor","A bank teller","A real estate agent","An accountant"],
+["What is the woman's goal?","To save for her retirement","To buy a house","To start a business","To pay off a loan"],
+["What will the man send by Friday?","A written plan","A loan application","A contract","A tax form"]]},
+{t:"M: Hi Sandra, it's Kevin Moore. I got your message about my tax return.|W: Yes, thanks for calling back. I'm almost finished, but I'm missing the receipts for your business travel last year.|M: Oh, I keep those in a folder at my office. Do you need the originals?|W: Copies are fine. If you scan them and e-mail them to me by Wednesday, I can file your return before the deadline.|M: I'll do it tomorrow morning.",
+q:[["Who most likely is the woman?","An accountant","A travel agent","A lawyer","A bank manager"],
+["What is the woman missing?","Some receipts","A signature","A bank statement","A tax form"],
+["What will the man do tomorrow?","Send some documents","Visit the woman's office","Pay a fee","Book a business trip"]]},
+{g:"WEEKEND FORECAST\nFriday — Sunny\nSaturday — Heavy rain\nSunday — Cloudy\nMonday — Sunny",
+t:"W: Daniel, have you seen the forecast? We planned the company picnic in Riverside Park this weekend.|M: I did. It's going to pour on the day of the picnic. We'd better move it.|W: We can't do it on Sunday, the park is reserved for a marathon. What about the day after?|M: It's a public holiday, so most people are off anyway. Let's do it then. I'll send an e-mail to everyone this afternoon.",
+q:[["What are the speakers planning?","A company picnic","A marathon","A product launch","A training session"],
+["Look at the graphic. When will the event take place?","Monday","Friday","Saturday","Sunday"],
+["Why can't the event be held on Sunday?","The park is reserved","It will rain","Many staff are traveling","The caterer is unavailable"]]},
+{t:"W: Excuse me, are there still tickets for the four o'clock tour of the castle?|M: I'm sorry, that one's sold out. There's another tour at five thirty, but it's only in Spanish.|W: Oh. My Spanish isn't good enough for that.|M: Then I'd recommend our audio guide. It's available in eight languages, and you can visit at your own pace. It's included in the price of the entrance ticket.|W: Perfect. Two tickets, please.",
+q:[["What does the woman want to do?","Join a guided tour","Take Spanish lessons","Return some tickets","Book a hotel room"],
+["What does the woman imply when she says, \"My Spanish isn't good enough for that\"?","She will not take the later tour","She wants to learn Spanish","She needs a translator","She will ask for a refund"],
+["What is mentioned about the audio guide?","It is included in the ticket price","It must be reserved in advance","It is only in English","It costs eight dollars"]]},
+{t:"M: Hi, I'm calling about my stay at your hotel next week. I booked a standard room for three nights, from the fourteenth.|W: Yes, Mr. Diaz. How can I help?|M: My meeting has been extended, so I'll need to stay one more night. Also, is there a shuttle from the airport?|W: I've added the fourth night for you. And yes, our shuttle leaves the airport every thirty minutes. Just call the front desk when you land.",
+q:[["Why is the man calling?","To extend a hotel stay","To cancel a reservation","To complain about a room","To book a meeting room"],
+["How many nights will the man now stay?","Four","Three","Two","Five"],
+["What should the man do when he arrives at the airport?","Call the hotel","Take a taxi","Wait at gate 30","Rent a car"]]}
+);
+
+P4.push(
+{k:"Bulletin météo",g:"THIS WEEK\nMonday — Sunny, 24°C\nTuesday — Thunderstorms, 19°C\nWednesday — Windy, 17°C\nThursday — Sunny, 22°C",
+t:"Good morning, this is Lisa Park with your weather update. After a beautiful start to the week, a storm system will reach the city tomorrow, bringing thunderstorms and strong winds. Residents are advised to secure outdoor furniture. The winds will stay with us for another day, so if you were planning to go sailing, you might want to wait. Good news, though: the sun returns just in time for the outdoor concert in Central Park.",
+q:[["What are listeners advised to do?","Secure outdoor furniture","Avoid driving","Stay indoors all week","Buy concert tickets"],
+["What does the speaker mean when she says, \"you might want to wait\"?","Sailing would be unwise for now","The concert has been postponed","The ferry is delayed","The report will be updated later"],
+["Look at the graphic. On which day will the outdoor concert most likely take place?","Thursday","Monday","Tuesday","Wednesday"]]},
+{k:"Visite guidée",t:"Welcome aboard the City Lights river cruise. I'm Marco, your guide for the next two hours. On your left, you can see the old customs house, now an art museum. In about twenty minutes, we'll pass under the Victoria Bridge, so please remain seated at that point, as the bridge is quite low. Drinks and snacks are sold on the lower deck. And don't forget: the cruise ticket also gives you half-price entry to the art museum.",
+q:[["Where most likely are the listeners?","On a boat","On a bus","In a museum","At an airport"],
+["What are listeners asked to do near the bridge?","Stay in their seats","Take photos","Go to the lower deck","Listen to a recording"],
+["What benefit does the ticket provide?","A museum discount","A free drink","A second cruise","A souvenir"]]},
+{k:"Message vocal",t:"Hello, Ms. Whitman. This is Greg from Speedway Car Rental. I'm calling about the car you returned this morning. Our staff found a large scratch on the rear door that wasn't on the inspection form when you picked up the car. Now, you bought our full insurance, so you won't have to pay anything. I just need you to sign a short damage report. You can do that online — I'll send you a link by e-mail.",
+q:[["Why is the speaker calling?","To report damage to a vehicle","To confirm a reservation","To offer an upgrade","To ask about a late return"],
+["Why will Ms. Whitman not have to pay?","She has insurance","The damage was there before","The car was new","She is a loyal customer"],
+["What is Ms. Whitman asked to do?","Sign a report","Return to the office","Call the insurance company","Send some photos"]]},
+{k:"Chronique économique",t:"Welcome back to Money Matters. Shares of Delmont Electronics rose twelve percent yesterday after the company announced record profits for the third quarter. Delmont also said it will pay a higher dividend to shareholders this year. Some analysts, however, warn that the stock could fall again if component prices keep rising. After the break, our guest, investment expert Rita Gomez, will explain how small investors can build a balanced portfolio.",
+q:[["What is the report mainly about?","A company's financial results","A new electronics store","A merger between two firms","A change in tax rules"],
+["What do some analysts warn about?","Rising component costs","A shortage of workers","Lower sales abroad","A product recall"],
+["What will Rita Gomez talk about?","How to invest wisely","How to start a company","How to reduce taxes","How to choose a bank"]]},
+{k:"Message enregistré",t:"Thank you for calling Brightsmile Dental Care. Our office is now closed. Our regular hours are eight a.m. to six p.m., Monday through Friday, and nine to one on Saturdays. If you have a dental emergency, please call our on-call dentist at 555-0187. To book or change an appointment, you can also use our online booking system. And remember: we're happy to welcome new patients — your first cleaning is free!",
+q:[["When is the office open on Saturdays?","In the morning","All day","In the evening","It is closed"],
+["What should callers with an emergency do?","Call another number","Go to the hospital","Leave a message","Book online"],
+["What is offered to new patients?","A free cleaning","A discount on glasses","A free consultation by phone","A gift card"]]},
+{k:"Annonce d'atelier",t:"Attention, all staff. Tax season is coming, and many of you have asked about deductions for working from home. So, on Thursday at noon, our accounting department will hold a free workshop in the cafeteria. Ms. Ruiz, our senior accountant, will explain which expenses you can deduct and how to keep proper records. Seats are limited, so please register on the intranet by Wednesday. And yes, lunch will be provided — I know that's what some of you were wondering.",
+q:[["What is the workshop about?","Tax deductions","Retirement plans","Healthy eating","Online security"],
+["What are listeners asked to do by Wednesday?","Register online","Submit their receipts","Contact Ms. Ruiz","Pay a fee"],
+["Why does the speaker say, \"I know that's what some of you were wondering\"?","To make a light joke","To apologize for a mistake","To correct earlier information","To explain a delay"]]}
+);
+
+P5.push(
+["Please return the rental car with a full ___ of gas.","tank","bank","tag","tanks"],
+["The rental includes unlimited ___, so you can drive as far as you want.","mileage","milestone","millage","mileages"],
+["Dr. Wong will ___ a stronger medication if your symptoms continue.","prescribe","describe","subscribe","inscribe"],
+["Investors were pleased with the company's decision to raise its annual ___.","dividend","divide","division","dividing"],
+["All receipts must be kept for five years in case of a tax ___.","audit","audition","auditor","audible"],
+["Due to the heavy ___ expected tonight, the outdoor screening has been canceled.","rainfall","rainy","rainfalls","rained"],
+["Visitors are reminded that flash photography is not ___ in the gallery.","permitted","permission","permitting","permit"],
+["The hotel offers a complimentary ___ service to and from the airport.","shuttle","shuffle","shutter","shuttled"],
+["Employees traveling abroad should submit their expense reports ___ two weeks of returning.","within","among","until","between"],
+["Patients are asked to arrive fifteen minutes early to complete the necessary ___.","paperwork","papers work","paper working","paperworks"],
+["The museum's new exhibit has attracted ___ visitors than expected.","more","most","much","many"],
+["Mr. Haddad has decided to ___ his savings across several low-risk funds.","diversify","diverse","diversity","diversely"],
+["The forecast calls for ___ skies and mild temperatures on Saturday.","clear","clearly","clearance","clearing"],
+["Please inspect the vehicle carefully and report any damage ___ you leave the lot.","before","during","despite","whereas"],
+["Ms. Kowalski's flight was delayed, so she arrived at the conference ___ than planned.","later","latest","lately","late"]
+);
+
+P6.push(
+{k:"Confirmation de location",t:"Dear Mr. Fournier,\n\nThank you for choosing Coastline Car Rental. Your reservation for a midsize car is [1] for pick-up on May 3 at our airport branch. Please bring a valid driver's license and the credit card used for the booking. [2] Your rental includes unlimited mileage and basic insurance. If you would like to add a second driver, this can be done at the counter for a small daily fee. Please note that the car must be returned with a full tank; [3], a refueling charge will apply. [4]\n\nSafe travels,\nCoastline Car Rental",
+q:[["confirmed","confirming","confirmation","confirms","Passif : la réservation EST confirmée."],
+["Without these documents, we will not be able to release the vehicle.","Our airport branch opened in 2015.","Midsize cars are very popular.","Thank you for your feedback.","Justifie la demande de documents juste avant."],
+["otherwise","however","therefore","meanwhile","otherwise = sinon (sinon, des frais s'appliquent)."],
+["We look forward to serving you.","The car was cleaned yesterday.","Please pay your invoice.","Your flight has been canceled.","Formule de clôture habituelle."]]},
+{k:"Avis d'une clinique",t:"To all patients of Lakeside Medical Clinic:\n\nStarting March 1, our clinic will [1] longer opening hours. The clinic will now be open until 8 p.m. on weekdays, [2] patients who work during the day can see a doctor in the evening. [3] In addition, appointments can now be booked online at any time. Patients who are unable to keep an appointment are asked to cancel at least 24 hours in advance so that the time slot can be offered to someone else. [4] questions about these changes, please speak to our reception staff.",
+q:[["offer","offering","offered","offers","will + base verbale."],
+["so that","even though","as if","in case of","so that = afin que (but)."],
+["We have also hired two new doctors to handle the increase in visits.","Our building has three floors.","The flu is common in winter.","Parking is free for visitors on Sundays only.","Prolonge l'annonce : plus d'heures, donc plus de médecins."],
+["For","To","By","On","For questions = pour toute question."]]}
+);
+
+P7.push(
+{k:"Lettre d'information",t:"GREENFIELD INVESTMENT CLUB — Monthly Newsletter\n\nOur next meeting will take place on Tuesday, October 14, at 7 p.m. in the community center. This month's guest, financial planner Owen Brooks, will discuss how to protect a portfolio when markets are volatile. As always, members are encouraged to bring questions.\n\nMembership fees for next year are now due. The annual fee remains $60, but members who pay before November 1 will receive a free copy of Mr. Brooks's new book, Steady Growth.\n\nFinally, we are looking for a volunteer to manage our website. Anyone interested should contact the club secretary, Joan Patel.",
+q:[["What is the main purpose of the newsletter?","To share club news","To advertise a bank","To announce a new law","To recruit financial planners",""],
+["The word “volatile” in paragraph 1, line 3, is closest in meaning to","unstable","valuable","popular","closed",""],
+["How can members receive a free book?","By paying their fees early","By attending the meeting","By bringing a question","By volunteering",""],
+["What is Ms. Patel's role?","She is the club secretary","She manages the website","She is the guest speaker","She is a new member",""]]},
+{k:"Double document",t:"DOCUMENT 1 — E-mail\nFrom: Marta Silva\nTo: Ridgeway Accounting\nSubject: Tax return\n\nHello, I recently started working as a freelance translator, and I need help preparing my first tax return. I work from home, and I'd like to know whether I can deduct part of my rent and internet bill. I'm available for a meeting any afternoon next week except Thursday.\nMarta Silva\n\nDOCUMENT 2 — Reply\nDear Ms. Silva,\nThank you for contacting us. Home-office expenses can often be deducted, but the rules are strict, so please bring your rent agreement and your bills for the past twelve months. Our first consultation lasts one hour and costs $80. I am free on Tuesday at 2 p.m. or Thursday at 3 p.m. Please let me know which works best.\nPaul Ridgeway, Certified Accountant",
+q:[["Why did Ms. Silva write to Ridgeway Accounting?","To get help with her taxes","To apply for a job","To complain about a bill","To offer translation services",""],
+["What is Ms. Silva asked to bring?","Her rent agreement and bills","Her passport","A letter from her employer","Her bank statements",""],
+["When will Ms. Silva most likely meet Mr. Ridgeway?","On Tuesday","On Thursday","On Monday morning","On Friday",""],
+["In the reply, the word “strict” in line 2 is closest in meaning to","precise and demanding","easy","recent","unknown",""]]},
+{k:"Triple document",t:"DOCUMENT 1 — Web page, Harbor View Hotel\nStandard room: $140/night — Deluxe room (sea view): $190/night\nAll rooms include breakfast. Free airport shuttle for guests staying 3 nights or more.\nGuests who book a car through our partner Drive Easy receive 15% off.\n\nDOCUMENT 2 — Booking confirmation\nGuest: Mr. Ken Watanabe — Room: Deluxe — Check-in: April 8 — Check-out: April 10\nCar: Drive Easy compact, April 8–10\n\nDOCUMENT 3 — E-mail from Ken Watanabe\nHello, my conference has been extended by one day, so I would like to check out on April 11 instead. Please extend the car rental as well. Also, could you tell me how to get from the airport to the hotel? My flight lands at 9 p.m. on April 8.\nKen Watanabe",
+q:[["What is indicated about all rooms at the Harbor View Hotel?","Breakfast is included","They have a sea view","They cost $140 per night","They include a car",""],
+["Why does Mr. Watanabe want to change his booking?","His conference is longer","His flight was canceled","He wants a cheaper room","He no longer needs a car",""],
+["What will Mr. Watanabe most likely be able to use on April 8?","The free airport shuttle","A free room upgrade","A sea-view restaurant","A conference room",""],
+["How much will Mr. Watanabe pay per night for his room?","$190","$140","$161.50","$119",""]]},
+{k:"Article",t:"RIVERTON — The city council voted on Monday to extend the opening hours of three public swimming pools during the summer. Starting June 15, the pools will stay open until 9 p.m. instead of 7 p.m. Council member Helen Ward said the change responds to a petition signed by more than 2,000 residents. —[1]—\n\nThe longer hours will require additional lifeguards. The city plans to hire twelve students, who will receive free first-aid training before the season begins. —[2]—\n\nThe cost of the program, estimated at $85,000, will be covered by the parks budget. —[3]— Admission prices will not change. —[4]—",
+q:[["What is the article mainly about?","Longer opening hours at public pools","The construction of a new pool","A rise in admission prices","A shortage of students",""],
+["Why did the city council make its decision?","Residents asked for it","A new pool was built","Prices had increased","Lifeguards requested it",""],
+["The word “covered” in paragraph 3, line 1, is closest in meaning to","paid for","hidden","protected","reported",""],
+["In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Applications are available on the city's website.”","[2]","[1]","[3]","[4]",""]]},
+{k:"Discussion en ligne",t:"Nadia Rossi (10:01 a.m.): Has anyone booked the car for next week's site visit in Lyon?\nTom Hale (10:03 a.m.): Not yet. The minivan is already reserved by the sales team.\nNadia Rossi (10:04 a.m.): We're five people with equipment. A compact won't do.\nGrace Lin (10:06 a.m.): I can ask Drive Easy for a van. Our corporate rate includes insurance.\nNadia Rossi (10:07 a.m.): Please do. And check if they can deliver it to the office.\nGrace Lin (10:15 a.m.): Done. They'll drop it off Monday at 8.",
+q:[["Why are the writers discussing a vehicle?","They need transportation for a work trip","They want to buy a company car","A car was damaged","They are organizing a sales event",""],
+["At 10:04 a.m., what does Ms. Rossi mean when she writes, “A compact won't do”?","A small car is not big enough","The compact is too expensive","The compact is unavailable","She does not like driving",""],
+["What is suggested about Drive Easy?","It has an agreement with the writers' company","It is owned by the sales team","It only rents compact cars","It is located in Lyon",""],
+["When will the vehicle be delivered?","On Monday morning","Next Friday","This afternoon","On Monday evening",""]]},
+{k:"Double document",t:"DOCUMENT 1 — Notice, Westbrook Art Museum\nSPECIAL EXHIBITION: \"Light and Water\" — Impressionist paintings, June 1 – August 31\nOpening hours: Tuesday–Sunday, 10 a.m.–6 p.m. (Thursdays until 9 p.m.)\nAdmission: Adults $18 — Students $10 — Children under 12 free\nGuided tours of the exhibition: Saturdays at 11 a.m. (included in admission)\n\nDOCUMENT 2 — E-mail\nFrom: Carla Mendes\nTo: Westbrook Art Museum\nHello, I teach art history at Dalton College, and I'd like to bring 15 students to see \"Light and Water.\" Our classes end at 5 p.m., so an evening visit would be ideal. Could the guided tour be arranged at that time as well? Also, is there a group discount?\nCarla Mendes",
+q:[["What is the exhibition about?","Paintings","Photography","Sculpture","Architecture",""],
+["On which day can Ms. Mendes's group most likely visit after class?","Thursday","Monday","Saturday","Tuesday",""],
+["What is the regular price for each of Ms. Mendes's students?","$10","$18","Free","$15",""],
+["What does Ms. Mendes ask about?","A tour at a different time","Free parking","Buying paintings","Hiring a guide for a trip",""]]},
+{k:"Avis",t:"NOTICE — Fairview Apartments\n\nDue to a forecast of heavy snow beginning Friday night, the building management has taken several precautions. Snow will be cleared from the main entrance and parking lot by 7 a.m. each morning. Residents are asked to move their cars to the north side of the lot on Friday evening so that the snowplow can clear the south side first.\n\nPlease avoid using the rear stairs, which may become icy. Salt will be available in the lobby for residents who wish to treat their own balconies. In case of a power outage, emergency lights in the hallways will turn on automatically.",
+q:[["Why was the notice written?","To prepare residents for bad weather","To announce a rent increase","To introduce new managers","To advertise parking spaces",""],
+["What are residents asked to do on Friday evening?","Move their cars","Clear their balconies","Pick up salt","Test the emergency lights",""],
+["The word “treat” in paragraph 2, line 2, is closest in meaning to","apply a product to","pay for","invite","discuss",""],
+["What is NOT mentioned in the notice?","A shuttle service","Emergency lighting","Snow removal","Icy stairs",""]]}
+);
+
+// ===== VOCABULAIRE RÉORGANISÉ : les 34 thématiques du TOEIC + listes transversales =====
+// Un mot seul = mot déjà présent (traduction et progression conservées) / « mot=traduction » = nouveau mot.
+(function(){
+const OLD={};for(const th in VOC)VOC[th].split(';').forEach(x=>{const k=x.indexOf('=');const w=x.slice(0,k);if(!(w in OLD))OLD[w]=x.slice(k+1)});
+const KEEP=['Phrasal verbs','Collocations','Faux-amis','Verbes clés','Adjectifs clés','Connecteurs & adverbes','Industrie & qualité','Environnement & énergie'];
+const T={
+"01 Emplois":"position;job opening;qualified;intern;headquarters;branch;department;occupation=profession, métier;career=carrière;full-time=à temps plein;part-time=à temps partiel;employer=employeur;employee=salarié;self-employed=indépendant, à son compte;freelancer=travailleur indépendant;job description=fiche de poste;duties=fonctions, tâches;responsibilities=responsabilités;experienced=expérimenté;skills=compétences;trainee=stagiaire;apprenticeship=apprentissage (formation);workforce=main-d'œuvre, effectifs;team leader=chef d'équipe;executive=cadre dirigeant;board of directors=conseil d'administration;CEO=PDG;staff=personnel;technician=technicien;receptionist=réceptionniste;vacancy=poste vacant / chambre libre",
+"02 Bureau":"colleague;workload;shift;overtime;supervisor;personnel;deadline;facility;workplace=lieu de travail;coworker=collègue;cubicle=box (bureau cloisonné);open-plan office=bureau paysager;break room=salle de pause;lounge=espace détente, salon;reception desk=accueil;front desk=accueil, réception;lobby=hall d'entrée;conference room=salle de réunion;storage room=réserve, local de rangement;filing cabinet=classeur à tiroirs;drawer=tiroir;bulletin board=tableau d'affichage;ID badge=badge;dress code=code vestimentaire;working hours=horaires de travail;flextime=horaires flexibles;remote work=télétravail;work from home=travailler à domicile;commute=trajet domicile-travail;clock in=pointer (à l'arrivée)",
+"03 Communication":"memo;notify;correspondence;attachment;reminder;regarding;brief;confirm;extension;apologize;reply=répondre, réponse;forward=transférer (un message);recipient=destinataire;sender=expéditeur;subject line=objet (d'un e-mail);voicemail=messagerie vocale;leave a message=laisser un message;hold the line=ne pas quitter (au téléphone);get through to=joindre (au téléphone);call back=rappeler;hang up=raccrocher;switchboard=standard téléphonique;announcement=annonce;newsletter=lettre d'information;notice=avis / préavis;letterhead=en-tête;enclose=joindre (à un courrier);clarify=clarifier;misunderstanding=malentendu;contact details=coordonnées",
+"04 RH & recrutement":"applicant;résumé;hire;recruit;promote;resign;retire;performance review;leave of absence;reference;job interview=entretien d'embauche;candidate=candidat;cover letter=lettre de motivation;application form=formulaire de candidature;apply for=postuler à;recruiter=recruteur;headhunter=chasseur de têtes;shortlist=présélection, liste restreinte;human resources=ressources humaines;onboarding=intégration (des nouveaux);orientation=séance d'accueil des nouveaux;probation period=période d'essai;dismiss=licencier, renvoyer;promotion=promotion;job fair=salon de l'emploi;qualifications=diplômes, qualifications;background=parcours, profil;credentials=titres, références;appoint=nommer (à un poste);successor=successeur",
+"05 Rémunération & contrats":"payroll;salary;wage;benefits;contract;agreement;clause;terms and conditions;expire;renew;comply with;regulation;policy;liability;breach;negotiate;binding;terminate;amendment;dispute;attorney;confidential;authorize;penalty;valid;legal department;signatory;draft a contract;pay slip=fiche de paie;gross salary=salaire brut;net salary=salaire net;raise=augmentation (de salaire);bonus=prime;commission=commission;pension=retraite (pension);health insurance=assurance maladie, mutuelle;paid leave=congés payés;sick leave=arrêt maladie;maternity leave=congé maternité;permanent contract=CDI;fixed-term contract=CDD;allowance=indemnité, allocation",
+"06 Réunions & présentations":"agenda;minutes;postpone;reschedule;attend;attendee;chair;proposal;draft;conference call;handout;presenter=intervenant, présentateur;slide=diapositive;agenda item=point de l'ordre du jour;call a meeting=convoquer une réunion;adjourn=lever la séance;video conference=visioconférence;participant=participant;take notes=prendre des notes;summarize=résumer;outline=plan, grandes lignes;Q&A session=séance de questions-réponses;brainstorm=réfléchir ensemble;consensus=consensus;vote=voter, vote;objection=objection;follow-up=suivi;wrap up=conclure, terminer;reach an agreement=parvenir à un accord;quarterly meeting=réunion trimestrielle",
+"07 Événements pro":"venue;RSVP;host;registration;exhibition;trade fair;keynote speech;banquet;fundraiser;award ceremony;conference=conférence, congrès;convention=congrès, salon;seminar=séminaire;workshop=atelier;booth=stand;exhibitor=exposant;guest speaker=intervenant invité;panel discussion=table ronde;networking=réseautage;sponsor=sponsor, parrainer;organizer=organisateur;program of events=programme;opening ceremony=cérémonie d'ouverture;reception=réception, cocktail / accueil;register for=s'inscrire à;attendance=participation, fréquentation;delegate=délégué / déléguer;retirement party=pot de départ à la retraite;anniversary=anniversaire (d'une entreprise)",
+"08 Vente au détail":"retail;wholesale;outlet;customer service;complaint;inquiry;warranty;exchange;return policy;in stock;checkout;cashier;coupon;bargain;affordable;loyal customer;compensation;replacement;defective;merchandise;price tag;store credit;discount;shop assistant=vendeur, vendeuse;aisle=rayon, allée;shelf=étagère, rayon;fitting room=cabine d'essayage;try on=essayer (un vêtement);on sale=en solde, en promotion;clearance sale=liquidation, soldes;display=présentation, vitrine / exposer;shopping cart=chariot;shopping mall=centre commercial;cash register=caisse enregistreuse;browse=flâner, regarder sans acheter",
+"09 Commandes":"purchase;order form;backorder;out of stock;supplier;vendor;procurement;bulk;quote;inventory;order=commande / commander;purchase order=bon de commande;quantity=quantité;unit price=prix unitaire;catalog=catalogue;minimum order=commande minimum;reorder=recommander, réapprovisionner;order number=numéro de commande;stock=stock;restock=réapprovisionner;wholesaler=grossiste;cancel an order=annuler une commande;availability=disponibilité;item=article / point;requisition=demande d'achat interne",
+"10 Facturation":"invoice;receipt;refund;reimburse;outstanding balance;due;installment;estimate;payment;billing=facturation;bill=facture / addition;amount due=montant dû;due date=date d'échéance;overdue=en retard (paiement);late fee=pénalité de retard;payment terms=conditions de paiement;itemized=détaillé (poste par poste);subtotal=sous-total;total amount=montant total;VAT=TVA;sales tax=taxe sur les ventes;credit note=avoir;billing address=adresse de facturation;settle=régler (une facture);charge=facturer / frais",
+"11 Livraison":"warehouse;shipment;deliver;dispatch;freight;tracking number;fragile;shipping;tracking;delivery=livraison;courier=coursier, messagerie express;parcel=colis;package=colis, paquet;express delivery=livraison express;delivery date=date de livraison;loading dock=quai de chargement;forklift=chariot élévateur;pallet=palette;carrier=transporteur;in transit=en cours d'acheminement;postage=affranchissement, frais postaux;sign for=signer à la réception de;damaged=endommagé;shipping costs=frais de port;logistics=logistique;truck=camion;estimated time of arrival=heure d'arrivée prévue",
+"12 Déplacements pro":"itinerary;accommodation;travel agency;voucher;business trip=voyage d'affaires;travel expenses=frais de déplacement;expense report=note de frais;per diem=indemnité journalière;book=réserver;travel arrangements=organisation du voyage;client visit=visite client;overseas=à l'étranger (outre-mer);abroad=à l'étranger;destination=destination;passport=passeport;visa=visa;trip=voyage, déplacement;travel policy=politique de déplacement;out of town=en déplacement;representative=représentant;branch office=agence, succursale;tight schedule=emploi du temps chargé",
+"13 Avion":"boarding pass;departure;layover;delay;luggage;carry-on;fare;round trip;one-way ticket;aisle seat;customs;gate;jet lag;flight=vol;airline=compagnie aérienne;check-in counter=comptoir d'enregistrement;boarding=embarquement;window seat=siège côté hublot;baggage claim=retrait des bagages;checked baggage=bagage en soute;direct flight=vol direct;connecting flight=correspondance;arrival=arrivée;departure lounge=salle d'embarquement;security check=contrôle de sécurité;flight attendant=hôtesse de l'air, steward;take off=décoller;land=atterrir;terminal=terminal;runway=piste;overbooked=surréservé",
+"14 Hôtel":"reservation;check in;shuttle;check out=quitter l'hôtel (régler la note);single room=chambre simple;double room=chambre double;suite=suite;room service=service en chambre;housekeeping=service d'étage, ménage;wake-up call=réveil par téléphone;key card=carte-clé;amenities=équipements, prestations;fully booked=complet;rate=tarif / taux;concierge=concierge;bellhop=bagagiste, groom;late checkout=départ tardif;minibar=minibar;guest=client (hôtel), invité;occupancy=taux d'occupation;upgrade a room=surclasser une chambre;front-desk clerk=réceptionniste d'hôtel",
+"15 Location de voiture":"car rental=location de voiture;rental agreement=contrat de location;driver's license=permis de conduire;full tank=plein (d'essence);fill up=faire le plein;gas station=station-service;mileage=kilométrage;unlimited mileage=kilométrage illimité;compact car=petite voiture (citadine);midsize car=voiture intermédiaire;rental counter=comptoir de location;automatic transmission=boîte automatique;flat tire=pneu crevé;roadside assistance=assistance routière;vehicle=véhicule;toll=péage;speed limit=limitation de vitesse;additional driver=conducteur supplémentaire;scratch=rayure;dent=bosse (carrosserie);collision damage waiver=assurance dommages (rachat de franchise);navigation system=GPS;return the car=rendre la voiture;parking lot=parking (extérieur);one-way rental=location aller simple",
+"16 Météo":"weather forecast=prévisions météo;sunny=ensoleillé;cloudy=nuageux;overcast=couvert;shower=averse / douche;scattered showers=averses éparses;heavy rain=forte pluie;thunderstorm=orage;snowstorm=tempête de neige;fog=brouillard;wind=vent;breeze=brise;humid=humide;temperature=température;degree=degré;heat wave=canicule;freezing=glacial;mild=doux (temps);chilly=frais, froid;clear skies=ciel dégagé;drizzle=bruine;hail=grêle;flood=inondation;umbrella=parapluie;weather conditions=conditions météorologiques;icy roads=routes verglacées;slippery=glissant;cool down=se rafraîchir",
+"17 Sorties":"admission;seating;sold out;museum=musée;art gallery=galerie d'art;exhibit=objet exposé, exposition;guided tour=visite guidée;tour guide=guide;sightseeing=tourisme, visite des curiosités;landmark=monument, lieu emblématique;theater=théâtre;play=pièce de théâtre;performance=représentation / performance;box office=guichet, billetterie;matinee=séance de l'après-midi;intermission=entracte;audience=public;amusement park=parc d'attractions;aquarium=aquarium;botanical garden=jardin botanique;festival=festival;brochure=brochure, dépliant;souvenir shop=boutique de souvenirs;group rate=tarif de groupe;opening night=première",
+"18 Restaurant":"caterer;appetizer;entrée;beverage;tip;refreshments;complimentary;menu=carte, menu;main course=plat principal;dessert=dessert;side dish=accompagnement;daily special=plat du jour;take an order=prendre la commande;waiter=serveur;waitress=serveuse;chef=chef cuisinier;check=addition (US) / vérifier;book a table=réserver une table;dine=dîner;cuisine=cuisine (style culinaire);vegetarian=végétarien;dietary restrictions=restrictions alimentaires;allergy=allergie;takeout=à emporter;cafeteria=cantine;buffet=buffet;portion=portion;catering=service traiteur",
+"19 Vacances":"vacation=vacances;holiday=jour férié / vacances (UK);time off=congé;day off=jour de congé;resort=complexe touristique, station;package tour=voyage organisé;beach=plage;cruise=croisière;peak season=haute saison;off-season=basse saison;tourist attraction=attraction touristique;scenic=pittoresque;relax=se détendre;out of the office=absent du bureau;leave request=demande de congé;campsite=terrain de camping;getaway=escapade;all-inclusive=tout compris;travel insurance=assurance voyage;sunscreen=crème solaire;postcard=carte postale",
+"20 Loisirs":"leisure time=temps libre;hobby=passe-temps;gym=salle de sport;fitness center=salle de remise en forme;membership=adhésion, abonnement;work out=s'entraîner;hiking=randonnée;trail=sentier;cycling=cyclisme, vélo;swimming pool=piscine;tournament=tournoi;spectator=spectateur;volunteer=bénévole / se porter volontaire;photography=photographie;book club=club de lecture;craft=artisanat, loisir créatif;instructor=moniteur, instructeur;outdoor activities=activités de plein air;fishing=pêche;recreation=loisirs, détente;marathon=marathon;sign-up sheet=feuille d'inscription;community center=centre socioculturel",
+"21 Équipement de bureau":"office supplies=fournitures de bureau;stationery=papeterie;printer=imprimante;photocopier=photocopieuse;scanner=scanner;toner cartridge=cartouche de toner;paper jam=bourrage papier;stapler=agrafeuse;paper clip=trombone;folder=chemise, dossier;binder=classeur;envelope=enveloppe;notepad=bloc-notes;whiteboard=tableau blanc;marker=marqueur, feutre;projector=projecteur;laptop=ordinateur portable;monitor=écran;keyboard=clavier;shredder=destructeur de documents;swivel chair=fauteuil pivotant;supply cabinet=armoire à fournitures;ergonomic=ergonomique;plug in=brancher;power cord=cordon d'alimentation",
+"22 Internet":"download;network;device;user-friendly;log in;database;spreadsheet;wireless;feature;browser;storage;cybersecurity;password;website=site web;homepage=page d'accueil;online=en ligne;offline=hors ligne;link=lien;search engine=moteur de recherche;social media=réseaux sociaux;post=publier / poste;upload=téléverser, mettre en ligne;username=identifiant;account=compte;e-commerce=commerce en ligne;online store=boutique en ligne;bandwidth=bande passante;subscribe=s'abonner;unsubscribe=se désabonner;app=application",
+"23 Assistance technique":"software;hardware;update;install;backup;malfunction;troubleshoot;help desk;upgrade;outage;compatible;shut down;technical support=support technique;IT department=service informatique;restart=redémarrer;crash=planter (logiciel);error message=message d'erreur;freeze=se figer, bloquer;fix=réparer, corriger;reset=réinitialiser;virus=virus;support ticket=ticket d'assistance;remote access=accès à distance;user manual=mode d'emploi;settings=paramètres;on hold=en attente / en suspens;service request=demande d'intervention;step-by-step=étape par étape",
+"24 Médecin":"appointment;prescription;physician;checkup;coverage;doctor's office=cabinet médical;clinic=clinique, cabinet médical;patient=patient / patient (adj.);symptom=symptôme;diagnosis=diagnostic;treatment=traitement;medication=médicament;fever=fièvre;cough=toux;sore throat=mal de gorge;headache=mal de tête;flu=grippe;injury=blessure;blood test=prise de sang;medical record=dossier médical;waiting room=salle d'attente;specialist=spécialiste;referral=lettre d'orientation (vers un spécialiste);recover=se rétablir;side effect=effet secondaire;dose=dose;emergency room=urgences;medical certificate=certificat médical",
+"25 Autres pros de santé":"pharmacy;pharmacist=pharmacien;dentist=dentiste;dental cleaning=détartrage;optician=opticien;eye exam=examen de la vue;contact lenses=lentilles de contact;physical therapist=kinésithérapeute;nurse=infirmier, infirmière;surgeon=chirurgien;hospital=hôpital;ward=service (hôpital);paramedic=ambulancier, secouriste;ambulance=ambulance;vaccine=vaccin;over-the-counter=sans ordonnance;dermatologist=dermatologue;nutritionist=nutritionniste;counselor=conseiller, psychologue;first aid=premiers secours;first-aid kit=trousse de secours;wellness=bien-être;health care=soins de santé;veterinarian=vétérinaire",
+"26 Mouvements":"lean against=s'appuyer contre;reach for=tendre le bras pour attraper;hand=tendre, remettre / main;point at=montrer du doigt;carry=porter;lift=soulever / ascenseur (UK);push=pousser;pull=tirer;stack=empiler / pile;pile up=entasser;load=charger;unload=décharger;kneel=s'agenouiller;bend over=se pencher;climb=grimper, monter;walk along=marcher le long de;cross=traverser;wave=faire signe de la main;shake hands=se serrer la main;pour=verser;arrange=disposer, organiser;hang=accrocher, suspendre;sweep=balayer;wipe=essuyer;mop=passer la serpillière;adjust=régler, ajuster;line up=faire la queue, s'aligner;fold=plier;water=arroser / eau;board=monter à bord / tableau;lie=être allongé, posé à plat",
+"27 Banque":"deposit;withdraw;balance;transfer;interest rate;mortgage;statement;overdraft;ATM;currency;exchange rate;savings account;checking account;fee;credit card;cash;loan;transaction;insurance;bank account=compte bancaire;open an account=ouvrir un compte;teller=guichetier;PIN=code secret;debit card=carte de débit;online banking=banque en ligne;wire transfer=virement;checkbook=chéquier;borrow=emprunter;lend=prêter;repay=rembourser (un prêt);account holder=titulaire du compte",
+"28 Investissements":"shareholder;merger;acquisition;investment;financial advisor;growth;invest=investir;investor=investisseur;shares=actions;stock market=marché boursier;stock exchange=bourse;share price=cours de l'action;dividend=dividende;portfolio=portefeuille;return on investment=retour sur investissement;asset=actif, atout;venture capital=capital-risque;stakeholder=partie prenante;fund=fonds;bond=obligation (financière);diversify=diversifier;capital=capital;go public=entrer en bourse;annual report=rapport annuel;volatile=instable, volatil",
+"29 Budget":"forecast;expense;budget=budget;cost=coût / coûter;spending=dépenses;cut costs=réduire les coûts;overspend=dépasser le budget;within budget=dans les limites du budget;budget cut=coupe budgétaire;funding=financement;projected=prévu, prévisionnel;figures=chiffres;expenditure=dépense(s);operating costs=frais de fonctionnement;overhead=frais généraux;break even=atteindre le seuil de rentabilité;surplus=excédent;deficit=déficit;approve a budget=approuver un budget;cost estimate=estimation des coûts;financial year=exercice (UK)",
+"30 Comptabilité & impôts":"audit;fiscal year;quarter;tax;revenue;profit;accountant=comptable;accounting department=service comptable;bookkeeping=tenue de la comptabilité;ledger=grand livre;balance sheet=bilan;financial statement=état financier;income=revenu(s);taxable=imposable;tax return=déclaration d'impôts;tax deduction=déduction fiscale;auditor=auditeur, commissaire aux comptes;earnings=bénéfices, gains;loss=perte;net profit=bénéfice net;quarterly report=rapport trimestriel;deductible=déductible;file taxes=déclarer ses impôts;tax rate=taux d'imposition;records=archives, registres",
+"31 Marketing":"advertisement;campaign;launch;brand;consumer;survey;feedback;target audience;market share;sample;endorse;trend;demand;promotional;slogan;press release;loyalty program;competitor;advertising=publicité (activité);commercial=spot publicitaire / commercial;billboard=panneau d'affichage;flyer=prospectus;market research=étude de marché;focus group=groupe de consommateurs testeurs;customer base=clientèle;marketing strategy=stratégie marketing;publicity=publicité, médiatisation;sponsorship=parrainage;logo=logo",
+"32 Travaux":"renovation;construction site=chantier;contractor=entrepreneur (BTP), prestataire;plumber=plombier;electrician=électricien;carpenter=menuisier, charpentier;painter=peintre;repair=réparer, réparation;remodel=rénover, réaménager;scaffolding=échafaudage;ladder=échelle;hard hat=casque de chantier;blueprint=plan (d'architecte);building permit=permis de construire;work crew=équipe d'ouvriers;under construction=en travaux;roadwork=travaux sur la route;detour=déviation;drill=perceuse / exercice (d'évacuation);wiring=câblage électrique;plumbing=plomberie;leak=fuite;building inspector=inspecteur des bâtiments;demolish=démolir;resurface=refaire le revêtement",
+"33 Ville":"downtown=centre-ville;neighborhood=quartier;city hall=mairie;city council=conseil municipal;mayor=maire;resident=habitant, résident;public transportation=transports en commun;subway=métro;bus stop=arrêt de bus;train station=gare;traffic jam=embouteillage;rush hour=heure de pointe;intersection=carrefour;crosswalk=passage piéton;sidewalk=trottoir;pedestrian=piéton;block=pâté de maisons / bloquer;parking garage=parking couvert;parking space=place de parking;square=place (publique);fountain=fontaine;bridge=pont;suburb=banlieue;post office=bureau de poste;public library=bibliothèque municipale;street vendor=marchand ambulant",
+"34 Maison & jardin":"lease;tenant;landlord;property;utilities;premises;vacant;relocate;spacious;floor plan;real estate agent;apartment=appartement;rent=loyer / louer;move in=emménager;move out=déménager;furnished=meublé;housing=logement;neighbor=voisin;garden=jardin;lawn=pelouse;mow the lawn=tondre la pelouse;flowerbed=parterre de fleurs;hedge=haie;rake=râteau / ratisser;patio=terrasse, patio;balcony=balcon;basement=sous-sol;attic=grenier;furniture=meubles;appliance=appareil électroménager;heating=chauffage;air conditioning=climatisation;homeowner=propriétaire (de son logement)"};
+// Mots des anciennes listes thématiques rangés dans les listes transversales
+const EXTRA={'Industrie & qualité':'manufacture;plant;assembly line;equipment;maintenance;defect;capacity;output;quality control'};
+const NEW={},used=new Set(),miss=[];
+for(const th in T){NEW[th]=T[th].split(';').map(x=>{const k=x.indexOf('=');const w=k<0?x:x.slice(0,k);if(used.has(w))throw new Error('doublon voc : '+w);used.add(w);if(k<0){if(!(w in OLD))miss.push(w);return w+'='+OLD[w]}return x}).join(';')}
+for(const th of KEEP){let s=VOC[th];if(EXTRA[th])s+=';'+EXTRA[th].split(';').map(w=>w+'='+OLD[w]).join(';');NEW[th]=s}
+if(miss.length)throw new Error('mots inconnus : '+miss.join(', '));
+for(const k of Object.keys(VOC))delete VOC[k];Object.assign(VOC,NEW);
+})();
+
 // ===== EXPLICATIONS DÉTAILLÉES =====
 // EX['partie-index'] = une entrée par question : [pourquoi c'est juste, pourquoi l'option 2 est fausse, option 3, option 4]
 // (options dans l'ordre des données : la 1re est la bonne réponse)
@@ -2175,6 +2377,116 @@ function exR(r,w){if(!r)return r;const f=EXF[r];if(f)return /^(Hors|Simple)/.tes
  m=r.match(/^Répond à « (.+) »\.$/);if(m)return "Cette réponse irait avec une question « "+m[1]+" », pas avec celle qui est posée.";
  return r}
 
+// ---------- EXTENSION THÈMES (data6.js) ----------
+ex2(120,"Question fermée sur le GPS → « Non, j'utiliserai mon téléphone » : non + justification.",REP+"« rental car » appelle « compact car », mais ça ne répond pas.",REP+"« rent » au passé, sans répondre à la question.");
+ex2(121,"When → « Mardi prochain à 10 h ».","Répond à « Where? ».",SON+"« clean » imite « cleaning » (détartrage).");
+ex2(122,"Where → « Il y a une pharmacie en face ». fill a prescription = faire exécuter une ordonnance.","Répond à « How often? » (posologie).",REP+"« prescription » appelle « doctor », mais pas un lieu.");
+ex2(123,"Should we…? → « Parlons-en d'abord à notre conseiller financier » : réponse indirecte typique.",SON+"« funded » (financé) imite « fund ».","Répond à « How much? ».");
+ex2(124,"Has she finished…? → « Elle l'envoie cet après-midi » = presque fini.",SON+"« Return » = rapporter (au magasin), pas « tax return » (déclaration).",REP+"« tax » répété, hors sujet.");
+ex2(125,"Is it supposed to rain? → « La météo annonce du soleil » = non.","Associe la pluie au parapluie, sans répondre pour demain.","Parle du passé (ce matin), pas de demain.");
+ex2(126,"How much → « Gratuits le dimanche » : réponse indirecte sur le prix.","Répond à « What time? ».","Répond à « Which exhibit? ».");
+ex2(127,"Offre → « Oui, si elle est disponible ».",SON+"« viewed » (visité) imite « view » (vue).",REP+"« lake » répété, hors sujet.");
+ex2(128,"Who → « Ms. Ortega et son assistant ».","Répond à « How long? ».",REP+"« trip » répété.");
+ex2(129,"Why → « Le conducteur n'a pas eu le temps de faire le plein ».",REP+"« car » répété ; ne donne pas de raison.",SON+"« gas station » associé au réservoir, mais donne une direction.");
+ex2(130,"Can I…without an appointment? → « Seulement en cas d'urgence ».",SON+"« see » au sens de se revoir.",REP+"« doctor » répété.");
+ex2(131,"Which bank → réponse indirecte : « Je les comparerais en ligne ».",SON+"« interesting » imite « interest rate ».","Répond à « Where? », et ne dit pas laquelle est la meilleure.");
+ex2(132,"Did you check…? → « Oui, ce sera calme toute la semaine ».","Répond à « How long? ».",REP+"« booked » répété avec un autre objet.");
+ex2(133,"How long → « Environ quatre-vingt-dix minutes ».",SON+"« long » au sens de longueur.","Parle du guide, pas de la durée.");
+ex2(134,"Question négative → « La pièce a été annulée » (donc non).",REP+"« theater » répété.",SON+"« play » = jouer (au tennis) vs « play » = pièce de théâtre.");
+ex3(46,["« I have a reservation… a compact car for three days » + « counter » : comptoir de location.","« parking » n'est jamais le lieu de la scène.",NM,NM],
+["Plus de petites voitures : on lui donne une intermédiaire « at the same price » → le prix de la compacte, 35 $.","Piège : prix normal de la Midsize, or elle est au prix de la compacte.","Prix de la Full-size.","Prix du monospace."],
+["« she'll need to show her driver's license ».","Au contraire : « Not at all » (aucun problème).",NM,"Il y a des frais (fee), pas une caution (deposit)."]);
+ex3(47,["« Could I see the doctor today? » : prendre rendez-vous.",NM,NM,NM],
+["« there's an opening at four fifteen » / « Four fifteen is fine ».","Piège : « this morning » est complet.",NM,"Piège : « ten minutes early » donne 16 h 05, pas 10 h 15."],
+["« please come ten minutes early ».",NM,"Seulement sa carte d'assurance ; le formulaire se remplit sur place.",NM]);
+ex3(48,["Ordonnance, médicament générique, assurance : elle travaille en pharmacie.","Le médecin a prescrit ; elle ne l'est pas.",NM,"Piège : elle PARLE d'assurance mais n'en vend pas."],
+["« There's a generic version that… costs much less » = moins cher.",NM,NM,NM],
+["Il est sûr que Laura acceptera le changement de médicament : « won't mind » = ça ne la dérangera pas.",NM,"C'est lui qui vient chercher le médicament.","Au contraire, il affirme qu'elle sera d'accord."]);
+ex3(49,["Il conseille obligations, fonds, portefeuille : conseiller financier.",NM,NM,"Rien sur les impôts ou la comptabilité."],
+["« I'd like to start saving for retirement ».",NM,NM,NM],
+["« I'll prepare a written plan and e-mail it to you by Friday ».",NM,NM,NM]);
+ex3(50,["Elle prépare sa déclaration d'impôts (tax return) : comptable.","Il est question de voyages d'affaires, mais elle ne les organise pas.",NM,NM],
+["« I'm missing the receipts for your business travel ».",NM,NM,NM],
+["« If you scan them and e-mail them to me… » / « I'll do it tomorrow morning ».","Elle accepte les copies, il n'a pas à venir.",NM,"Piège : les voyages sont passés."]);
+ex3(51,["« We planned the company picnic ».","Piège : le marathon occupe le parc le dimanche.",NM,NM],
+["Pluie le samedi (jour prévu), parc réservé le dimanche ; « the day after » = lundi, jour férié.","Vendredi n'est pas évoqué.","Piège : forte pluie ce jour-là.","Piège : le parc est réservé pour le marathon."],
+["« the park is reserved for a marathon ».","Piège : c'est le samedi qu'il pleut.",NM,NM]);
+ex3(52,["« are there still tickets for the four o'clock tour? » : une visite guidée.",NM,NM,NM],
+["Le tour de 17 h 30 n'existe qu'en espagnol ; elle ne le prendra donc pas.","Elle ne parle pas d'apprendre.",NM,NM],
+["« It's included in the price of the entrance ticket ».",NM,"Au contraire : « eight languages ».","Piège : « eight » = le nombre de langues."]);
+ex3(53,["« I'll need to stay one more night » : prolonger le séjour.",NM,NM,NM],
+["3 nuits réservées + 1 (« I've added the fourth night ») = 4.","Piège : la réservation d'origine.",NM,NM],
+["« Just call the front desk when you land ».",NM,"Piège : 30 = la fréquence de la navette (toutes les 30 minutes).",NM]);
+ex4(26,["« Residents are advised to secure outdoor furniture » (bien fixer les meubles de jardin).",NM4,"Seulement le temps de l'orage.",NM4],
+["Le vent dure encore un jour : mieux vaut ne pas faire de voile pour le moment.","Le concert aura lieu avec le soleil.",NM4,NM4],
+["Orages mardi, vent un jour de plus (mercredi), puis « the sun returns just in time for the outdoor concert » → jeudi, ensoleillé.","Lundi : « beautiful start », avant l'orage.","Mardi : orages.","Mercredi : encore du vent."]);
+ex4(27,["« Welcome aboard the City Lights river cruise » : sur un bateau.",NM4,"Piège : l'ancienne douane, devenue musée, se voit du bateau.",NM4],
+["« please remain seated at that point, as the bridge is quite low ».",NM4,"Le pont inférieur sert aux boissons.",NM4],
+["« half-price entry to the art museum ».","Les boissons sont VENDUES.",NM4,NM4]);
+ex4(28,["« a large scratch on the rear door » : dégât sur le véhicule.",NM4,NM4,NM4],
+["« you bought our full insurance, so you won't have to pay anything ».","Piège : la rayure n'était PAS sur la fiche d'inspection.",NM4,NM4],
+["« I just need you to sign a short damage report ».","Elle peut signer en ligne.",NM4,NM4]);
+ex4(29,["Hausse de l'action après des bénéfices records : résultats financiers.","« Electronics » désigne l'entreprise, pas un magasin.",NM4,NM4],
+["« the stock could fall again if component prices keep rising ».",NM4,NM4,NM4],
+["« how small investors can build a balanced portfolio ».",NM4,NM4,NM4]);
+ex4(30,["« nine to one on Saturdays » = le matin.",NM4,NM4,NM4],
+["« please call our on-call dentist at 555-0187 ».",NM4,NM4,"La réservation en ligne sert aux rendez-vous normaux."],
+["« your first cleaning is free! » (détartrage).",NM4,NM4,NM4]);
+ex4(31,["« deductions for working from home… which expenses you can deduct » : déductions fiscales.",NM4,"Piège : un déjeuner est servi, mais ce n'est pas le sujet.",NM4],
+["« please register on the intranet by Wednesday ».",NM4,NM4,"L'atelier est gratuit."],
+["Il plaisante : certains se demandaient surtout s'il y aurait un repas.",NM4,NM4,NM4]);
+ex5(224,"« avec le plein d'essence » : a full tank of gas.","bank = banque.","tag = étiquette.","Pluriel impossible après « a ».");
+ex5(225,"« kilométrage illimité » : unlimited mileage.","milestone = étape importante.","Orthographe fautive.","Pluriel inutile : mileage est indénombrable.");
+ex5(226,"« prescrira un médicament plus fort » : prescribe.","describe = décrire.","subscribe = s'abonner.","inscribe = graver.");
+ex5(227,"« augmenter son dividende annuel ». Possessif + adjectif + nom.","Verbe (diviser).","division = service, division.","-ing.");
+ex5(228,"« en cas de contrôle fiscal » : tax audit.","audition = audition (casting).","auditor = la personne (auditeur).","audible = audible.");
+ex5(229,"« les fortes pluies » : heavy rainfall (nom).","Adjectif : il faut un nom après heavy.","Pluriel inutile (indénombrable).","Participe passé.");
+ex5(230,"« n'est pas autorisée » : be permitted (passif).","Nom.","-ing : actif.","Base ou nom.");
+ex5(231,"« navette gratuite » : shuttle.","shuffle = mélanger.","shutter = volet.","Participe passé.");
+ex5(232,"« dans les deux semaines suivant leur retour » : within + durée.","among = parmi.","until = jusqu'à (action continue).","between = entre deux points.");
+ex5(233,"« les formalités nécessaires » : paperwork (indénombrable).","Forme inexistante.","Forme inexistante.","Pas de pluriel : indénombrable.");
+ex5(234,"« plus de visiteurs que prévu » : than → more.","most = superlatif.","much + indénombrable.","many sans comparatif.");
+ex5(235,"« répartir ses économies » : decided to + base verbale.","Adjectif.","Nom.","Adverbe.");
+ex5(236,"« ciel dégagé » : adjectif devant le nom skies.","Adverbe.","Nom (liquidation).","-ing.");
+ex5(237,"« AVANT de quitter le parking ».","during + nom.","despite + nom.","whereas = alors que.");
+ex5(238,"« plus tard que prévu » : late → later + than.","latest = superlatif.","lately = récemment : sens différent.","late sans comparatif devant than.");
+ex6(13,["« Your reservation… is confirmed » : passif.","-ing : actif.","Nom.","Forme conjuguée après is."],
+["Justifie les documents demandés : sans eux, pas de voiture.","Hors sujet.","Généralité.","Formule hors contexte."],
+["otherwise = sinon : sinon, des frais de carburant.","however = opposition.","therefore = donc : illogique.","meanwhile = pendant ce temps."],
+["Formule de clôture avant « Safe travels ».","Détail inutile.","Aucune facture n'est en jeu.","Contradiction : la réservation est confirmée."]);
+ex6(14,["will + base verbale (offer).","-ing.","Participe passé.","Forme conjuguée."],
+["« afin que les patients puissent… » : but → so that.","even though = bien que : illogique.","as if = comme si.","in case of + nom."],
+["Plus d'heures d'ouverture → plus de médecins : enchaînement logique.","Détail sans rapport.","Généralité.","Contredit les nouveaux horaires du soir."],
+["For questions = pour toute question.","To : non.","By : non.","On : non."]);
+ex7(27,["Réunion, cotisations, bénévole : nouvelles du club.","Aucune banque n'est citée.",NT,"Le planificateur est un invité."],
+["« volatile » = instable (marchés qui varient beaucoup). Question de synonyme : remplace le mot dans la phrase et vérifie le sens.","valuable = précieux : faux ami de forme.","popular = populaire.","closed = fermé."],
+["« members who pay before November 1 will receive a free copy ».","Piège : la réunion est le 14 octobre, sans livre offert.",NT,"Le bénévolat concerne le site web."],
+["« contact the club secretary, Joan Patel ».","Piège : c'est le poste à pourvoir.","Piège : l'invité est Owen Brooks.",NT]);
+ex7(28,["« I need help preparing my first tax return ».",NT,NT,"Elle EST traductrice, elle ne propose rien."],
+["« please bring your rent agreement and your bills ».",NT,NT,NT],
+["Disponible tous les après-midi sauf jeudi ; il propose mardi 14 h ou jeudi 15 h → mardi.","Piège : elle n'est pas libre le jeudi.","Elle a dit « l'après-midi ».",NT],
+["« strict » = exigeant, précis : les règles sont rigoureuses.","Sens contraire.","recent = récent.","unknown = inconnu."]);
+ex7(29,["Doc 1 : « All rooms include breakfast ».","Seulement la chambre Deluxe.","Seulement la chambre Standard.","Piège : la voiture passe par un partenaire."],
+["Doc 3 : « my conference has been extended by one day ».",NT,NT,"Au contraire, il prolonge la location."],
+["Croisement : il reste maintenant 3 nuits (8 → 11) ; doc 1 : navette gratuite dès 3 nuits.",NT,NT,NT],
+["Chambre Deluxe = 190 $. La remise de 15 % concerne la VOITURE, pas la chambre.","Prix de la Standard.","Piège : 190 $ − 15 %, alors que la remise s'applique à la voiture.",NT]);
+ex7(30,["Les piscines restent ouvertes jusqu'à 21 h au lieu de 19 h.",NT,"« Admission prices will not change ».",NT],
+["« responds to a petition signed by more than 2,000 residents ».",NT,NT,NT],
+["« covered by the parks budget » = payé par. Synonyme : remplace « covered » par « paid for » dans la phrase.","hidden = caché (autre sens de cover).","protected = protégé.","reported = relaté (couvrir un événement)."],
+["Les candidatures concernent l'embauche des 12 étudiants → juste après, en [2].","[1] suit la pétition : pas d'embauche encore évoquée.","[3] suit le coût.","[4] suit les prix d'entrée."]);
+ex7(31,["« next week's site visit in Lyon » : déplacement professionnel.",NT,NT,NT],
+["Cinq personnes avec du matériel : une petite voiture ne suffit pas (won't do = ne fera pas l'affaire).",NT,NT,NT],
+["« Our corporate rate » = tarif négocié par l'entreprise.","C'est le minivan interne qui est pris par l'équipe commerciale.",NT,NT],
+["« They'll drop it off Monday at 8 ».",NT,NT,NT]);
+ex7(32,["« Impressionist paintings » = peintures.",NT,NT,NT],
+["Ses cours finissent à 17 h ; le musée ferme à 18 h, sauf le jeudi (21 h) → jeudi.","Fermé le lundi (ouvert du mardi au dimanche).","Visite guidée le samedi à 11 h, mais pas le soir.","Le mardi, fermeture à 18 h : trop juste."],
+["Tarif étudiant : 10 $.","Tarif adulte.","Gratuit seulement pour les moins de 12 ans.","Piège : 15 = le nombre d'étudiants."],
+["« Could the guided tour be arranged at that time as well? » = visite guidée à un autre horaire.",NT,NT,NT]);
+ex7(33,["« Due to a forecast of heavy snow… precautions ».",NT,NT,NT],
+["« move their cars to the north side of the lot on Friday evening ».","Le sel est pour ceux qui le souhaitent.",NT,"Les lumières s'allument toutes seules."],
+["« treat their own balconies » = traiter (mettre du sel), appliquer un produit.","pay for (I'll treat you = je t'invite) : autre sens.","invite : autre sens.","discuss : faux."],
+["Question NOT : aucune navette n'est mentionnée.","Mentionné : « emergency lights ».","Mentionné : « Snow will be cleared ».","Mentionné : « rear stairs, which may become icy »."]);
+
 
 </script>
 <script>
@@ -2461,7 +2773,9 @@ const VW=[];for(const th in VOC)VOC[th].split(';').forEach(x=>{const k=x.indexOf
 let vMode='cards',vTh='Tous',vQ=[],vCur=null,vFlip=false,vSearch='';
 const box=w=>(S.voc[w]||[0])[0];
 const sayW=w=>{const sx=S.set.vW?'W':S.set.vM?'M':'W';const c={M:pickV(sx,[],'en-US',1)},f=()=>speak([{v:'M',t:w}],c),W=AUD&&S.set.mp3!==false&&AUD.w&&AUD.w[w];if(W)playA({f:W},f,null);else f()};
-function vTheme(){$('#vCount').textContent=VW.length;const th=['Tous'].concat(Object.keys(VOC));$('#vThemes').innerHTML=th.map(t=>'<button class="chip'+(t===vTh?' on':'')+'" data-th="'+esc(t)+'">'+esc(t)+'</button>').join('')}
+function vTheme(){$('#vCount').textContent=VW.length;const ks=Object.keys(VOC),th=ks.filter(k=>/^\d/.test(k)),tr=ks.filter(k=>!/^\d/.test(k)),o=t=>'<option value="'+esc(t)+'"'+(t===vTh?' selected':'')+'>'+esc(t)+' ('+VW.filter(v=>v.th===t).length+')</option>';
+ $('#vThemes').innerHTML='<select id="vThSel" aria-label="Thème" style="width:100%"><option value="Tous"'+(vTh==='Tous'?' selected':'')+'>Tous les thèmes ('+VW.length+')</option><optgroup label="Les 34 thèmes du TOEIC">'+th.map(o).join('')+'</optgroup><optgroup label="Listes transversales">'+tr.map(o).join('')+'</optgroup></select>';
+ $('#vThSel').onchange=e=>{vTh=e.target.value;vQ=[];vFlip=false;vRender()}}
 function vDeck(){const d=dnum(today()),pool=VW.filter(v=>vTh==='Tous'||v.th===vTh);
  const due=pool.filter(v=>S.voc[v.w]&&S.voc[v.w][1]<=d),fresh=shuffle(pool.filter(v=>!S.voc[v.w])).slice(0,12);return shuffle(due).concat(fresh)}
 function vRender(){const b=$('#vBody');

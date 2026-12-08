@@ -2,6 +2,8 @@
 
 - `app.html` : code de l'app (HTML, CSS, JS). Contient le repère `/*DATA*/\n/*DATA2*/\n/*PICS*/` où sont injectées les données.
 - `expl.js` : explications détaillées de chaque question (`EX['partie-index']` = une entrée par question : [pourquoi c'est juste, pourquoi l'option 2 est fausse, 3, 4], dans l'ordre des données). `exR()` développe les raisons courtes (« Nom. », « on : non. »…) en phrases complètes. L'app affiche : ta réponse et pourquoi elle est fausse, la bonne réponse et pourquoi, « À retenir » (P5/P6), puis les autres options. Toute nouvelle question doit avoir son entrée.
+- `voc34.js` : réorganise VOC en 34 thématiques TOEIC (« 01 Emplois » … « 34 Maison & jardin ») + 8 listes transversales. Un mot seul = mot existant (traduction et progression conservées) ; « mot=traduction » = nouveau mot. Le script vérifie qu'aucun mot n'est perdu ni en double. Chargé après toutes les données.
+- `data6.js` : extension des thèmes faibles (location de voiture, santé, investissements, impôts, météo, sorties, hôtel, déplacements) + questions de synonyme (P7) et d'intention (P4).
 - `data.js`, `data2.js`, `data3.js`, `data4.js`, `data5.js` : banque de questions (P1 à P7), vocabulaire, grammaire, pièges. La bonne réponse est toujours en premier dans chaque tableau ; les nouvelles questions s'ajoutent À LA FIN de chaque liste (le carnet d'erreurs référence les questions par partie + index).
 - `pics.js` : illustrations SVG de la partie 1 (une fonction par index de P1).
 - `build.py` : génère `index.html` (version Claude, avec sauvegarde dans le compte et voix de Claude) et `standalone/index.html` (version autonome GitHub Pages, sans Claude, avec service worker). `python3 build.py bump` incrémente la version du cache de `sw.js`.
