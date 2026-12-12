@@ -1,28 +1,27 @@
-TOEIC 785+ — version autonome (sans Claude)
+TOEIC 785+
 
-Ce dossier contient l'app complète : 669 questions, 456 mots, examens blancs,
-fonctionnement hors ligne une fois installée.
+Application d'entraînement au TOEIC Listening & Reading : 7 parties,
+1 118 questions avec corrections détaillées, 5 examens blancs complets,
+1 137 mots de vocabulaire en 34 thèmes, audio enregistré, fonctionnement
+hors ligne.
 
-Pour l'installer sur iPhone, il faut d'abord la mettre en ligne (gratuit) :
+Adresse : https://nathanslv5.github.io/Toeic/
 
-MÉTHODE 1 — GitHub Pages (permanent, recommandé)
-1. Crée un compte sur github.com.
-2. « New repository », nom : toeic, coche « Public », puis « Create repository ».
-3. « uploading an existing file » : glisse TOUS les fichiers de ce dossier
-   (pas le dossier lui-même), puis « Commit changes ».
-4. Settings > Pages > Branch : main, dossier / (root) > Save.
-5. Après 1 à 2 minutes, l'adresse s'affiche : https://TON-PSEUDO.github.io/toeic/
-
-MÉTHODE 2 — Netlify Drop (le plus rapide, depuis un ordinateur)
-1. Va sur app.netlify.com/drop et glisse ce dossier dans la page.
-2. Crée un compte gratuit pour que le site ne soit pas supprimé.
 
 INSTALLATION SUR L'IPHONE
-1. Ouvre l'adresse dans Safari (pas dans une autre app).
-2. Bouton Partager > « Sur l'écran d'accueil » > Ajouter.
-3. Ouvre l'app une première fois avec internet : ensuite elle marche hors ligne.
 
-SAUVEGARDE
-La progression reste sur l'iPhone. Dans le Tableau de bord, utilise
-« Télécharger une sauvegarde » de temps en temps et garde le fichier dans
-Fichiers ou iCloud Drive (« Importer un fichier » pour la récupérer).
+1. Ouvre l'adresse ci-dessus dans Safari (pas dans une autre application).
+2. Touche le bouton Partager (le carré avec une flèche vers le haut ; sur
+   les versions récentes d'iOS, il peut se trouver dans le menu « … »).
+3. Choisis « Sur l'écran d'accueil », puis « Ajouter ».
+4. Ouvre l'app depuis l'icône de l'écran d'accueil.
+
+
+PREMIÈRE OUVERTURE (pour le hors ligne)
+
+1. Connecte-toi en Wi-Fi : l'audio pèse environ 100 Mo.
+2. Ouvre l'app et laisse-la ouverte quelques minutes.
+3. Dans les Réglages, vérifie que la ligne « Hors ligne » affiche le même
+   nombre des deux côtés (par exemple 1 762 / 1 762).
+
+Ensuite, l'app fonctionne sans connexion, audio compris.
