@@ -638,11 +638,23 @@ function setUI(){$('#examDate').value=S.exam||'';$('#sLen').value=String(S.set.l
 $('#sLen').onchange=e=>{S.set.len=+e.target.value;save()};$('#sGoal').onchange=e=>{S.set.goal=+e.target.value;save()};$('#sAuto').onchange=e=>{S.set.auto=e.target.checked;save()};
 $('#pMin').onchange=e=>{S.pm=+e.target.value;save();plan()};
 $('#reset').onclick=e=>{const b=e.target;if(!b.dataset.k){b.dataset.k=1;b.textContent='Confirmer la remise à zéro';return}const keep=S.set;S=def();S.set=keep;save();b.textContent='Réinitialiser ma progression';delete b.dataset.k;dash();partCards()};
-$('#bkCopy').onclick=()=>{let code='';try{code='TOEIC785:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
- const done=ok=>{$('#bkMsg').textContent=ok?'Code copié. Colle-le dans tes notes pour le garder en lieu sûr.':'Copie automatique impossible : sélectionne le code ci-dessus et copie-le.';if(!ok){$('#bkBox').hidden=false;$('#bkTxt').value=code;$('#bkTxt').select()}};
- try{navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
+/* code de secours : compressé (TOEIC2:), anciens codes TOEIC785: toujours acceptés, majuscules indifférentes */
+const b64u=b=>{let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function bkMake(){const j=JSON.stringify(S);
+ if(window.CompressionStream){try{const b=new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return 'TOEIC2:'+b64u(b)}catch(e){}}
+ return 'TOEIC785:'+btoa(unescape(encodeURIComponent(j)))}
+async function bkRead(v){v=v.replace(/\s+/g,'');const m=v.match(/^toeic(2|785):/i);let o;
+ if(m&&m[1]==='2'){let t=v.slice(m[0].length).replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  o=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())}
+ else o=JSON.parse(decodeURIComponent(escape(atob(m?v.slice(m[0].length):v))));
+ if(!o||typeof o!=='object'||!o.st)throw new Error('code');return o}
+$('#bkCopy').onclick=()=>{const msg=$('#bkMsg'),pr=bkMake();
+ const show=code=>{$('#bkBox').hidden=false;$('#bkTxt').value=code;$('#bkTxt').select()};
+ const done=(ok,code)=>{msg.textContent=ok?'Code copié ('+code.length.toLocaleString('fr-FR')+' caractères). Colle-le dans tes notes pour le garder en lieu sûr.':'Copie automatique impossible : sélectionne le code ci-dessous et copie-le.';if(!ok)show(code)};
+ try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/plain':pr.then(c=>new Blob([c],{type:'text/plain'}))})]).then(()=>pr.then(c=>done(true,c)),()=>pr.then(c=>navigator.clipboard.writeText(c).then(()=>done(true,c),()=>done(false,c))));return}}catch(e){}
+ pr.then(c=>{try{navigator.clipboard.writeText(c).then(()=>done(true,c),()=>done(false,c))}catch(e){done(false,c)}})};
 $('#bkOpen').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden;$('#bkTxt').value='';$('#bkMsg').textContent=''};
-$('#bkLoad').onclick=()=>{const v=$('#bkTxt').value.trim().replace(/^TOEIC785:/,'');try{const o=JSON.parse(decodeURIComponent(escape(atob(v))));if(!o||typeof o!=='object'||!o.st)throw 0;S=Object.assign(def(),o);save();$('#bkMsg').textContent='Progression restaurée.';$('#bkBox').hidden=true;partCards();dash()}catch(e){$('#bkMsg').textContent='Code invalide : vérifie que tu l\'as collé en entier.'}};
+$('#bkLoad').onclick=async()=>{try{const o=await bkRead($('#bkTxt').value);S=Object.assign(def(),o);save();$('#bkMsg').textContent='Progression restaurée.';$('#bkBox').hidden=true;partCards();dash()}catch(e){$('#bkMsg').textContent='Code invalide : vérifie que tu l\'as collé en entier.'}};
 /* ---------- comptes (Supabase) : identification, synchro, suivi ---------- */
 const SB={url:'https://cnbrtjzvsoawcrvjtlom.supabase.co',key:'sb_publishable_8qwrvKfWmSa-az42-qW1RQ_MpEG2fMD'};
 const AK='toeic785-auth';let AU=null;try{AU=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
