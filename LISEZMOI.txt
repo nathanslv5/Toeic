@@ -14,7 +14,9 @@ INSTALLATION SUR L'IPHONE
 2. Touche le bouton Partager (le carré avec une flèche vers le haut ; sur
    les versions récentes d'iOS, il peut se trouver dans le menu « … »).
 3. Choisis « Sur l'écran d'accueil », puis « Ajouter ».
-4. Ouvre l'app depuis l'icône de l'écran d'accueil.
+4. Ouvre l'app depuis l'icône de l'écran d'accueil et crée ton compte
+   (prénom, nom, e-mail, mot de passe). Si tu utilisais déjà l'app, ta
+   progression est conservée.
 
 
 PREMIÈRE OUVERTURE (pour le hors ligne)

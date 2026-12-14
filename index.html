@@ -3267,7 +3267,7 @@ $('#bkCopy').onclick=()=>{let code='';try{code='TOEIC785:'+btoa(unescape(encodeU
 $('#bkOpen').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden;$('#bkTxt').value='';$('#bkMsg').textContent=''};
 $('#bkLoad').onclick=()=>{const v=$('#bkTxt').value.trim().replace(/^TOEIC785:/,'');try{const o=JSON.parse(decodeURIComponent(escape(atob(v))));if(!o||typeof o!=='object'||!o.st)throw 0;S=Object.assign(def(),o);save();$('#bkMsg').textContent='Progression restaurée.';$('#bkBox').hidden=true;partCards();dash()}catch(e){$('#bkMsg').textContent='Code invalide : vérifie que tu l\'as collé en entier.'}};
 /* ---------- comptes (Supabase) : identification, synchro, suivi ---------- */
-const SB={url:'__SB_URL__',key:'__SB_KEY__'};
+const SB={url:'https://cnbrtjzvsoawcrvjtlom.supabase.co',key:'sb_publishable_8qwrvKfWmSa-az42-qW1RQ_MpEG2fMD'};
 const AK='toeic785-auth';let AU=null;try{AU=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
 let aSync='',aAt=0,aBusy=false,aDirty=false,aT=null,aSkip=false;
 const accOn=()=>/^https:\/\//.test(SB.url)&&SB.key.length>20&&!(window.claude&&window.claude.use);
