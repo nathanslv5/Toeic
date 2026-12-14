@@ -646,7 +646,7 @@ $('#bkLoad').onclick=()=>{const v=$('#bkTxt').value.trim().replace(/^TOEIC785:/,
 /* ---------- comptes (Supabase) : identification, synchro, suivi ---------- */
 const SB={url:'https://cnbrtjzvsoawcrvjtlom.supabase.co',key:'sb_publishable_8qwrvKfWmSa-az42-qW1RQ_MpEG2fMD'};
 const AK='toeic785-auth';let AU=null;try{AU=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
-let aSync='',aAt=0,aBusy=false,aDirty=false,aT=null,aSkip=false;
+let aSync='',aAt=0,aBusy=false,aDirty=false,aT=null,aSkip=false,aErr='',aProm=null;
 const accOn=()=>/^https:\/\//.test(SB.url)&&SB.key.length>20&&!(window.claude&&window.claude.use);
 const auSave=()=>{try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}};
 async function sbf(path,o={}){const h={apikey:SB.key,'Content-Type':'application/json'};if(o.auth!==false&&AU&&AU.at)h.Authorization='Bearer '+AU.at;Object.assign(h,o.h||{});
@@ -664,9 +664,11 @@ function summ(){const e=estimate(),parts={};for(const p in PARTS){const t=S.st[p
  return{v:1,est:e.l!=null&&e.r!=null?e.l+e.r:null,l:e.l,r:e.r,parts,ans:Object.values(parts).reduce((a,t)=>a+t[1],0),
   first:ds[0]||null,last:ds[ds.length-1]||null,days:ds.slice(-90).reduce((o,d)=>(o[d]=S.days[d],o),{}),mocks:S.mocks.slice(-30),
   streak:streak(),voc:vm,vocN:VW.length,exam:S.exam||'',errs:Object.keys(S.err||{}).length}}
-async function accPush(final){if(!accOn()||!AU||!navigator.onLine)return;if(aBusy){aDirty=true;return}aBusy=true;
- try{await auFresh();await sbf('/rest/v1/progress',{m:'POST',ka:final,h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:AU.id,data:S,summary:summ(),updated_at:new Date().toISOString()}});aSync='ok';aAt=Date.now()}
- catch(e){aSync='err'}finally{aBusy=false;setStat();accSetUI();if(aDirty){aDirty=false;accPush()}}}
+async function accPush(final){if(!accOn()||!AU)return;if(!navigator.onLine){aSync='err';aErr='pas de connexion internet';return}
+ if(aBusy){aDirty=true;try{await aProm}catch(e){}return accPush(final)}aBusy=true;
+ aProm=(async()=>{try{await auFresh();await sbf('/rest/v1/progress',{m:'POST',ka:final,h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:AU.id,data:S,summary:summ(),updated_at:new Date().toISOString()}});aSync='ok';aErr='';aAt=Date.now()}
+ catch(e){aSync='err';aErr=(e instanceof TypeError?'connexion impossible':(e.message||'erreur'))+(e.status?' ('+e.status+')':'')}})();
+ try{await aProm}finally{aBusy=false;setStat();accSetUI();if(aDirty){aDirty=false;accQ()}}}
 const accQ=()=>{if(!accOn()||!AU)return;clearTimeout(aT);aT=setTimeout(accPush,4000)};
 async function accPull(){await auFresh();const a=await sbf('/rest/v1/progress?user_id=eq.'+encodeURIComponent(AU.id)+'&select=data');
  const d=a&&a[0]&&a[0].data;if(d&&typeof d==='object'&&(act(d)>act(S)||(act(d)===act(S)&&(d.ts||0)>(S.ts||0)))){
@@ -725,13 +727,14 @@ function accSetUI(){const sg=$('#accSg');if(!sg)return;sg.hidden=!accOn();const 
  +'<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="aSy">Synchroniser maintenant</button><button class="btn ghost" id="aOut">Se déconnecter</button><button class="btn ghost" id="aDel">Supprimer mon compte</button></div><p class="note" id="aSm"></p>';
  $('#aSy').onclick=()=>{$('#aSm').textContent='Synchronisation…';accPull().then(()=>$('#aSm').textContent='',()=>$('#aSm').textContent='Échec : vérifie ta connexion.')};
  $('#aOut').onclick=async()=>{const m=$('#aSm');m.textContent='Enregistrement de ta progression…';await accPush();
-  if(aSync!=='ok'){m.textContent='Impossible d\'enregistrer ta progression en ligne : reconnecte-toi à internet avant de te déconnecter.';return}
-  AU=null;auSave();S=def();try{localStorage.setItem('toeic785',JSON.stringify(S))}catch(e){}aSkip=false;partCards();route();accGate()};
+  const out=clear=>{AU=null;auSave();aSync='';aErr='';if(clear){S=def();try{localStorage.setItem('toeic785',JSON.stringify(S))}catch(e){}}aSkip=false;partCards();route();accSetUI();setStat();accGate()};
+  if(aSync!=='ok'){const m=$('#aSm');m.innerHTML='La progression n\'a pas pu être enregistrée en ligne ('+esc(aErr||'erreur inconnue')+'). <button type="button" class="lnk" id="aOut2">Me déconnecter quand même</button> (ta progression reste alors sur cet appareil).';$('#aOut2').onclick=()=>out(false);return}
+  out(true)};
  let arm=false;$('#aDel').onclick=async()=>{const m=$('#aSm');if(!arm){arm=true;$('#aDel').textContent='Confirmer la suppression';m.textContent='Ton compte et ta progression en ligne seront effacés définitivement. Ta progression reste sur cet appareil.';return}
   try{await auFresh();await sbf('/rest/v1/rpc/delete_me',{m:'POST',b:{}});AU=null;auSave();aSkip=true;accSetUI();setStat();m.textContent='Compte supprimé.'}catch(e){m.textContent='Suppression impossible pour l\'instant : vérifie ta connexion.'}}}
 function accTxt(){if(!AU)return'Pas de compte connecté : progression gardée sur cet appareil seulement.';
  return aSync==='ok'?'Progression enregistrée en ligne'+(aAt?' à '+new Date(aAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+' : tu la retrouves en te connectant sur un autre appareil.'
-  :aSync==='err'?'Hors ligne : ta progression est gardée sur cet appareil et sera envoyée dès que possible.':'Connexion à ton compte…'}
+  :aSync==='err'?(navigator.onLine&&aErr&&aErr!=='pas de connexion internet'?'Synchronisation impossible ('+aErr+') : ta progression est gardée sur cet appareil.':'Hors ligne : ta progression est gardée sur cet appareil et sera envoyée dès que possible.'):'Connexion à ton compte…'}
 addEventListener('online',()=>{accQ();const o=$('#aOff');if(o)o.hidden=true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&accOn()&&AU){clearTimeout(aT);accPush(true)}});
 accBoot();partCards();route();setStat();cloudInit();accSetUI();

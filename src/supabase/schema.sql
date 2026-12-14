@@ -53,6 +53,12 @@ create policy "progression modif" on public.progress for update using (user_id =
 drop policy if exists "admin lu" on public.admins;
 create policy "admin lu" on public.admins for select using (user_id = auth.uid());
 
+-- Droits d'accès de l'app (les règles ci-dessus filtrent ensuite ligne par ligne)
+grant usage on schema public to anon, authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update on public.progress to authenticated;
+grant select on public.admins to authenticated;
+
 -- Création automatique du profil à l'inscription
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
