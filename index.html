@@ -36,6 +36,12 @@ h2{font-size:clamp(28px,5vw,40px);font-weight:800}h3{font-size:20px;font-weight:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>#acc{position:fixed;inset:0;z-index:999;background:var(--bg);overflow:auto;padding:max(24px,env(safe-area-inset-top)) 16px 32px}
+.accbox{max-width:460px;margin:0 auto}.accbox h2{margin:6px 0 14px}.acctab{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.accbox .fld{display:block;margin:10px 0}.accbox .fld input{display:block;width:100%;margin-top:4px;min-height:46px;font-size:16px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:inherit;padding:8px 12px}
+.accbox .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.accbox .chk{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.4 inherit;margin:14px 0}.accbox .chk input{flex:none;margin-top:2px}
+.accbox .btn{width:100%;margin-top:6px}.accok{background:var(--wash);border-radius:12px;padding:10px 12px;font-size:15px}
+.lnk{background:none;border:0;padding:6px 0;color:var(--drop);font:inherit;text-decoration:underline;cursor:pointer}</style>
 </head>
 <body>
 
@@ -220,6 +226,7 @@ details.gl summary::-webkit-details-marker{display:none}details.gl summary::afte
 <label class="fld">Objectif quotidien (questions)<select id="sGoal"><option>20</option><option>40</option><option>60</option><option>100</option></select></label>
 <label class="chk"><input type="checkbox" id="sAuto"> Lancer l'audio automatiquement à chaque question</label>
 </div>
+<div class="sg" id="accSg" hidden><h3>Compte</h3><div id="accSet"></div></div>
 <div class="sg"><h3>Sauvegarde</h3><style>.save{margin-top:24px;border:2px solid var(--rule);border-radius:16px;padding:16px;background:var(--card)}#cloud{display:block;margin:4px 0 12px}#cloud.okc{color:var(--ok);font-weight:600}.save textarea{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);padding:10px;font:14px/1.4 ui-monospace,monospace;margin-top:10px}</style>
 <div class="save" style="margin-top:0;border:0;padding:0"><span id="cloud">Progression gardée sur cet appareil.</span>
 <div class="row" style="justify-content:flex-start;margin-top:0"><button class="btn ghost" id="bkCopy">Copier un code de secours</button><button class="btn ghost" id="bkOpen">Restaurer un code</button><button class="btn ghost" id="bkFile">Télécharger une sauvegarde</button><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer">Importer un fichier<input type="file" id="bkIn" accept=".json,application/json" hidden></label></div>
@@ -2928,10 +2935,11 @@ const def=()=>({st:{},seen:{},err:{},days:{},mocks:[],voc:{},exam:'',set:{rate:.
 let S=def();
 try{const v=JSON.parse(localStorage.getItem('toeic785')||'null');if(v)S=Object.assign(def(),v)}catch(e){}
 let CDOC=null,cBusy=false,cDirty=false,cT=null,cStat='local',cAt=0;
-const save=()=>{S.ts=Date.now();try{localStorage.setItem('toeic785',JSON.stringify(S))}catch(e){}clearTimeout(cT);cT=setTimeout(push,2500)};
+const save=()=>{S.ts=Date.now();try{localStorage.setItem('toeic785',JSON.stringify(S))}catch(e){}clearTimeout(cT);cT=setTimeout(push,2500);if(typeof accQ==='function')accQ()};
 function push(){if(!CDOC)return;if(cBusy){cDirty=true;return}cBusy=true;
  CDOC.set({json:JSON.stringify(S),ts:S.ts||Date.now(),v:1}).then(()=>{cStat='ok';cAt=Date.now()},e=>{cStat=e&&e.code==='quota_exceeded'?'full':'err'}).finally(()=>{cBusy=false;setStat();if(cDirty){cDirty=false;push()}})}
 function setStat(){const el=document.getElementById('cloud');if(!el)return;
+ if(typeof accOn==='function'&&accOn()){el.textContent=accTxt();el.className=AU&&aSync==='ok'?'okc':'';return}
  el.textContent=cStat==='ok'?'Progression sauvegardée dans ton compte Claude'+(cAt?' (dernière sauvegarde à '+new Date(cAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')':'')+' : tu la retrouves sur tous tes appareils.':cStat==='err'?'Sauvegarde en ligne momentanément indisponible : ta progression est gardée sur cet appareil.':cStat==='full'?'Espace de sauvegarde plein : utilise le code de secours.':'Progression enregistrée sur cet appareil, même hors ligne. Télécharge une sauvegarde de temps en temps par sécurité.';
  el.className=cStat==='ok'?'okc':''}
 async function cloudInit(){try{if(!window.claude||!window.claude.use){cStat='err';setStat();return}
@@ -3258,10 +3266,101 @@ $('#bkCopy').onclick=()=>{let code='';try{code='TOEIC785:'+btoa(unescape(encodeU
  try{navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('#bkOpen').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden;$('#bkTxt').value='';$('#bkMsg').textContent=''};
 $('#bkLoad').onclick=()=>{const v=$('#bkTxt').value.trim().replace(/^TOEIC785:/,'');try{const o=JSON.parse(decodeURIComponent(escape(atob(v))));if(!o||typeof o!=='object'||!o.st)throw 0;S=Object.assign(def(),o);save();$('#bkMsg').textContent='Progression restaurée.';$('#bkBox').hidden=true;partCards();dash()}catch(e){$('#bkMsg').textContent='Code invalide : vérifie que tu l\'as collé en entier.'}};
-$('#bkFile').onclick=()=>{try{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='TOEIC785-sauvegarde-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('#bkMsg').textContent='Sauvegarde créée : garde-la dans Fichiers ou iCloud Drive.'}catch(e){$('#bkMsg').textContent='Téléchargement impossible : utilise le code de secours.'}};
+/* ---------- comptes (Supabase) : identification, synchro, suivi ---------- */
+const SB={url:'__SB_URL__',key:'__SB_KEY__'};
+const AK='toeic785-auth';let AU=null;try{AU=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
+let aSync='',aAt=0,aBusy=false,aDirty=false,aT=null,aSkip=false;
+const accOn=()=>/^https:\/\//.test(SB.url)&&SB.key.length>20&&!(window.claude&&window.claude.use);
+const auSave=()=>{try{AU?localStorage.setItem(AK,JSON.stringify(AU)):localStorage.removeItem(AK)}catch(e){}};
+async function sbf(path,o={}){const h={apikey:SB.key,'Content-Type':'application/json'};if(o.auth!==false&&AU&&AU.at)h.Authorization='Bearer '+AU.at;Object.assign(h,o.h||{});
+ const r=await fetch(SB.url.replace(/\/$/,'')+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined,keepalive:!!o.ka});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message||j.error_code||j.error))||('Erreur '+r.status));e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
+function auSet(j){const u=j.user||{},m=u.user_metadata||{};AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((+j.expires_in||3600)*1000)-60000,
+ id:u.id||(AU&&AU.id),email:u.email||(AU&&AU.email),fn:m.first_name||(AU&&AU.fn)||'',ln:m.last_name||(AU&&AU.ln)||''};auSave()}
+async function auFresh(){if(!AU)throw new Error('Non connecté');if(Date.now()<AU.exp)return;
+ try{auSet(await sbf('/auth/v1/token?grant_type=refresh_token',{m:'POST',auth:false,b:{refresh_token:AU.rt}}))}
+ catch(e){if(e.status===400||e.status===401){AU=null;auSave();accGate()}throw e}}
+const act=o=>Object.values((o&&o.st)||{}).reduce((a,t)=>a+((t&&t[1])||0),0)+((o&&o.mocks)||[]).length*50;
+function summ(){const e=estimate(),parts={};for(const p in PARTS){const t=S.st[p];parts[p]=t?[t[0],t[1]]:[0,0]}
+ const ds=Object.keys(S.days).sort();let vm=0;try{vm=VW.filter(v=>box(v.w)>=4).length}catch(x){}
+ return{v:1,est:e.l!=null&&e.r!=null?e.l+e.r:null,l:e.l,r:e.r,parts,ans:Object.values(parts).reduce((a,t)=>a+t[1],0),
+  first:ds[0]||null,last:ds[ds.length-1]||null,days:ds.slice(-90).reduce((o,d)=>(o[d]=S.days[d],o),{}),mocks:S.mocks.slice(-30),
+  streak:streak(),voc:vm,vocN:VW.length,exam:S.exam||'',errs:Object.keys(S.err||{}).length}}
+async function accPush(final){if(!accOn()||!AU||!navigator.onLine)return;if(aBusy){aDirty=true;return}aBusy=true;
+ try{await auFresh();await sbf('/rest/v1/progress',{m:'POST',ka:final,h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:AU.id,data:S,summary:summ(),updated_at:new Date().toISOString()}});aSync='ok';aAt=Date.now()}
+ catch(e){aSync='err'}finally{aBusy=false;setStat();accSetUI();if(aDirty){aDirty=false;accPush()}}}
+const accQ=()=>{if(!accOn()||!AU)return;clearTimeout(aT);aT=setTimeout(accPush,4000)};
+async function accPull(){await auFresh();const a=await sbf('/rest/v1/progress?user_id=eq.'+encodeURIComponent(AU.id)+'&select=data');
+ const d=a&&a[0]&&a[0].data;if(d&&typeof d==='object'&&(act(d)>act(S)||(act(d)===act(S)&&(d.ts||0)>(S.ts||0)))){
+  S=Object.assign(def(),d);try{localStorage.setItem('toeic785',JSON.stringify(S))}catch(e){}partCards();route()}
+ await accPush()}
+function accGate(){if(!accOn()||AU||aSkip)return;const n=act(S);let el=$('#acc');if(!el){el=document.createElement('div');el.id='acc';document.body.appendChild(el)}
+ el.innerHTML='<div class="accbox"><div class="lab">TOEIC 785+</div><h2 id="accT">Crée ton compte</h2>'
+ +'<div class="acctab"><button class="chip on" data-at="up">Nouveau compte</button><button class="chip" data-at="in">J\'ai déjà un compte</button></div>'
+ +(n?'<p class="accok">Ta progression actuelle ('+Object.values(S.st).reduce((a,t)=>a+t[1],0)+' réponses'+(S.mocks.length?', '+S.mocks.length+' examen'+(S.mocks.length>1?'s':''):'')+') sera conservée et rattachée à ton compte.</p>':'')
+ +'<form id="accF" novalidate><div class="g2 upo"><label class="fld">Prénom<input id="aFn" autocomplete="given-name" required></label><label class="fld">Nom<input id="aLn" autocomplete="family-name" required></label></div>'
+ +'<label class="fld">E-mail<input id="aEm" type="email" autocomplete="email" inputmode="email" required></label>'
+ +'<label class="fld pwo">Mot de passe<input id="aPw" type="password" autocomplete="new-password" minlength="8" required></label>'
+ +'<label class="chk upo"><input type="checkbox" id="aOk"> J\'accepte que mon nom, mon e-mail et ma progression soient enregistrés et consultés par la personne qui gère cette app, pour suivre mes progrès. Je peux supprimer mon compte à tout moment dans les Réglages.</label>'
+ +'<p class="note" id="aMsg" role="alert"></p><button class="btn pink" id="aGo">Créer mon compte</button>'
+ +'<p class="ino" hidden><button type="button" class="lnk" id="aFg">Mot de passe oublié ?</button></p></form>'
+ +'<p class="note" id="aOff"'+(navigator.onLine?' hidden':'')+'>Pas de connexion internet : la création du compte attendra. <button type="button" class="lnk" id="aLater">Continuer sans compte pour l\'instant</button></p></div>';
+ el.hidden=false;document.body.style.overflow='hidden';let mode='up';
+ const setM=m=>{mode=m;$$('#acc [data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at===m));$$('#acc .upo').forEach(x=>x.hidden=m!=='up');$$('#acc .ino').forEach(x=>x.hidden=m!=='in');
+  $('#acc .pwo').hidden=m==='fg';$('#accT').textContent=m==='up'?'Crée ton compte':m==='in'?'Connecte-toi':'Mot de passe oublié';$('#aGo').textContent=m==='up'?'Créer mon compte':m==='in'?'Me connecter':'Recevoir un lien par e-mail';
+  $('#aPw').autocomplete=m==='up'?'new-password':'current-password';$('#aMsg').textContent=''};
+ $$('#acc [data-at]').forEach(b=>b.onclick=()=>setM(b.dataset.at));$('#aFg').onclick=()=>setM('fg');
+ const later=()=>{aSkip=true;el.hidden=true;document.body.style.overflow=''};$('#aLater').onclick=later;
+ $('#accF').onsubmit=async ev=>{ev.preventDefault();const msg=$('#aMsg'),go=$('#aGo'),em=$('#aEm').value.trim(),pw=$('#aPw').value,fn=$('#aFn').value.trim(),ln=$('#aLn').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em))return msg.textContent='Indique une adresse e-mail valide.';
+  if(mode==='up'&&(!fn||!ln))return msg.textContent='Indique ton prénom et ton nom.';
+  if(mode!=='fg'&&pw.length<8)return msg.textContent='Le mot de passe doit faire au moins 8 caractères.';
+  if(mode==='up'&&!$('#aOk').checked)return msg.textContent='Coche la case d\'accord pour créer ton compte.';
+  go.disabled=true;msg.textContent='Un instant…';
+  try{if(mode==='fg'){await sbf('/auth/v1/recover',{m:'POST',auth:false,b:{email:em}});msg.textContent='Si un compte existe pour cette adresse, un e-mail vient d\'être envoyé. Ouvre le lien sur cet appareil.';go.disabled=false;return}
+   const j=mode==='up'?await sbf('/auth/v1/signup',{m:'POST',auth:false,b:{email:em,password:pw,data:{first_name:fn,last_name:ln}}})
+                     :await sbf('/auth/v1/token?grant_type=password',{m:'POST',auth:false,b:{email:em,password:pw}});
+   if(!j||!j.access_token){msg.textContent='Compte créé. Ouvre l\'e-mail de confirmation que tu viens de recevoir, clique sur le lien, puis connecte-toi ici.';setM('in');$('#aEm').value=em;go.disabled=false;return}
+   auSet(j);el.hidden=true;document.body.style.overflow='';aSync='';setStat();accSetUI();accPull().catch(()=>{aSync='err';setStat()})}
+  catch(e){go.disabled=false;const t=String(e.message||'');
+   msg.textContent=!navigator.onLine||e instanceof TypeError?'Connexion impossible. Vérifie ta connexion internet puis réessaie.'
+    :/already|registered|exists/i.test(t)?'Un compte existe déjà avec cette adresse : choisis « J\'ai déjà un compte ».'
+    :/invalid.*(credential|login|grant)|invalid_credentials/i.test(t+(e.code||''))?'E-mail ou mot de passe incorrect.'
+    :/not.*confirm/i.test(t)?'Confirme d\'abord ton adresse avec le lien reçu par e-mail.'
+    :/rate|too many|security purposes/i.test(t)?'Trop de tentatives : réessaie dans quelques minutes.'
+    :/password/i.test(t)?'Mot de passe refusé : choisis-en un plus long ou plus varié.':'Erreur : '+t;
+   $('#aOff').hidden=navigator.onLine&&!(e instanceof TypeError)}};}
+function accRecovery(at){let el=$('#acc');if(!el){el=document.createElement('div');el.id='acc';document.body.appendChild(el)}
+ el.innerHTML='<div class="accbox"><div class="lab">TOEIC 785+</div><h2>Nouveau mot de passe</h2><form id="accR"><label class="fld">Nouveau mot de passe<input id="aNp" type="password" autocomplete="new-password" minlength="8"></label><p class="note" id="aMsg" role="alert"></p><button class="btn pink">Enregistrer</button></form></div>';
+ el.hidden=false;$('#accR').onsubmit=async ev=>{ev.preventDefault();const pw=$('#aNp').value,msg=$('#aMsg');if(pw.length<8)return msg.textContent='Au moins 8 caractères.';
+  try{await sbf('/auth/v1/user',{m:'PUT',b:{password:pw}});el.hidden=true;document.body.style.overflow='';accPull().catch(()=>{})}catch(e){msg.textContent='Lien expiré ou invalide : redemande un e-mail depuis « Mot de passe oublié ».'}}}
+function accBoot(){if(!accOn())return;const h=location.hash;
+ if(/access_token=/.test(h)){const p=new URLSearchParams(h.slice(1));
+  AU={at:p.get('access_token'),rt:p.get('refresh_token'),exp:Date.now()+((+p.get('expires_in')||3600)*1000)-60000};auSave();history.replaceState(null,'',location.pathname+location.search);
+  sbf('/auth/v1/user').then(u=>{auSet({access_token:AU.at,refresh_token:AU.rt,expires_in:(AU.exp-Date.now()+60000)/1000,user:u});accSetUI();
+   if(p.get('type')==='recovery')accRecovery();else accPull().catch(()=>{})}).catch(()=>{AU=null;auSave();accGate()});return}
+ if(/error_description=/.test(h)){history.replaceState(null,'',location.pathname+location.search)}
+ if(!AU)accGate();else accPull().catch(()=>{aSync='err';setStat()})}
+function accSetUI(){const sg=$('#accSg');if(!sg)return;sg.hidden=!accOn();const b=$('#accSet');if(!b||!accOn())return;
+ if(!AU){b.innerHTML='<p class="soft">Tu n\'es pas connecté.</p><button class="btn pink" id="aIn">Créer un compte ou me connecter</button>';$('#aIn').onclick=()=>{aSkip=false;accGate()};return}
+ b.innerHTML='<p style="margin:0"><b>'+esc((AU.fn+' '+AU.ln).trim()||'Compte')+'</b><br><span class="soft">'+esc(AU.email||'')+'</span></p><p class="note">'+esc(accTxt())+'</p>'
+ +'<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="aSy">Synchroniser maintenant</button><button class="btn ghost" id="aOut">Se déconnecter</button><button class="btn ghost" id="aDel">Supprimer mon compte</button></div><p class="note" id="aSm"></p>';
+ $('#aSy').onclick=()=>{$('#aSm').textContent='Synchronisation…';accPull().then(()=>$('#aSm').textContent='',()=>$('#aSm').textContent='Échec : vérifie ta connexion.')};
+ $('#aOut').onclick=async()=>{const m=$('#aSm');m.textContent='Enregistrement de ta progression…';await accPush();
+  if(aSync!=='ok'){m.textContent='Impossible d\'enregistrer ta progression en ligne : reconnecte-toi à internet avant de te déconnecter.';return}
+  AU=null;auSave();S=def();try{localStorage.setItem('toeic785',JSON.stringify(S))}catch(e){}aSkip=false;partCards();route();accGate()};
+ let arm=false;$('#aDel').onclick=async()=>{const m=$('#aSm');if(!arm){arm=true;$('#aDel').textContent='Confirmer la suppression';m.textContent='Ton compte et ta progression en ligne seront effacés définitivement. Ta progression reste sur cet appareil.';return}
+  try{await auFresh();await sbf('/rest/v1/rpc/delete_me',{m:'POST',b:{}});AU=null;auSave();aSkip=true;accSetUI();setStat();m.textContent='Compte supprimé.'}catch(e){m.textContent='Suppression impossible pour l\'instant : vérifie ta connexion.'}}}
+function accTxt(){if(!AU)return'Pas de compte connecté : progression gardée sur cet appareil seulement.';
+ return aSync==='ok'?'Progression enregistrée en ligne'+(aAt?' à '+new Date(aAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+' : tu la retrouves en te connectant sur un autre appareil.'
+  :aSync==='err'?'Hors ligne : ta progression est gardée sur cet appareil et sera envoyée dès que possible.':'Connexion à ton compte…'}
+addEventListener('online',()=>{accQ();const o=$('#aOff');if(o)o.hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&accOn()&&AU){clearTimeout(aT);accPush(true)}});
+accBoot();$('#bkFile').onclick=()=>{try{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='TOEIC785-sauvegarde-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('#bkMsg').textContent='Sauvegarde créée : garde-la dans Fichiers ou iCloud Drive.'}catch(e){$('#bkMsg').textContent='Téléchargement impossible : utilise le code de secours.'}};
 $('#bkIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||!o.st)throw 0;S=Object.assign(def(),o);save();partCards();dash();$('#bkMsg').textContent='Progression restaurée depuis le fichier.'}catch(x){$('#bkMsg').textContent='Fichier invalide.'}};r.readAsText(f);e.target.value=''};
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
-partCards();route();setStat();
+partCards();route();setStat();accSetUI();
 }
 </script>
 </body>
