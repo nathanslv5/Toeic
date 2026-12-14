@@ -3320,7 +3320,7 @@ function accGate(){if(!accOn()||AU||aSkip)return;const n=act(S);let el=$('#acc')
   if(mode!=='fg'&&pw.length<8)return msg.textContent='Le mot de passe doit faire au moins 8 caractères.';
   if(mode==='up'&&!$('#aOk').checked)return msg.textContent='Coche la case d\'accord pour créer ton compte.';
   go.disabled=true;msg.textContent='Un instant…';
-  try{if(mode==='fg'){await sbf('/auth/v1/recover',{m:'POST',auth:false,b:{email:em}});msg.textContent='Si un compte existe pour cette adresse, un e-mail vient d\'être envoyé. Ouvre le lien sur cet appareil.';go.disabled=false;return}
+  try{if(mode==='fg'){await sbf('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',auth:false,b:{email:em}});msg.textContent='Si un compte existe pour cette adresse, un e-mail vient d\'être envoyé. Ouvre le lien sur cet appareil.';go.disabled=false;return}
    const j=mode==='up'?await sbf('/auth/v1/signup',{m:'POST',auth:false,b:{email:em,password:pw,data:{first_name:fn,last_name:ln}}})
                      :await sbf('/auth/v1/token?grant_type=password',{m:'POST',auth:false,b:{email:em,password:pw}});
    if(!j||!j.access_token){msg.textContent='Compte créé. Ouvre l\'e-mail de confirmation que tu viens de recevoir, clique sur le lien, puis connecte-toi ici.';setM('in');$('#aEm').value=em;go.disabled=false;return}
