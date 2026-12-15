@@ -83,21 +83,21 @@ q:[["What is the workshop about?","Tax deductions","Retirement plans","Healthy e
 );
 
 P5.push(
-["Please return the rental car with a full ___ of gas.","tank","bank","tag","tanks"],
-["The rental includes unlimited ___, so you can drive as far as you want.","mileage","milestone","millage","mileages"],
-["Dr. Wong will ___ a stronger medication if your symptoms continue.","prescribe","describe","subscribe","inscribe"],
-["Investors were pleased with the company's decision to raise its annual ___.","dividend","divide","division","dividing"],
-["All receipts must be kept for five years in case of a tax ___.","audit","audition","auditor","audible"],
-["Due to the heavy ___ expected tonight, the outdoor screening has been canceled.","rainfall","rainy","rainfalls","rained"],
-["Visitors are reminded that flash photography is not ___ in the gallery.","permitted","permission","permitting","permit"],
-["The hotel offers a complimentary ___ service to and from the airport.","shuttle","shuffle","shutter","shuttled"],
-["Employees traveling abroad should submit their expense reports ___ two weeks of returning.","within","among","until","between"],
-["Patients are asked to arrive fifteen minutes early to complete the necessary ___.","paperwork","papers work","paper working","paperworks"],
-["The museum's new exhibit has attracted ___ visitors than expected.","more","most","much","many"],
-["Mr. Haddad has decided to ___ his savings across several low-risk funds.","diversify","diverse","diversity","diversely"],
-["The forecast calls for ___ skies and mild temperatures on Saturday.","clear","clearly","clearance","clearing"],
-["Please inspect the vehicle carefully and report any damage ___ you leave the lot.","before","during","despite","whereas"],
-["Ms. Kowalski's flight was delayed, so she arrived at the conference ___ than planned.","later","latest","lately","late"]
+["Please return the rental car with a full ___ of gas.","tank","bank","tag","tanks","vocab","a full tank of gas = le plein d'essence."],
+["The rental includes unlimited ___, so you can drive as far as you want.","mileage","milestone","millage","mileages","vocab","unlimited mileage = kilométrage illimité."],
+["Dr. Wong will ___ a stronger medication if your symptoms continue.","prescribe","describe","subscribe","inscribe","vocab","prescribe = prescrire (un médicament)."],
+["Investors were pleased with the company's decision to raise its annual ___.","dividend","divide","division","dividing","forme","Possessif + adjectif + NOM."],
+["All receipts must be kept for five years in case of a tax ___.","audit","audition","auditor","audible","vocab","tax audit = contrôle fiscal."],
+["Due to the heavy ___ expected tonight, the outdoor screening has been canceled.","rainfall","rainy","rainfalls","rained","forme","Après un adjectif (heavy) → nom."],
+["Visitors are reminded that flash photography is not ___ in the gallery.","permitted","permission","permitting","permit","passif","be permitted = être autorisé (passif)."],
+["The hotel offers a complimentary ___ service to and from the airport.","shuttle","shuffle","shutter","shuttled","vocab","shuttle = navette."],
+["Employees traveling abroad should submit their expense reports ___ two weeks of returning.","within","among","until","between","prep","within + durée = dans un délai de."],
+["Patients are asked to arrive fifteen minutes early to complete the necessary ___.","paperwork","papers work","paper working","paperworks","forme","paperwork est indénombrable : jamais de -s."],
+["The museum's new exhibit has attracted ___ visitors than expected.","more","most","much","many","compar","more + nom + than."],
+["Mr. Haddad has decided to ___ his savings across several low-risk funds.","diversify","diverse","diversity","diversely","forme","decide to + base verbale."],
+["The forecast calls for ___ skies and mild temperatures on Saturday.","clear","clearly","clearance","clearing","forme","Adjectif devant le nom (clear skies)."],
+["Please inspect the vehicle carefully and report any damage ___ you leave the lot.","before","during","despite","whereas","conj","before = avant (chronologie)."],
+["Ms. Kowalski's flight was delayed, so she arrived at the conference ___ than planned.","later","latest","lately","late","compar","late → later + than."]
 );
 
 P6.push(

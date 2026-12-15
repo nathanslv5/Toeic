@@ -1487,21 +1487,21 @@ q:[["What is the workshop about?","Tax deductions","Retirement plans","Healthy e
 );
 
 P5.push(
-["Please return the rental car with a full ___ of gas.","tank","bank","tag","tanks"],
-["The rental includes unlimited ___, so you can drive as far as you want.","mileage","milestone","millage","mileages"],
-["Dr. Wong will ___ a stronger medication if your symptoms continue.","prescribe","describe","subscribe","inscribe"],
-["Investors were pleased with the company's decision to raise its annual ___.","dividend","divide","division","dividing"],
-["All receipts must be kept for five years in case of a tax ___.","audit","audition","auditor","audible"],
-["Due to the heavy ___ expected tonight, the outdoor screening has been canceled.","rainfall","rainy","rainfalls","rained"],
-["Visitors are reminded that flash photography is not ___ in the gallery.","permitted","permission","permitting","permit"],
-["The hotel offers a complimentary ___ service to and from the airport.","shuttle","shuffle","shutter","shuttled"],
-["Employees traveling abroad should submit their expense reports ___ two weeks of returning.","within","among","until","between"],
-["Patients are asked to arrive fifteen minutes early to complete the necessary ___.","paperwork","papers work","paper working","paperworks"],
-["The museum's new exhibit has attracted ___ visitors than expected.","more","most","much","many"],
-["Mr. Haddad has decided to ___ his savings across several low-risk funds.","diversify","diverse","diversity","diversely"],
-["The forecast calls for ___ skies and mild temperatures on Saturday.","clear","clearly","clearance","clearing"],
-["Please inspect the vehicle carefully and report any damage ___ you leave the lot.","before","during","despite","whereas"],
-["Ms. Kowalski's flight was delayed, so she arrived at the conference ___ than planned.","later","latest","lately","late"]
+["Please return the rental car with a full ___ of gas.","tank","bank","tag","tanks","vocab","a full tank of gas = le plein d'essence."],
+["The rental includes unlimited ___, so you can drive as far as you want.","mileage","milestone","millage","mileages","vocab","unlimited mileage = kilométrage illimité."],
+["Dr. Wong will ___ a stronger medication if your symptoms continue.","prescribe","describe","subscribe","inscribe","vocab","prescribe = prescrire (un médicament)."],
+["Investors were pleased with the company's decision to raise its annual ___.","dividend","divide","division","dividing","forme","Possessif + adjectif + NOM."],
+["All receipts must be kept for five years in case of a tax ___.","audit","audition","auditor","audible","vocab","tax audit = contrôle fiscal."],
+["Due to the heavy ___ expected tonight, the outdoor screening has been canceled.","rainfall","rainy","rainfalls","rained","forme","Après un adjectif (heavy) → nom."],
+["Visitors are reminded that flash photography is not ___ in the gallery.","permitted","permission","permitting","permit","passif","be permitted = être autorisé (passif)."],
+["The hotel offers a complimentary ___ service to and from the airport.","shuttle","shuffle","shutter","shuttled","vocab","shuttle = navette."],
+["Employees traveling abroad should submit their expense reports ___ two weeks of returning.","within","among","until","between","prep","within + durée = dans un délai de."],
+["Patients are asked to arrive fifteen minutes early to complete the necessary ___.","paperwork","papers work","paper working","paperworks","forme","paperwork est indénombrable : jamais de -s."],
+["The museum's new exhibit has attracted ___ visitors than expected.","more","most","much","many","compar","more + nom + than."],
+["Mr. Haddad has decided to ___ his savings across several low-risk funds.","diversify","diverse","diversity","diversely","forme","decide to + base verbale."],
+["The forecast calls for ___ skies and mild temperatures on Saturday.","clear","clearly","clearance","clearing","forme","Adjectif devant le nom (clear skies)."],
+["Please inspect the vehicle carefully and report any damage ___ you leave the lot.","before","during","despite","whereas","conj","before = avant (chronologie)."],
+["Ms. Kowalski's flight was delayed, so she arrived at the conference ___ than planned.","later","latest","lately","late","compar","late → later + than."]
 );
 
 P6.push(
@@ -3298,7 +3298,27 @@ function summ(){const e=estimate(),parts={};for(const p in PARTS){const t=S.st[p
  const ds=Object.keys(S.days).sort();let vm=0;try{vm=VW.filter(v=>box(v.w)>=4).length}catch(x){}
  return{v:1,est:e.l!=null&&e.r!=null?e.l+e.r:null,l:e.l,r:e.r,parts,ans:Object.values(parts).reduce((a,t)=>a+t[1],0),
   first:ds[0]||null,last:ds[ds.length-1]||null,days:ds.slice(-90).reduce((o,d)=>(o[d]=S.days[d],o),{}),mocks:S.mocks.slice(-30),
-  streak:streak(),voc:vm,vocN:VW.length,exam:S.exam||'',errs:Object.keys(S.err||{}).length,eh:S.eh||{},errP:errP(),tags:tagStats()}}
+  streak:streak(),voc:vm,vocN:VW.length,exam:S.exam||'',errs:Object.keys(S.err||{}).length,eh:S.eh||{},errP:errP(),tags:tagStats(),dt:dStats()}}
+function p2type(q){const t=q.trim(),f=t.split(/\s+/)[0].toLowerCase().replace(/[^a-z']/g,'');
+ if(/,\s*(isn't|aren't|don't|doesn't|didn't|won't|haven't|hasn't|wasn't|weren't|can't|shouldn't|is|are|do|did|will|have|has)\s+\w+\?$/i.test(t))return'tag';
+ if(/\?$/.test(t)&&/\bor\b/i.test(t)&&!/^(who|what|when|where|why|how|which)/i.test(t))return'choice';
+ if(/^why don't|^why not|^would you like|^how about|^let's|^could you|^can you|^would you mind/i.test(t))return'request';
+ if(/^(isn't|aren't|don't|doesn't|didn't|won't|haven't|hasn't|wasn't|weren't|can't|shouldn't|wouldn't)$/.test(f))return'neg';
+ if(/^(who|whose|what|when|where|why|how|which)$/.test(f))return'wh_'+f.replace('whose','who');
+ if(/\?$/.test(t))return'yn';return'stmt'}
+function dStats(){const R={},add=(g,k,bad)=>{const o=R[g]||(R[g]={}),t=o[k]||(o[k]=[0,0]);t[1]++;if(bad)t[0]++},err=[];
+ try{for(const k in S.seen){const p=k.split('-')[0],i=+k.split('-')[1],r=PARTS[p]&&PARTS[p].b[i];if(!r)continue;const bad=!!(S.err&&S.err[k]);
+  if(p==='1')add('p1','all',bad);
+  if(p==='2')add('p2',p2type(r[0]),bad);
+  if(p==='3'||p==='4'){add('lis',r.g?'graph':p==='3'&&/\|X:/.test(r.t)?'trio':'std'+p,bad);if(r.q.some(q=>/mean when|imply|why does the (wo)?man say|why does the speaker say/i.test(q[0])))add('lis','implied',bad)}
+  if(p==='5')add('gram',r[5]||'autre',bad);
+  if(p==='6')add('p6','all',bad);
+  if(p==='7'){add('p7',/triple/i.test(r.k)?'triple':/double/i.test(r.k)?'double':/discussion|sms/i.test(r.k)?'chat':'single',bad);
+   if(r.q.some(q=>/closest in meaning/i.test(q[0])))add('p7','synonym',bad);if(r.q.some(q=>/best belong/i.test(q[0])))add('p7','insert',bad)}
+  if(bad&&err.length<40){const c=x=>String(x).replace(/\s+/g,' ').slice(0,110);
+   err.push({k,p:+p,t:p==='5'?c(r[0]):p==='1'?c(r[1]):p==='2'?c(r[0]):p==='6'||p==='7'?c((r.k||'')+' : '+(r.q[0][0]||'')):c(r.q[0][0]),g:p==='5'?r[5]:p==='2'?p2type(r[0]):''})}}}catch(e){}
+ const V={};try{VW.forEach(v=>{const b=box(v.w),o=V[v.th]||(V[v.th]=[0,0,0]);o[2]++;if(b>=4)o[0]++;else if(b>0)o[1]++})}catch(e){}
+ R.voc=V;R.err=err;return R}
 function errP(){const o={};for(const k in S.err||{}){const p=k.split('-')[0];o[p]=(o[p]||0)+1}return o}
 function tagStats(){const o={};try{for(const k in S.seen){if(k.slice(0,2)!=='5-')continue;const r=PARTS[5].b[+k.slice(2)];if(!r)continue;const t=r[5]||'autre';(o[t]||(o[t]=[0,0]))[1]++;if(S.err[k])o[t][0]++}}catch(e){}return o}
 async function accPush(final){if(!accOn()||!AU)return;if(!navigator.onLine){aSync='err';aErr='pas de connexion internet';return}

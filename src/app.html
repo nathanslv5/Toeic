@@ -675,7 +675,27 @@ function summ(){const e=estimate(),parts={};for(const p in PARTS){const t=S.st[p
  const ds=Object.keys(S.days).sort();let vm=0;try{vm=VW.filter(v=>box(v.w)>=4).length}catch(x){}
  return{v:1,est:e.l!=null&&e.r!=null?e.l+e.r:null,l:e.l,r:e.r,parts,ans:Object.values(parts).reduce((a,t)=>a+t[1],0),
   first:ds[0]||null,last:ds[ds.length-1]||null,days:ds.slice(-90).reduce((o,d)=>(o[d]=S.days[d],o),{}),mocks:S.mocks.slice(-30),
-  streak:streak(),voc:vm,vocN:VW.length,exam:S.exam||'',errs:Object.keys(S.err||{}).length,eh:S.eh||{},errP:errP(),tags:tagStats()}}
+  streak:streak(),voc:vm,vocN:VW.length,exam:S.exam||'',errs:Object.keys(S.err||{}).length,eh:S.eh||{},errP:errP(),tags:tagStats(),dt:dStats()}}
+function p2type(q){const t=q.trim(),f=t.split(/\s+/)[0].toLowerCase().replace(/[^a-z']/g,'');
+ if(/,\s*(isn't|aren't|don't|doesn't|didn't|won't|haven't|hasn't|wasn't|weren't|can't|shouldn't|is|are|do|did|will|have|has)\s+\w+\?$/i.test(t))return'tag';
+ if(/\?$/.test(t)&&/\bor\b/i.test(t)&&!/^(who|what|when|where|why|how|which)/i.test(t))return'choice';
+ if(/^why don't|^why not|^would you like|^how about|^let's|^could you|^can you|^would you mind/i.test(t))return'request';
+ if(/^(isn't|aren't|don't|doesn't|didn't|won't|haven't|hasn't|wasn't|weren't|can't|shouldn't|wouldn't)$/.test(f))return'neg';
+ if(/^(who|whose|what|when|where|why|how|which)$/.test(f))return'wh_'+f.replace('whose','who');
+ if(/\?$/.test(t))return'yn';return'stmt'}
+function dStats(){const R={},add=(g,k,bad)=>{const o=R[g]||(R[g]={}),t=o[k]||(o[k]=[0,0]);t[1]++;if(bad)t[0]++},err=[];
+ try{for(const k in S.seen){const p=k.split('-')[0],i=+k.split('-')[1],r=PARTS[p]&&PARTS[p].b[i];if(!r)continue;const bad=!!(S.err&&S.err[k]);
+  if(p==='1')add('p1','all',bad);
+  if(p==='2')add('p2',p2type(r[0]),bad);
+  if(p==='3'||p==='4'){add('lis',r.g?'graph':p==='3'&&/\|X:/.test(r.t)?'trio':'std'+p,bad);if(r.q.some(q=>/mean when|imply|why does the (wo)?man say|why does the speaker say/i.test(q[0])))add('lis','implied',bad)}
+  if(p==='5')add('gram',r[5]||'autre',bad);
+  if(p==='6')add('p6','all',bad);
+  if(p==='7'){add('p7',/triple/i.test(r.k)?'triple':/double/i.test(r.k)?'double':/discussion|sms/i.test(r.k)?'chat':'single',bad);
+   if(r.q.some(q=>/closest in meaning/i.test(q[0])))add('p7','synonym',bad);if(r.q.some(q=>/best belong/i.test(q[0])))add('p7','insert',bad)}
+  if(bad&&err.length<40){const c=x=>String(x).replace(/\s+/g,' ').slice(0,110);
+   err.push({k,p:+p,t:p==='5'?c(r[0]):p==='1'?c(r[1]):p==='2'?c(r[0]):p==='6'||p==='7'?c((r.k||'')+' : '+(r.q[0][0]||'')):c(r.q[0][0]),g:p==='5'?r[5]:p==='2'?p2type(r[0]):''})}}}catch(e){}
+ const V={};try{VW.forEach(v=>{const b=box(v.w),o=V[v.th]||(V[v.th]=[0,0,0]);o[2]++;if(b>=4)o[0]++;else if(b>0)o[1]++})}catch(e){}
+ R.voc=V;R.err=err;return R}
 function errP(){const o={};for(const k in S.err||{}){const p=k.split('-')[0];o[p]=(o[p]||0)+1}return o}
 function tagStats(){const o={};try{for(const k in S.seen){if(k.slice(0,2)!=='5-')continue;const r=PARTS[5].b[+k.slice(2)];if(!r)continue;const t=r[5]||'autre';(o[t]||(o[t]=[0,0]))[1]++;if(S.err[k])o[t][0]++}}catch(e){}return o}
 async function accPush(final){if(!accOn()||!AU)return;if(!navigator.onLine){aSync='err';aErr='pas de connexion internet';return}
